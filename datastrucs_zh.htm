@@ -1,0 +1,249 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>數組、字典、集合 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                數組、字典、集合</div>
+
+            <div class="action_bar_button">
+                <a href="datastrucs_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="datastrucs_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a class="toc_current" href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>數組(tuple)</h2>
+<p>也被稱為元組(資料元的組合)，和串列非常相似，也是一串資料，只不過語法改用小括弧「( )」而串列是用中括弧「[ ]」，須注意的是，由於四則運算中也會使用小括弧，
+如果數組中只有一個資料項目，必須附加一個逗號來讓 Python 直譯器辨認之，資料可以是數字或字串、或是另一個數組，如下面的例子：</p>
+<pre><code class="language-python">t = (1, )       # 只有一個數字所以要多加一個「, 」避免被誤認為四則運算的括弧
+t = (1, 2)    # 包含兩個數字的數組
+t = (&quot;Hello&quot;, &quot;world&quot;) # 包含兩個字串的數組
+t = (1, (2, 3) )  # 包含其他數組的數組
+</code></pre>
+<p>數組和串列一樣，也可以用「+」來連接，也可以用「[ ]」運算子依索引取值，也可以用「*」運算子來重複內容，為什麼 Python 有了串列(list)以後還要有數組(tuple)資料結構呢？因為數組資料是
+<strong>唯讀的</strong>，一旦指派資料以後就不能修改，可以在程式碼之間安全地傳遞資料，此外，由於數組的功能比串列少了很多，它需要使用的記憶體比串列少，運算效率也比較快。</p>
+<p>不過「功能多」跟「速度快」也不是不能兼得的，數組跟串列是可以互相轉換的，tuple( ) 函數可以把資料轉換成數組，而 list( ) 函數可以把資料轉換成串列，以下是兩者互轉的例子：</p>
+<pre><code class="language-python">t = (1, 2, 3)
+lst = list(t)  # tuple 轉換成 list
+print(lst)   # 會顯示 [1, 2, 3]
+
+u = tuple(lst) # list 轉換成 tuple
+print(u)  # 會顯示 (1, 2, 3)
+</code></pre>
+<h2>自建查詢表：字典(Dictionary)</h2>
+<p>相較於串列(list)和數組(tuple)是單純的資料儲存，<strong>字典(dictionary)</strong> 和 <strong>集合(set)</strong> 是為 <strong>查詢(query)</strong> 而生的資料結構。雖然使用一般的串列資料結構加上自製的搜尋程式碼也能做到，
+但是畢竟麻煩，舉例來說，假設我們今天有 10 位學生的名字和分數，如何寫一段查詢任一位學生的分數的程式呢？你可能會這麼做：</p>
+<pre><code class="language-python">names = [ &quot;Leo&quot;, &quot;Max&quot;, &quot;Eric&quot;, &quot;Kevin&quot;, &quot;William&quot;,  &quot;Lily&quot;, &quot;Elizabeth&quot;, &quot;Sophie&quot;, &quot;Annie&quot;, &quot;Flora&quot; ] 
+grades = [  70, 83, 55, 96, 88, 91, 58, 76, 92, 68  ] 
+
+# 想要查詢 William 的分數
+if &quot;William&quot; in  names:  # 第一步，查詢他是否在名單中
+    index = names.index(&quot;William&quot;)  # 第二步，查出他在 names 中的索引位置 index
+    print(grades[index])  # 第三步，根據 index 到 grades 取得分數並顯示
+else:
+    print(&quot;No such student&quot;)
+</code></pre>
+<p>如果要再加上新增或修改學生分數的功能就更麻煩了，要先到 names 中尋找該是否已存在該學生的資料，若有、則取得 index 並同步更新 grades 中的對應分數，若無、則同步地在 names 和
+grades 新增項目，為什麼不能直接用 print(grades[&quot;William&quot;]) 取得分數或 grades[&quot;William&quot;] = 90 設定分數就好了呢？是的，這就是 <strong>字典(dictionary)</strong> 做的事，把上例改成使用 Python
+字典來實現，如下例所示，是不是變得很簡潔呢？</p>
+<pre><code class="language-python">grades = {  &quot;Leo&quot;:70, &quot;Max&quot;:83, &quot;Eric&quot;:55, &quot;Kevin&quot;:96, &quot;William&quot;:88, &quot;Lily&quot;:91, &quot;Elizabeth&quot;:58, &quot;Sophie&quot;:76, &quot;Annie&quot;:92, &quot;Flora&quot;:68  }
+
+if &quot;William&quot; in  grades: 
+    print(grades[&quot;William&quot;])
+else:
+    print(&quot;No such student&quot;)
+</code></pre>
+<p>字典的語法如上面的例子，以一個大括弧包含多個「&quot;鍵&quot;:數值」的資料項目即可，其中 <strong>鍵(key)</strong> 是查詢的依據，必定是字串且不可重複，<strong>數值(value)</strong> 則可以是任意資料型態，
+然後就可以使用 **字典[&quot;鍵&quot;] ** 的語法取用其數值。也可以單以「{ }」建立一個空字典，然後利用 [ ] 運算子新增或修改資料。</p>
+<pre><code class="language-python">grades = {   }
+grades[&quot;William&quot;] = 88
+print(grades)  # 會顯示 { 'William': 88 }
+</code></pre>
+<p>有一個問題是，如果要查詢的鍵目前不存在字典中、例如查詢 grades[&quot;Allen&quot;] 會怎麼樣？會回報 KeyError 錯誤並中止程式，因此上面例子中我們先以「in」 運算子檢查 William
+是否存在於字典 grades 中，若為 True 才進一步地 print(grades[&quot;William&quot;]，但是一個使用了字典的程式碼如果老是遇到查詢不存在的資料就中止程式也很麻煩，因此字典另外提供了 get( )
+方法來查詢，如果該資料不存在，則會傳回一個代表「不存在」的特殊變數名稱 None。</p>
+<pre><code class="language-python">grades = {   }
+print(grades[&quot;Allen&quot;])  # 會回報 KeyError 錯誤並中止程式
+print(grades.get(&quot;Allen&quot;))  # 會顯示 None
+</code></pre>
+<p>跟串列類似，如果要從字典中刪除特定鍵的資料，使用 pop( )，如下例所示，此外，clear( ) 方法可以清除整個字典。</p>
+<pre><code class="language-python">grades.pop(&quot;William&quot;)  # 只刪除 William 的資料
+grades.clear( )  # 刪除所有資料，變成空字典
+</code></pre>
+<p>可以合併兩個字典，但不是用「+」運算子，字典提供了 update( ) 方法用另外一個字典的資料來「更新」自己，如果有相同鍵的資料，則以要更新的新資料的為準，如下例：</p>
+<pre><code class="language-python">a =  { &quot;Leo&quot;:70, &quot;Max&quot;:83 }
+b = { &quot;Max&quot;:90, &quot;Eric&quot;:55 }
+a.update(b)  # 用 b 字典來更新 a
+ print(a) # 會顯示 { 'Leo': 70, 'Max': 90, 'Eric': 55 }，可見重複的項目 Max 以 b 為準
+</code></pre>
+<p>雖然不常會用到，字典提供了 keys( )、values( )、items( ) 分別提供了可以用 for 迴圈來提取的資料容器，範例如下：</p>
+<pre><code class="language-python">for k in grades.keys( ):
+    print(k)    # 提取 grades 中的每個鍵 k 並顯示
+
+for k in grades
+    print(k)    # 提取 grades 中的每個鍵 k 並顯示，等同於 grades.keys( ) 迴圈
+
+for v in grades.values( ):
+    print(v)    # 提取 grades 中的每個數值 v 並顯示
+
+for k, v in grades.items( ):
+    print(k, v)    # 同時提取 grades 中的每個鍵與數值 k, v 並顯示
+</code></pre>
+<h2>集合(set)</h2>
+<p>集合也是以一個大括弧「{ }」包含多項資料來建立，和字典不同的是裡面不再是「&quot;鍵&quot;:數值」而是只有數值元素，數值元素可以是任何資料型態但是不能重複，因為集合的用途在於進行
+「某物 是否 屬於某集合」的邏輯推演，如果你在 { } 放入了重複的元素，最後只留會留下一份，須注意的是空集合不能用 { } 來建立，否則會被 Python 直譯器判定為空字典，
+必須以 set( )  函數建立，請見以下的例子：</p>
+<pre><code class="language-python">boys = { &quot;Leo&quot;, &quot;Max&quot;, &quot;Eric&quot;, &quot;Kevin&quot;, &quot;William&quot; }   # 建立一個只有男孩名的集合
+girls = { &quot;Lily&quot;, &quot;Elizabeth&quot;, &quot;Sophie&quot;, &quot;Annie&quot;, &quot;Flora&quot; }   # 建立一個只有女孩名的集合
+emptySet =set( )   # 建立一個空集合
+</code></pre>
+<p>可以透過集合的 add( ) 和 discard( ) 來增減集合內的項目，例如：</p>
+<pre><code class="language-python">boys.add( &quot;John&quot; )  # 在 boys 集合中加入 John，若 John 已存在則無效果
+girls.discard(&quot;Elizabeth&quot;)  # 從 girls 集合中移除 Elizabeth，若 Elizabeth 不存在不會產生錯誤
+</code></pre>
+<p>進行交集與聯集等運算才是集合的用途所在，可以透過方法或運算子，得到的值會是一個新集合，假設 a 和 b 都是集合，它們可用的運算語法：</p>
+<table>
+<thead>
+<tr>
+<th>集合運算</th>
+<th>方法</th>
+<th style="text-align: center;">運算子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交集</td>
+<td>a.intersection(b)</td>
+<td style="text-align: center;">a &amp; b</td>
+</tr>
+<tr>
+<td>聯集</td>
+<td>a.union(b)</td>
+<td style="text-align: center;">a | b</td>
+</tr>
+<tr>
+<td>差集</td>
+<td>a.difference(b)</td>
+<td style="text-align: center;">a - b</td>
+</tr>
+<tr>
+<td>對稱差集</td>
+<td>a.symmetric_difference(b)</td>
+<td style="text-align: center;">a ^ b</td>
+</tr>
+</tbody>
+</table>
+<p>除此之外，集合之間的比較運算子可以用來判斷一個集合 a 是否是另外一個集合 b 的子集合：</p>
+<table>
+<thead>
+<tr>
+<th>比較</th>
+<th style="text-align: center;">運算子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a 是 b 的子集合(但不相等)</td>
+<td style="text-align: center;">a &lt; b</td>
+</tr>
+<tr>
+<td>a 是 b 的子集合(可以相等)</td>
+<td style="text-align: center;">a &lt;= b</td>
+</tr>
+<tr>
+<td>a 和 b 是相等的集合(元素相同, 順序不論)</td>
+<td style="text-align: center;">a == b</td>
+</tr>
+<tr>
+<td>a 和 b 不相等</td>
+<td style="text-align: center;">a != b</td>
+</tr>
+<tr>
+<td>a 是 b 的超集合(但不相等)</td>
+<td style="text-align: center;">a &gt; b</td>
+</tr>
+<tr>
+<td>a 是 b 的超集合(可以相等)</td>
+<td style="text-align: center;">a &gt;= b</td>
+</tr>
+</tbody>
+</table>
+<p>和其他的容器資料結構一樣，集合也可以用 len( ) 函數來取得元素的數量，可以用 in 來判斷某資料元素是在集合當中，例如</p>
+<pre><code class="language-python">print( len(boys) )  # 會顯示 5
+print( &quot;William&quot; in boys)  # 會顯示 True
+</code></pre>
+<p>同樣可以用 for 迴圈來列舉集合中的所有元素</p>
+<pre><code class="language-python">for x in boys:
+    print( x )
+</code></pre>
+
+
+            <p style="text-align:center"><a class="next_button" href="func_zh.htm">下一頁: 自建函數</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

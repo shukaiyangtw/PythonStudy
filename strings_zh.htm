@@ -1,0 +1,448 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>字串處理 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                字串處理</div>
+
+            <div class="action_bar_button">
+                <a href="strings_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="strings_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a class="toc_current" href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>文字資料型態</h2>
+<p>在 Python 語言中，只要用單引號 ' ' 或雙引號 &quot;&quot; 包裹起來的資料都是「文字」，例如：</p>
+<pre><code class="language-python">a = 1    # 這是整數 1
+a = &quot;1&quot;  # 這是文字 1
+</code></pre>
+<p>文字的最小單位叫做<strong>字元(character 或簡寫 char)</strong>，一個字母、一個標點符號、甚至是一個空白都是一個字元，一個中文字的話要視程式語言而定，在
+Python 語言當中，一個中文字也視為一個字元，在 C 語言當中則不是(視文字編碼方式不同)，在此我們只討論 Python 語言的情況。</p>
+<p>程式語言中的文字就是「字元的串列(list)」，稱為字串(string)，例如：</p>
+<p>str = &quot;Hello&quot;</p>
+<p>在 Python 當中，串列中的物體是可以依索引(index)取值的，字串中的字元也是，須注意的是所有程式語言中的索引都是從 0 開始，到 n-1 為止，其中 n
+是索引的長度，依索引取值的運算子是中刮弧「[ ]」，因此 str[0] 就是 &quot;H&quot;。</p>
+<p><strong>len( ) 函數</strong>可以取得串列的程度、在此是字串的長度，也就是字串的字元數量，所以 len(str) 會是 5。在 Python 語言中，字串的長度沒有限制，
+你大可把一整篇文章當作一個超長的字串，事實上這是蠻主流的做法。</p>
+<p>一個字串可以無限多個字元，也可以 0 個字元，稱為<strong>空字串(empty string)</strong>，寫法如下：</p>
+<p>str = &quot;&quot;
+或 str = ''</p>
+<p>此時 len(str) 會是 0。</p>
+<h2>字串中的特殊字元</h2>
+<p>當我們要在 Python 程式中寫一個字串的時候，只要用單引號或雙引號把它包裹起來，概念非常簡單，但是多想幾分鐘，你會發現這個做法其實有問題，
+首先，如果我們要在字串中使用的字元就是單引號或雙引號的時候怎麼辦？於是聰明的你想到需要單引號的字串我就用雙引號包裹，需要雙引號的字串我就用單引號包裹，
+就像下面的例子，沒有問題。</p>
+<pre><code class="language-python">str1 = &quot;It's a book&quot;  # 字串中用到單引號
+str2 = 'My 24&quot; TV'    # 字串中用到雙引號
+</code></pre>
+<p>那如果字串中同時用到單引號和雙引號的時候呢？例如「那是我的24吋電視(It's my 24&quot; TV)」，此句如何放進 Python 程式碼當中？此外，
+有一些特殊字元是用鍵盤很難輸入在字串裡的，例如、我希望某個字串在顯示時要換行顯示，但是我用鍵盤按換行(enter)鍵，產生的結果卻是我的程式碼換行了，
+所以要如何在字串中放置一個換行符號呢？</p>
+<p>鍵盤上有一個在所有文書裡面都鮮少會用到的符號：<strong>反斜線(backslash)</strong>「\」，在眾多程式語言當中都被當作用來解決這個狀況的特殊符號，稱為<strong>逸出字元(escape char)</strong>，
+幾乎所有的直譯器或編譯器在字串中看到這個符號的時候，都不會把它當作單純要顯示的字元，而是跟它的下一個符號一起看，來決定要放入字串中的字元。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">字串符號</th>
+<th>實際字元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">\n</td>
+<td>換行</td>
+</tr>
+<tr>
+<td style="text-align: center;">\t</td>
+<td>跳格(相當於按Tab鍵)</td>
+</tr>
+<tr>
+<td style="text-align: center;">\b</td>
+<td>刪除前一字元(相當按 Backspace鍵)</td>
+</tr>
+<tr>
+<td style="text-align: center;">\'</td>
+<td>顯示單引號</td>
+</tr>
+<tr>
+<td style="text-align: center;">\&quot;</td>
+<td>顯示雙引號</td>
+</tr>
+<tr>
+<td style="text-align: center;">\</td>
+<td>顯示反斜線本身</td>
+</tr>
+</tbody>
+</table>
+<p>所以上一個問題的正確答案是：</p>
+<pre><code class="language-python">str = &quot;It\'s my 24\&quot; TV&quot;
+</code></pre>
+<p>此外，如果你的字串是</p>
+<pre><code class="language-python">str = &quot;Hello,\nworld!&quot;
+print(str)
+</code></pre>
+<p>顯示結果會是：<br />Hello,<br />world!</p>
+<h2>字串的運算</h2>
+<p>Python 語言提供了對字串做連接、填充、分割、搜尋、以及大小寫轉換的功能，有些是運算子、有些是函數。</p>
+<table>
+<thead>
+<tr>
+<th>運算子</th>
+<th style="text-align: center;">符號</th>
+<th>例子</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>連接</td>
+<td style="text-align: center;">+</td>
+<td>str = &quot;Hello,&quot; + &quot;world&quot;</td>
+<td>print(str) 輸出合併後的字串 &quot;Hello, world&quot;</td>
+</tr>
+<tr>
+<td>重複</td>
+<td style="text-align: center;">*</td>
+<td>str = &quot;Hello, &quot; * 3</td>
+<td>print(str) 輸出 &quot;Hello, Hello, Hello,&quot;</td>
+</tr>
+<tr>
+<td>取值</td>
+<td style="text-align: center;">[ ]</td>
+<td>ch = str[3]</td>
+<td>print(ch) 輸出 &quot;l&quot;，注意索引值從 0 起算，所以[3]實際是第4個字元</td>
+</tr>
+</tbody>
+</table>
+<p>字串之間也可以用 == 和 != 等運算子比較兩字串是否相等，注意！這是區分大小寫的，所以 &quot;Hello&quot; 和 &quot;hello&quot; 並不相等。</p>
+<table>
+<thead>
+<tr>
+<th>比較運算</th>
+<th style="text-align: center;">符號</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字串相等</td>
+<td style="text-align: center;">==</td>
+<td>str == &quot;Hello&quot;</td>
+</tr>
+<tr>
+<td>字串不相等</td>
+<td style="text-align: center;">!=</td>
+<td>str != &quot;Hello&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>字串之間除了比較是否相同，還可以使用 &gt; 和 &lt; 等運算子比較依字母順序的大小，例如 &quot;A&quot; &lt; &quot;B&quot; 會是  True。</p>
+<table>
+<thead>
+<tr>
+<th>比較運算</th>
+<th style="text-align: center;">符號</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字母順序大於</td>
+<td style="text-align: center;">&gt;</td>
+<td>str1 &gt; str2</td>
+</tr>
+<tr>
+<td>字母順序小於</td>
+<td style="text-align: center;">&lt;</td>
+<td>str1 &lt; str2</td>
+</tr>
+<tr>
+<td>大於或等於</td>
+<td style="text-align: center;">&gt;=</td>
+<td>str1 &gt;= str2</td>
+</tr>
+<tr>
+<td>小於或等於</td>
+<td style="text-align: center;">&lt;=</td>
+<td>str1 &lt;= str2</td>
+</tr>
+</tbody>
+</table>
+<p>在程式當中，有時候我們需要一個字串變數初始為空，然後開始附加各種內容，有時候我們需要一個字串變數一開始就填充好特定符號(例如空白)，然後開始才開始要顯示文字，
+這種時候 * 運算子就非常有用，例如我們希望在顯示一段文字或數字之前先顯示空白，程式可以這麼寫：</p>
+<pre><code class="language-python">str = &quot; &quot; * 8 + &quot;Hello&quot;
+</code></pre>
+<p>上面程式碼先重複空白字元 &quot; &quot; 八次，再和字串 &quot;Hello&quot; 連接，於是我們得到了 str = &quot;        Hello&quot;。</p>
+<p>搭配 len( ) 函數，這個技巧在於需要對齊顯示文字或數字的時候非常有用，例如我們要逐行顯示字串變數 str 為 16 位數並靠右對齊，程式可以寫成：</p>
+<pre><code class="language-python">print( &quot; &quot; * (16 - len(str)) + str)
+</code></pre>
+<p>其中填充空白的數量剛好是 16 減去 str 的長度。</p>
+<p>除了以上的運算子，字串本身有一些**運算方法(method)**可以對該字串進行大小寫轉換，或是檢測它是否為數字、大小寫、是否包含特定的其他字串，請見以下例子：</p>
+<table>
+<thead>
+<tr>
+<th>運算方法</th>
+<th>意義</th>
+<th>例子</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>upper( )</td>
+<td>轉換為全大寫</td>
+<td>s = &quot;Hello&quot;.upper( )</td>
+<td>str2 = &quot;HELLO&quot;</td>
+</tr>
+<tr>
+<td>lower( )</td>
+<td>轉換為小大寫</td>
+<td>s = &quot;Hello&quot;.lower( )</td>
+<td>str2 = &quot;hello&quot;</td>
+</tr>
+<tr>
+<td>capitalize( )</td>
+<td>轉換為首字大寫</td>
+<td>s = &quot;hello, world&quot;.upper( )</td>
+<td>s = &quot;Hello, world&quot;</td>
+</tr>
+<tr>
+<td>replace( )</td>
+<td>取代特定字串</td>
+<td>s = &quot;hello, world&quot;.replace(&quot;world&quot;, &quot;Jude&quot; )</td>
+<td>s = &quot;Hello, Jude&quot;</td>
+</tr>
+<tr>
+<td>strip( )</td>
+<td>去除頭尾的空白和換行</td>
+<td>s = &quot;   hello   \n&quot;.strip( )</td>
+<td>s = &quot;hello&quot;</td>
+</tr>
+<tr>
+<td>rstrip( )</td>
+<td>去除尾端的空白 和換行</td>
+<td>s = &quot;   hello   \n&quot;.strip( )</td>
+<td>s = &quot;   hello&quot;</td>
+</tr>
+<tr>
+<td>isupper( )</td>
+<td>是否全為大寫</td>
+<td>&quot;Hello&quot;.isupper( )</td>
+<td>False</td>
+</tr>
+<tr>
+<td>islower( )</td>
+<td>是否全為小寫</td>
+<td>&quot;world&quot; islower( )</td>
+<td>True</td>
+</tr>
+<tr>
+<td>isnumeric( )</td>
+<td>所有字元都是數字</td>
+<td>&quot;9527&quot;.isnumeric( )</td>
+<td>True</td>
+</tr>
+<tr>
+<td>startswith( )</td>
+<td>是否以特定字串開頭</td>
+<td>&quot;Hello, world&quot;.startswith(&quot;Hello&quot;)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>endswith( )</td>
+<td>是否以特定字串結尾</td>
+<td>&quot;Hello, world&quot;.endswith(&quot;world&quot;)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>index( )</td>
+<td>特定字串出現的位置(索引值)，若找不到則傳回 -1</td>
+<td>i = &quot;Hello, world&quot;.index(&quot;world&quot;)</td>
+<td>i = 7</td>
+</tr>
+</tbody>
+</table>
+<p>必須注意的是，isnumeric( )  只檢查「是否所有字元都是數字」而不是「字串是不是一個有效的數字」，所以 &quot;-9527&quot;.isnumeric( ) 會得到 False，因為字串前面多了一個負號，此外，strip( ) 和 rstrip( )
+預設會移除的字元包括空白、\t、\r、\n，你也可以在參數中指定要刪除的字元。</p>
+<h3>函數(function)與方法(method)的差異</h3>
+<p>不知道你有沒有發現，對一個字串變數 str 而言，取得它的長度是函數 len(str)，取得它的大寫版本卻是 str.upper( )，為什麼不是 upper(str)？這原本是要在後續章節 <a href="oop_zh.htm">複合資料結構</a>
+介紹的觀念，在此先稍微提一下。概念上，函數(function)單純是一段可重複使用的程式碼，不專用於某一種資料型態，例如 len( ) 函數，可以用來取得字串(string)的長度也可以用來取得串列(list)的長度，
+所以 Python 語言的設計者將它製作成函數，而方法(method)通常專屬於某一種資料型態，尤其是複合資料，例如大小寫轉換這種功能就只有字串會使用，所以製作成字串資料的專屬方法，
+這兩者概念上的語法差異有點像：</p>
+<p>傳回值 = <strong>函數</strong> (<em>資料來源</em>, 參數... )</p>
+<p>傳回值 = <em>資料本身</em> . <strong>方法</strong> (參數... )</p>
+<p>其中的運算子「 . 」取用該資料的專屬方法，例如，取用字串資料 str 的 upper( ) 方法即是 str.upper( )，基本上，函數(function)與方法(method)只是設計理念的差異，同樣的功能、
+程式設計者可以自行決定要將它設計成函數還是方法。</p>
+<h2>使用 [ ] 運算子擷取部分字串</h2>
+<p>其實字串的 [ ] 不只能夠取出特定索引處的字元，它還有個特殊語法可以取出任意一截的部分字串(sub-string)，俗稱<strong>切片(slice)</strong>。</p>
+<p>s = str[ 起始索引 : 終止索引 :  索引遞增量   ]</p>
+<p>其中這三個數值都可以省略，起始索引預設為 0，終止索引預設為字串長度，也就是尾端，索引遞增量預設為 1，在 [ ] 中不改變預設值的話可以不寫，但是不可以一個冒號「:」號都沒有，
+否則會被 Python 直譯器當成單純的「依索引取字元」。須注意的是終止索引值是<strong>不包含</strong>該字元，例如 str[0:5] 實際上是取到索引值 0～4 的部分，各種用法請見以下例子：</p>
+<pre><code class="language-python">str = &quot;Hello, world&quot;
+s1 = str[ 7 : ]  # 截取索引 7 到尾端的內容, s1 = &quot;world&quot;
+s2 = str[ : 6]   # 截取字串開頭到 &lt; 6，也就是 索引值 0～5 的部分， s2 = &quot;world&quot;
+s3 = str[ 2 : 8]  # 截取索引 2 到 &lt; 8，也就是 索引值 2～7 的部分， s3 = &quot;llo, w&quot;
+s4 = str[ : : 2] # 截取整個字串，但是索引遞增量為2，等於只取奇數字元，s4 = &quot;Hlo ol&quot;
+s5 = str[1: 12: 2] # 截取索引1到&lt;12的部分，但是索引遞增量為2，但是只取偶數字元，s5 = &quot;el,wrd&quot;
+s6 = str[-5] # 截取倒數第5個字元，s6= &quot;w&quot;
+</code></pre>
+<p>除此之外，運算子 [ ] 還有一個特殊功能，當索引值為負的時候，可以取得倒數第幾個字元。</p>
+<h2>親自動手做：字串的鍵盤輸入與螢幕輸出</h2>
+<p>字串的輸出函數 print( ) 我們已經不斷地在使用了，在此介紹的是字串的輸入函數 input( )，語法如下：</p>
+<p>字串變數 = input(&quot;提示文字&quot;)</p>
+<p>在前面的的計算 BMI 的範例程式當中，我們把身高和體重都直接寫子在程式碼檔案 MyBMI.py 裡，在此希望可以由使用者自由輸入，於是把程式碼修改如下：</p>
+<pre><code class="language-python">h = input(&quot;Input your height (m): &quot;)
+w = input(&quot;Input your weight(kg): &quot;)
+bmi = w / (h * h)
+print(bmi)
+</code></pre>
+<p>把修改後的檔案儲存成 MyBMI2.py 並執行之，畫面如下：</p>
+<p><img src="images/powershell8.png" alt="Windows PoserShell" /></p>
+<p>可以看到畫面出現了 input( ) 裡的提示文字，我也在此用鍵盤輸入了 1.74 和 75，但是最終卻在 bmi = w / (h * h) 報錯了，這是怎麼回事呢？</p>
+<h2>數字與文字之間的轉換</h2>
+<p>程式錯誤的原因是  input( ) 得到的必然是字串，而字串是不能直接去跟數字去做加減乘除，所以我們要先把輸入的字串轉換為數字：</p>
+<table>
+<thead>
+<tr>
+<th>函數</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int ( )</td>
+<td>轉換為整數</td>
+</tr>
+<tr>
+<td>float( )</td>
+<td>轉換為浮點數</td>
+</tr>
+<tr>
+<td>str( )</td>
+<td>轉換為字串</td>
+</tr>
+</tbody>
+</table>
+<p>因為我們要計算的數字是有小數位的，所以我們修改 <a href="examples/MyBMI2.py">MyBMI2.py</a> 選擇將 h 和 w 轉換為浮點數之後，執行起來就沒有問題了。</p>
+<pre><code class="language-python">h = float( input(&quot;Input your height (m): &quot;) )
+w = float( input(&quot;Input your weight(kg): &quot;) )
+bmi = w / (h * h)
+print(bmi)
+</code></pre>
+<p>執行結果：</p>
+<p><img src="images/powershell9.png" alt="Windows PoserShell" /></p>
+<p>至此，這個「輸入身高體重並計算 BMI」的程式已經順利執行了，感覺比較討厭的一點是輸出只有一個長長的數字 24.772096710265558，我希望輸出多一點訊息，
+告訴使用者螢幕上的數字是他的 BMI，而且只顯示到小數點下2位，順便把身高的輸入單位改成慣用的公分，於是再度把程式修改並儲存為 <a href="examples/GetBMI.py">GetBMI.py</a>  如下：</p>
+<pre><code class="language-python">height = float(input(&quot;Input your height (cm): &quot;)) / 100
+weight = float(input(&quot;Input your weight(kg): &quot;))
+bmi = weight / (height * height)
+print(f&quot;Your BMI is {bmi:.2f}&quot;)
+</code></pre>
+<p>執行結果：</p>
+<p><img src="images/powershell10.png" alt="Windows PoserShell" /></p>
+<p>把數字轉成字串除了 str( ) 函數之後，Python 還有一種稱為 <strong>F字串 (F-String)</strong> 的語法，能夠以格式化的方式來組織一個字串，語法是在格式字串前加上一個 f，
+然後在字串當中，就可以用大括弧 { } 來嵌入之前已經使用過的變數，並指定顯示這個變數的格式：</p>
+<p>str = f&quot;其他文字 {  變數名稱: 寬度.小數位數 型態 } &quot;</p>
+<p>其中<strong>寬度</strong>是這個變數要佔據的字元寬度(若不需要可省略)，<strong>小數位數</strong>是要顯示到小數點下第幾位(若不需要可省略)，<strong>型態</strong>字母是要把變數顯示為哪一種資料或數字：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">字母</th>
+<th>型態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">s</td>
+<td>字串</td>
+</tr>
+<tr>
+<td style="text-align: center;">d</td>
+<td>十進位整數</td>
+</tr>
+<tr>
+<td style="text-align: center;">f</td>
+<td>浮點數</td>
+</tr>
+</tbody>
+</table>
+<p>例如，我希望把 BMI 顯示成佔 10 字元寬度(靠右對齊)，顯示到小數點下 2 位，我可以寫</p>
+<pre><code class="language-python">str = f&quot;Your BMI is {bmi:10.2f}&quot;
+print(str)
+</code></pre>
+<p>或是，我不需要保存組織後的字串，所以直接在 print( ) 函數中組織字串就好：</p>
+<pre><code class="language-python">print( f&quot;Your BMI is {bmi:10.2f}&quot;)
+</code></pre>
+<p>其實 Python 的字串(string)跟串列(list)還有更多的相互作用操作，留在後面的章節再介紹。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="flowctrl_zh.htm">下一頁: 流程控制</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

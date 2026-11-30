@@ -1,0 +1,322 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>複合資料結構 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                複合資料結構</div>
+
+            <div class="action_bar_button">
+                <a href="oop_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="oop_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a class="toc_current" href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<p>在上一章節的例子中，資料是一家三口的 (名字, 身高, 體重)，原始的 .csv 檔案如下：</p>
+<pre>
+Name,Height,Weight
+Shukai,174,75
+Yitin,158,54
+Cindy,161,42
+</pre>
+<p>但是在處理此資料的 <a href="examples/GetBMIfromCSV.py">GetBMIfromCSV.py</a>  程式當中，儲存資料的方式是用三個對應的串列如下:</p>
+<pre><code class="language-python">names = [ &quot;Shukai&quot;, &quot;Yitin&quot;, &quot;Cindy&quot; ]
+heights = [ 174, 158, 161 ]
+weights = [ 75, 54, 42 ]
+</code></pre>
+<p>於是程式要取用索引為 i 的人員資料時，先去 names[i] 取得他的名字，再去 heights[i] 和 weights[i] 取得他的身高體重來進行運算，如果都以這樣的方式來管理資料，
+那麼要插入資料、搬移資料、刪除資料、排序資料的時候，就必須對這幾個串列進行完全相同的處理，以維持他們的對應性，這是一件很不方便、也很容易出錯的事情，
+能不能把某個物件(object)相關的資料與運算都 <strong>封裝(encapsulate)</strong> 為一個包裹呢？</p>
+<h2>自訂複合資料型態</h2>
+<p>有鑑於此，主流的程式語言都讓程式設計者能夠自訂複雜的複合資料結構，以便設計更複雜的程式邏輯。程式設計者自訂的複合資料型態叫做 <strong>類別(class)</strong>，基本語法如下：</p>
+<pre>
+class 類別名稱:
+    類別屬性 = 共用的數值  # 這裡宣告的變數，其數值是此類別的所有資料物件共用的
+
+    # 這個函數稱為建構式，會在建立新資料物件的時候被使用:
+    def __init__ (self, 變數1, 變數2...):
+        self.個別屬性1 = 變數1    # 以此定義的個別屬性是各個資料物件獨自使用的
+        self.個別屬性2 = 變數2
+
+    #可以自此定義專屬此類別資料的函數，稱之為方法(method)，至少要有一個 self 參數:
+    def 方法(self, 參數1, 參數2...):
+        程式碼區塊，可透過 <i>self.個別屬性1</i> 取用物件內部資料
+</pre>
+<p>以此定義新類別以後，在程式裡面就可以用類別名稱來建立多個資料物件了。</p>
+<pre>
+變數 = 類別名稱(變數1, 變數2)
+</pre>
+<p>下面例子 <a href="examples/GetBMI6.py">GetBMI6.py</a> 自訂一個 Human 類別來封裝名字、身高、體重資訊，並提供計算 BMI 的方法 get_bmi( )，從下面的例子中可以看到，我們在以
+Human( ) 建立 father, mother, daughter  資料物件的時候同時給予了姓名與身高體重資料，之後在 get_bmi( ) 就不必再輸入，而 Human( ) 實際上就是呼叫了 <strong>init</strong>( )。</p>
+<pre><code class="language-python">class Human:
+    def __init__(self, name, height, weight):
+        self.name = name
+        self.height = height
+        self.weight = weight
+  
+    def get_bmi(self):
+        meters = self.height / 100  # centimeters to meters
+        bmi = self.weight / (meters * meters)
+        return bmi
+
+father = Human(&quot;Shukai&quot;, 174, 75)
+mother = Human(&quot;Yitin&quot;, 158, 54)
+daughter = Human(&quot;Cindy&quot;, 161, 42)
+
+print(f&quot;{father.name}'s BMI is {father.get_bmi():.2f}&quot;)
+print(f&quot;{mother.name}'s BMI is {mother.get_bmi():.2f}&quot;)
+print(f&quot;{daughter.name}'s BMI is {daughter.get_bmi():.2f}&quot;)
+</code></pre>
+<p>類別屬性可說是該類別所有物件的共通性質，例如 Human 不分男女老幼都是兩條腿，所以我們可以這樣子定義：</p>
+<pre><code class="language-python">class Human:
+
+    legs = 2
+  
+    ...
+
+father = Human(&quot;Shukai&quot;, 174, 75)
+...
+
+print(f&quot;{father.name} has {father.legs} legs&quot;)
+print(f&quot;{mother.name} has {mother.legs} legs&quot;)
+print(f&quot;{daughter.name} has {daughter.legs} legs&quot;)
+</code></pre>
+<p>執行結果顯示 father, mother, daughter 都是「has 2 legs」。</p>
+<p>這種以複合資料型態為主的程式設計方式，概念在於「把物件(object)的資料屬性(property)及處理資料的方法(method)封裝為一個整體」，故稱之為
+<strong>物件導向程式設計(Object-Oriented Programming, OOP)</strong>，以這個程式範例來說，名字(name)、身高(height)、體重(weight)是 Human 的<strong>屬性(property)</strong>，
+而 get_bmi( ) 是 Human 才會有的 <strong>方法(method)</strong>，而 father, mother, daughter 是以 Human 類別宣告出來的物件 <strong>實體(instance)</strong>，在程式當中可以透過
+father.name 或 father.get_bmi( ) 取用物件實體的屬性與方法。</p>
+<p>比較這個程式例子和前面用串列來儲存名字身高體重的方式，可以見得物件導向的程式設計方式讓整個程式變得更容易閱讀、更容易維護、而且也更容易擴展成更龐大更複雜的軟體套件，
+試想你今天開發了一個軟體套件 xxx 給別人用，輸出入資料是 「xxx.資料 = ...」、使用某功能是「xxx.方法( ... )」，非常直覺易用，而不是「先把 a 資料放在 A 串列，在把 b 資料放在 B
+串列，然後呼叫 func(a, b) 來執行功能」 ，所以現今不管是哪一種程式語言，物件導向程式設計都蔚為流行。</p>
+<p>如果你只是想要學習如何以自訂的複合資料型態封裝資料屬性與方法，到此為止已經足夠了，但是如果深入思考要把程式做大、共用，關於物件導向程式設計還有很多概念和語法可學。</p>
+<h2>透過屬性程式碼讀寫物件內資料</h2>
+<p>在 Python 語言中，雖然透過「實體.屬性」、比如上例的 father.height 就可以存取 height 資料屬性，但有時候我們不希望這樣，因為有些類別，我們擔心他人使用的時候指派了不恰當的數值，
+而我們沒有機會去檢查或阻止這種情形，甚至有時候某些內部數值，我們希望他人使用的時候只能讀不能改，要達成些目的，聰明的你想到，那我們就把所有的資料都用怪名字「藏起來」，
+只能透過方法去存取，如下面例子。</p>
+<pre><code class="language-python">class Human:
+
+    def __init__(self, name):
+        self.__name__ = name
+        self.__height__ = 1  # 內部資料屬性名稱加底線，並隨便給個初始值
+        self.__weight__ = 0
+
+    # 不直接提供 name 屬性，讓他人只能透過此方法取得，但不提供 set_name( ) 方法，於是名字變唯讀(read-only):
+    def get_name(self):
+        return self.__name
+
+    # 透過此方法來設定身高，於是在當中有機會過濾掉不恰當的值，例如超過 100 公分才是為可接受的身高值:
+    def set_height(self, value): 
+        if value &lt; 100:
+            print(&quot;The value is invalid!&quot;)
+            return
+        self.__height__ = value
+
+...
+print( father.get_name( ) )
+father.set_height(174)
+
+</code></pre>
+<p>如此一來雖然可以達到目的，但是不夠優美！如果你希望上面的 get_name( ) 和 set_height( ) 能「長得像」資料屬性，Python 提供了 @property 修飾詞，使用如下：</p>
+<pre><code class="language-python">class Human:
+
+    def __init__(self, name):
+        self.__name__ = name
+        self.__height__ = 1  # 內部資料屬性名稱加底線，並隨便給個初始值
+        self.__weight__ = 0
+
+    # 不直接提供 name 屬性，讓他人只能透過此方法取得，雖然定義是函數，但語法變得像屬性:
+    @property
+    def name(self):
+        return self.__name
+
+    # 雖然定義是函數，但語法變得像屬性:
+    @height.setter
+    def height(self, value): 
+        if value &lt; 100:
+            print(&quot;The value is invalid!&quot;)
+            return
+        self.__height__ = value
+
+...
+print(father.name)
+father.height = 174
+</code></pre>
+<p>如上面的例子，類別內部經過 <strong>@property</strong> 和 <strong>@屬性名稱.setter</strong> 修飾過的方法(method)，呼叫方法變得像直接存取資料。這樣子的改變其實只是讓語法變好看而已，除此之外，
+加了底線的 self.<strong>name</strong> 資料屬性其實仍然可以由外部直接存取，這種「隱藏法」其實是「防君子不防小人」，加上底線的資料屬性或方法只是大家約定成俗、表示這些是私用(private)的東西，
+請他人不要直接存取罷了。</p>
+<h2>繼承與多型</h2>
+<p>物件導向程式設計的奧妙不僅是封裝資料屬性與處理方法而已，<strong>繼承(inheritance)</strong> 與 <strong>多型(polymorphism)</strong> 才是精采所在。繼承的意義是類別之間有基礎類別跟衍生類別的關係，例如
+Human 是人類，男人 Man 跟女人 Woman 都是人類，但是又有差異存在，這個概念放在程式設計裡面，我們可以為某些軟體類別共通的資料與方法設計 <strong>基礎類別(base class)</strong>，
+而應用在各種不同狀況的版本就設計成 <strong>衍生類別(derived Class)</strong>，基礎類別也稱為 <strong>父類別(superclass)</strong>，衍生類別也稱為 <strong>子類別(subclass)</strong>，設計衍生類別的語法如下：</p>
+<pre>
+class 衍生類別名稱(基礎類別名稱):
+
+    # 這是衍生類別的為建構式，它不會自動地呼叫基礎類別的建構式:
+    def __init__ (self, 變數1, 變數2...):
+        super( ).__init__(變數1)  # 有需要的話可以呼叫 super( ).__init__( ) 執行基礎類別的建構式
+        self.個別屬性2 = 變數2
+
+    # 以下定義衍生類別的方法...
+    def 方法(self, 參數1, 參數2...):
+        ...
+
+    # 如果重新定義了與基礎類別同名的方法，執行時會以衍生類別的版本為準:
+    def 同名的方法(self, 參數1, 參數2...):
+</pre>
+<p>在衍生類別的程式碼當中，使用到 self.變數 的時候，如果在基礎類別中有定義過，就會直接使用之，所以衍生類別不必重複提供基礎類別既有的資料與方法，這就是 <strong>繼承(inheritance)</strong>。
+但是如果衍生類別提供了與基礎類別同名的方法，執行時使用衍生類別的新版本，這就是 <strong>多型(polymorphism)</strong> 的概念。</p>
+<p>應用在上面的程式範例裡，我們認為 男人 Man 跟女人 Woman 都是人類 Human，所以都具有名字、身高、體重這些資料，以及計算  BMI 的get_bmi( ) 方法，
+然而相同的身高數值在男人和女人卻是不同的分類，以下表為例：</p>
+<table>
+<thead>
+<tr>
+<th>PR值</th>
+<th>男人身高</th>
+<th>女人身高</th>
+<th>分類</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR75</td>
+<td>175</td>
+<td>163</td>
+<td>前標 (high standard)</td>
+</tr>
+<tr>
+<td>PR50</td>
+<td>172</td>
+<td>159</td>
+<td>均標 (average)</td>
+</tr>
+<tr>
+<td>PR25</td>
+<td>168</td>
+<td>156</td>
+<td>後標 (low standard)</td>
+</tr>
+<tr>
+<td>PR12</td>
+<td>166</td>
+<td>153</td>
+<td>底標 (bottom standard)</td>
+</tr>
+</tbody>
+</table>
+<p>所以下面的 <a href="examples/GetBMI7.py">GetBMI7.py</a> 例子中我們設計了衍生類別 Man 和  Woman 並且各自繼承了 Human 類別，並且依上表提供了不同的 classify( ) 方法。</p>
+<pre><code class="language-python">class Man(Human):
+    def __init__(self, name, height, weight):
+        super().__init__(name, height, weight)
+
+    def classify(self):
+        if self.height &gt; 175:
+            return &quot;the high standard&quot;
+        elif self.height &gt;= 172:
+            return &quot;about average&quot;
+        elif self.height &gt;= 168:
+            return &quot;the low standard&quot;
+        else:
+            return &quot;bottom standard&quot;
+
+class Woman(Human):
+    def __init__(self, name, height, weight):
+        super().__init__(name, height, weight)
+        
+    def classify(self):
+        if self.height &gt; 163:
+            return &quot;the high standard&quot;
+        elif self.height &gt;= 159:
+            return &quot;about average&quot;
+        elif self.height &gt;= 156:
+            return &quot;the low standard&quot;
+        else:
+            return &quot;bottom standard&quot;
+
+father = Man(&quot;Shukai&quot;, 174, 75)
+mother = Woman(&quot;Yitin&quot;, 158, 54)
+daughter = Woman(&quot;Cindy&quot;, 161, 42)
+
+print(f&quot;{father.name}'s BMI is {father.get_bmi():.2f}&quot;)
+print(f&quot;{mother.name}'s BMI is {mother.get_bmi():.2f}&quot;)
+print(f&quot;{daughter.name}'s BMI is {daughter.get_bmi():.2f}&quot;)
+
+print(f&quot;{father.name} is classified: {father.classify()}&quot;)
+print(f&quot;{mother.name} is classified: {mother.classify()}&quot;)
+print(f&quot;{daughter.name} is classified: {daughter.classify()}&quot;)
+</code></pre>
+<p>在這個例子當中，你可以發現 father, mother, daughter 改以 Man 和  Woman 類別來宣告物件，所以已經具備了可直接取用的 name 屬性和 get_bmi() 方法，
+接下來呼叫他們的 classify( ) 並 print( ) 出來，此時已經套用了不同男女版本的 classify( ) 方法。</p>
+<p>Python 語言中的物件導向程式設計基本就如以上的介紹，其實還有許多更細節的相關語法，例如一個衍生類別可以繼承多個基礎類別、一個基礎類別可以設計成「只可以被繼承不可以被使用」的
+<strong>抽象類別(abstract class)</strong>，如果有興趣請自行上網搜尋或是參考相關的書籍。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="modular_zh.htm">下一頁: 模組化設計</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

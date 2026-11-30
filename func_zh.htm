@@ -1,0 +1,171 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>自建函數 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                自建函數</div>
+
+            <div class="action_bar_button">
+                <a href="func_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="func_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a class="toc_current" href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>建立自己的函數</h2>
+<p>在此之前，我們已經使用了很多的函數(function)，例如輸入、輸出文字的 input( ) 和 print( ) 函數，或是取得最大最小值的 max( ) 和 min( ) 函數，
+其實程式語言中的函數跟常見的數學函數概念很類似，只是在函數中可以進行的運算是不只是數學式而已，基本上可以執行任何的功能，也可以再使用其他的函數。</p>
+<p>如果有一個數學式是 y = 2x +1，數學上我們定義一個函數 f(x) = 2x+1，當我們想要知道 x = 3 的時候 y 等於多少，我們把函數中的 x 都代入 3，得到 y = f(3) = 2*3+1 = 7，
+這是我們所熟知的數學函式語法，在程式語言裡面，f 稱為 <strong>函數名稱(function name)</strong>，x 稱為 <strong>參數(parameter)</strong>，f 函數傳回給 y 的數值稱為 <strong>傳回值(return value)</strong>。
+以 Python 語言建立函數的最基本語法如下：</p>
+<pre>
+def 函數名稱 (參數名稱1, 參數名稱2, ... )
+    函數內的程式碼區塊
+    return 傳回值
+</pre>
+<p>程式語言當中很重要的一部分，就是讓程式設計者建立可以重複使用的程式碼，函數是最基礎的一種方式，在 Python 語言當中，函數甚至可以建立在別的 .py 檔案裡，
+然後用 import 指令來引用之，如此一來就不必把同一份程式碼到處複製貼上，下面這例子 <a href="examples/GetBMI5.py">GetBMI5.py</a> 把之前的 BMI 計算改寫成函數形式，
+如此一來就可以套用於許多人的資料上。</p>
+<pre><code class="language-python">def get_bmi(height, weight):
+    meters = height / 100  # centimeters to meters
+    bmi = weight / (meters * meters)
+    return bmi
+
+bmi1 = get_bmi(174, 75)
+print(f&quot;Shukai's BMI is {bmi1:.2f}&quot;)
+
+bmi2 = get_bmi(158, 54)
+print(f&quot;Yitin's BMI is {bmi2:.2f}&quot;)
+
+bmi3 = get_bmi(161, 42)
+print(f&quot;Cindy's BMI is {bmi3:.2f}&quot;)
+</code></pre>
+<p>這個例子中，輸入的參數是 height 和 weight，傳回值是 bmi，保留字 return 可以離開讓程式流程離開函數、回到原程式的呼叫處，如果自訂的函數不需要傳回值，
+例如 print( ) 函數只做顯示，return 就不需要後續參數 bmi。</p>
+<p>讓我們思考一個問題：前面提到許多程式設計師都會設計函數，不但自己重複使用，也可能會作為開源程式碼交給其他人使用，
+互不相識的程式設計者會不會心有靈犀地使用了相同的變數名稱呢？例如上面例子的 get_bmi( ) 函數裡面，我們使用了 meters 和 bmi 兩個變數，
+如下面的例子，如果程式在別的地方也使用了同名的變數，這些程式碼會相互影響嗎？</p>
+<pre><code class="language-python">def get_bmi(height, weight):
+    meters = height / 100  # centimeters to meters
+    bmi = weight / (meters * meters)
+    return bmi
+
+meters = 100  # 宣告了一個名為 meters 的變數，並指派其值為 100
+
+bmi1 = get_bmi(174, 75)   # 呼叫函數進行了計算，函數裡把變數 meters 指派為其他的數值，例如 1.74
+print(f&quot;Shukai's BMI is {bmi1:.2f}&quot;)
+
+print(meters)  # 會顯示 100 還是 1.74 呢？
+</code></pre>
+<p>執行結果是，meters 顯示的值仍然是 100，表示函數裡的同名變數不會改變函數外程式碼的數值！我們再改一下程式再試：</p>
+<pre><code class="language-python"># meters = 100
+
+bmi1 = get_bmi(174, 75)   # 呼叫函數進行了計算，函數裡把變數 meters 指派為其他的數值，例如 1.74
+print(f&quot;Shukai's BMI is {bmi1:.2f}&quot;)
+
+print(meters)  # 會顯示 1.74 嗎？
+</code></pre>
+<p>在這個例子中，我們把 meters = 100 前面加上了 # 使整行程式碼變成毫無作用的「程式註解」，最後 print(meters)  顯示是「NameError: meters 未定義!」，
+表示函數裡定義的變數，在函數外根本不存在！</p>
+<p>從這兩個例子裡面我們可以看到，在函數裡使用任何名稱的變數，不但不會影響函數外的同名變數，而且也不能在函數外被使用，這表示我們在設計函數的時候，
+完全不必擔心函數和外部程式碼、或是你的函數和他人的函數之間會產生名稱衝突的問題！這個特性讓我們可以放心地把龐大的程式分割成許許多多的自訂函數。</p>
+<p>那如果我的需求就是要從函數內部去修改外部變數的數值呢？例如設計了一個變數當成計數器(counter)或用量統計，某些函數進行運算都要增加其計數，怎麼辦呢？
+其實 Python 還有一些保留字 nonlocal 與 global，可以在函數內宣告某個名稱的變數應該存取外部的同名變數，但是為了讓初學者先熟悉變數的 <strong>區域性質</strong>，
+故在此暫且不介紹，如果你有一天要用到的時候再去搜尋其語法。</p>
+<h2>自訂函數的參數</h2>
+<p>在 Python 中使用函數的時候，預設會依照順序來代入參數，例如上例中 def get_bmi(height, weight) 函數定義其參數是依序 height, weight，之後使用函數的時候，
+bmi1 = get_bmi(174, 75)  依序會以 174 代入 height、以 75 代入 weight，除了這種方式以外，你也可以直接指定哪一個參數要代入哪一個數值，與順序無關，例如
+bmi2 = get_bmi(weight=54, height=158)，兩種呼叫函數的方式都可以。</p>
+<pre><code class="language-python">bmi1 = get_bmi(174, 75)  
+print(f&quot;Shukai's BMI is {bmi1:.2f}&quot;)
+
+bmi2 = get_bmi(weight=54, height=158)
+print(f&quot;Yitin's BMI is {bmi2:.2f}&quot;)
+</code></pre>
+<p>除此之外，我們在設計函數的時候，可以給予參數 <strong>預設值</strong>，如下面的例子，我們在 def get_bmi(height, weight=42) 中直接指定 weight 的預設值為 42，
+之後使用函數的時候，例如 bmi3 = get_bmi(161) 沒有指定第二個參數，就會直接套用這個預設值。</p>
+<pre><code class="language-python">def get_bmi(height, weight=42):
+    ...
+
+bmi3 = get_bmi(161)  
+</code></pre>
+<p>設計函數的時候，除了可以指定參數的名稱和預設值之外，只要在參數名稱前加一個 * 號，這就代表一組「不固定數量的參數」，
+以此使用此函數時的所有代入的數值會被收集成一個此名稱的數組(tuple)，然後在函數裡的程式碼可以用 for 迴圈去提取它們，如下面例子。</p>
+<pre><code class="language-python">def hello_to( *names ):
+    for name in names:
+        print(f&quot;Hello, {name}!&quot;)
+
+hello_to( &quot;Leo&quot;, &quot;Eric&quot;,  &quot;William&quot;,  &quot;Lily&quot;, &quot;Annie&quot; )
+</code></pre>
+<p>此前我們使用過的許多函數都是前人像這樣子設計的，這裡有一個 Python 內建函數的列表：<a href="https://docs.python.org/3/builtins/functions.html">Python Built-in functions</a>，供你參考。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="tryexcept_zh.htm">下一頁: 記憶體與例外處理</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

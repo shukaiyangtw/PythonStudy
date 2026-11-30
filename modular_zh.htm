@@ -1,0 +1,121 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>模組化設計 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                模組化設計</div>
+
+            <div class="action_bar_button">
+                <a href="modular_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="modular_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a class="toc_current" href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>使用其他程式檔案裡的資源</h2>
+<p>在前面的程式 <a href="examples/GetBMI7.py">GetBMI7.py</a> 例子裡，我們設計了 Human、Man、Woman 三個類別，假如想要在很多程式裡面共用這些類別，
+難道我們要把相同的程式碼複製到每個 .py 檔案中嗎？如果有一天，這些類別改版了，難道我們要到每個 .py 檔案裡面去做對應的修改嗎？
+為了能夠在眾多程式之間共用這些類別，我們把這三個類別的程式碼另外儲存成 <a href="examples/HumanModule.py">HumanModule.py</a>  檔案，
+並且把本來的程式修改成 <a href="examples/GetBMI8.py">GetBMI8.py</a>，就只要一行 import 指令，指定從 HumanModule 匯入 Man 和 Woman 這兩個類別，
+就可以直接在程式裡使用他們了，我們並不直接使用基礎類別 Human，所以可以不必 import Human。</p>
+<pre><code class="language-python">from HumanModule import Man, Woman
+
+father = Man(&quot;Shukai&quot;, 174, 75)
+mother = Woman(&quot;Yitin&quot;, 158, 54)
+daughter = Woman(&quot;Cindy&quot;, 161, 42)
+</code></pre>
+<p>其實我們在此之前，本來就經常在此用其他的軟體套件(package)，安裝了套件以後，在 Python 程式碼裡面就可以 import 套件中的 <strong>模組(module)</strong>，
+例如在此前的範例程式中出現過的 import os、import math、import sys。可 import 的模組除了來自安裝套件以外，也可以如上例來自自己的程式，
+其中 HumanModule.py 和 GetBMI8.py 放在同一個目錄下。</p>
+<h2>使用 pip 從網路安裝套件</h2>
+<p>前面提到 Python 語言的優勢之一就是有龐大的開源軟體套件社群，你可以從網路安裝需要的套件，而這個安裝指令是 pip，通常已經隨著 Python
+直譯器安裝在你的電腦裡了，命令列指令如下：</p>
+<ul>
+<li>安裝套件：pip install 套件名稱</li>
+<li>更新套件：pip install --upgrade 套件名稱</li>
+<li>移除套件：pip uninstall 套件名稱</li>
+<li>查看此電腦裡已安裝的套件：pip list</li>
+</ul>
+<p>通常你學習用 Python 開發各種應用或網路服務的時候，教學書籍都會告訴你必須安裝的套件名稱有哪些，你只要在終端機裡打「pip install 套件名稱」
+就會開始安裝了，但確實是從哪裡下載來的呢？</p>
+<p>Python 經營了一個官方的套件庫網站，稱為 <a href="https://pypi.org/">PyPI (The Python Package Index)</a>PyPI (The Python Package Index)，網站如下圖，
+這個網站把網路上眾多開發者貢獻的套件都集中在這裡了，你可以在此搜尋套件並取得下載指令。</p>
+<p><img src="images/pypi_org.png" alt="The Python Package Index" /></p>
+<p>例如開發 AI 程式必備的 pytouch 套件，我們在圖中的搜尋框輸入 pytouch，網站列出所有相關的套件如下圖。</p>
+<p><img src="images/pypi_pytorch.png" alt="The Python Package Index" /></p>
+<p>我們點入第一個 pytouch 項目，畫面如下，告訴你這個套件是由 Meta Platforms (Facebook 的母公司)所擁有的，目前的最新版本是 1.0.2，如果要安裝的話就打指令
+「pip install pytorch」，於是你把這一行指令複製到你電腦的終端機去執行就可以了。</p>
+<p><img src="images/pip_pytorch.png" alt="The Python Package Index" /></p>
+<p>從網路上安裝軟體套件雖然很方便，同時也要非常小心！因為你有可能安裝到設計不良的軟體套件，反而會傷害你的程式與電腦，更糟糕的是、不小心安裝到了駭客們所提供的惡意套件，
+使你的程式變成了幫忙竊密或散布木馬的幫兇，那事情就嚴重了。所以強烈建議你不要基於好奇去安裝不了解的套件，盡量選用大公司出品、已經有眾多使用者的 Python 套件。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="furthermore_zh.htm">下一頁: 此外...</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

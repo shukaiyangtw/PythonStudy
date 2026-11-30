@@ -1,0 +1,268 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>記憶體與例外處理 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                記憶體與例外處理</div>
+
+            <div class="action_bar_button">
+                <a href="tryexcept_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="tryexcept_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a class="toc_current" href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<p><em>這個章節的內容是初學者通常不太重視的部分，你可能暫時用不著，但是還請把這些觀念記在腦袋裡，至少知道 Python 語言有這些東西。</em></p>
+<h2>垃圾回收機制 (Garbage Collection, GC)</h2>
+<p>本章節我們要思考一個問題：在此之前，不管是單一數值的數字或字串，或是包含多筆資料的串列、字典、集合這些容器，我們在程式碼當中都是宣告了就直接用了，
+從我們宣告變數的那一刻，那些資料就會佔用記憶體，那麼當程式越跑越久，記憶體是不會越佔越多、越剩越少，然後程式就崩潰中止了？其實現在的程式語言大多具備記憶體的
+<strong>垃圾回收機制 (Garbage Collection, GC)</strong>，在我們看不到的地方，Python 直譯器其實一值在監視記憶體的使用情況，如果某一塊記憶體已經沒有任何變數指向它，
+可能是該變數指向其他資料，或是該變數被消滅，這塊記憶體也就不會在後續的程式碼當中被使用，那麼這塊記憶體就屬於可以被回收的「垃圾」，Python 直譯器會自動找適當的時機釋放它。</p>
+<p>有一些程式語言要求程式設計者必須自負 <strong>申請配置(allocate)</strong> 記憶體來使用，使用過後也必須自負 <strong>釋放(release / free)</strong> 記憶體的責任，例如 C 語言就是如此，
+好處當然是程式設計者對於記憶體用量的拿捏有絕對的掌握，壞處是一旦程式設計者不小心，配置了記憶體卻忘了釋放，那麼就在主記憶體中留下了永遠不會被找回來的孤兒，
+這種情形稱為 <strong>記憶體洩漏(memory leak)</strong>，這樣的程式執行久了確實可能造成記憶體用盡而崩潰中止，另外一種情形是忘了某一塊記憶體已經被釋放了，程式卻還去讀寫它，
+或是讀寫了配置範圍之外的部分，例如對只有 5 個項目的陣列中讀寫了第 6 個項目，這種情形稱為 <strong>記憶體存取違規(memory access violation)</strong>，同樣會造成程式崩潰中止，
+這種動不動就造成程式中止的情況是許多程式設計初學者的噩夢。</p>
+<p>既然記憶體方面的失誤這麼容易造成程式的崩潰中止，許多程式語言乾脆就引入這套 GC 機制，也就是從程式語言中剃除釋放記憶體的指令或函數，把「何時釋放記憶體」
+的決定權全部交給直譯器(或一些執行時期的輔助軟體元件)，對初學者友善一點，but...人生就是這個「but」...。</p>
+<h2>強制釋放記憶體的指令：del</h2>
+<p>即使是在具備  GC 機制的程式當中，我們有時候也會有「急需大量記憶體」的情況，例如我們的程式碼剛剛將一張超級大圖片讀進記憶體、處理完畢了，根據 GC 的處理原則，
+在我們的程式流程離開目前所在的程序之前，這張圖片所佔用的記憶體都不會被釋放，而我們又急需記憶體來讀取下一張圖片，這時候怎麼辦呢？所以許多具備 GC 機制的程式語言會留有後手：
+一個強制銷毀變數，進而釋放其記憶體的指令(如果已經沒有其他變數共用此記憶體)，在 Python 語言，這道指令是 del，任何變數在 del 之後，都會回復到為宣告前的狀態，也就是「不存在」，
+請見下面的執行例子：</p>
+<p><img src="images/powershell15.png" alt="Windows PowerShell" /></p>
+<p>在這個例子中，先宣告了一個 grades 串列、就像我們在前幾個章節做的那樣，接著執行 print(grades)，於是 Python 直譯器將串列的內容顯示出來，沒有問題。
+之後我們執行了指令「del grades」然後再次執行 print(grades)，這時候 Python 直譯器回報錯誤 NameError、變數 grades 不存在。</p>
+<p>其實 del 指令的用途很多，除了銷毀整個變數以外，它可以用來銷毀部分的串列、部分的字典項目，達到跟它們的 pop( ) 方法相同的效果，例如：</p>
+<pre><code class="language-python">del grades[2:5]   # 刪除串列 grades 串列索引 2～5 的部分
+del grades[&quot;William&quot;]  # 刪除字典 grades 中鍵為 &quot;William&quot; 的項目
+</code></pre>
+<p>須注意的是 del 銷毀的是「變數」，GC 機制並不會在 del 之後馬上啟動，如果你想在程式中要求 GC 機制立刻啟動、立刻釋放記憶體，你還需要呼叫 gc.collect( )。</p>
+<pre><code class="language-python">import gc
+gc.collect( )
+</code></pre>
+<h2>例外處理(Exception Handling)</h2>
+<p>在程式設計的哲學方面，我們有許多追求的目標，其中一個就是 <strong>穩健性(robustness)</strong>，簡單來說就是程式抵禦外部各種奇怪怪的狀況，仍然能夠維持正常運作的能力，舉例來說，
+本課程先前的範例程式 BMI 計算，一開始的版本 <a href="examples/GetBMI.py">GetBMI.py</a> 只要輸入錯誤程式就會崩潰中止，到 <a href="examples/GetBMI3.py">GetBMI3.py</a> 版本會在進行計算之前，
+反覆確認有輸入數值且在正常範圍內，才會進入 BMI 計算環節，於是遺漏或錯誤輸入變不會使程式中止，這就是增加了程式的穩健性。</p>
+<p>於是在程式的每一個重要環節，執行運算前利用  if 語法盡可能地檢查輸入的資料，有缺漏的資料就補上預設值或要求重新輸入，在運算之後盡可能地檢查傳回值，
+確定此運算步驟已經完整地成功了，才進入下一個環節，如此一來便可以最大程度地防止程式因為錯誤的資料而中止，but...人生就是這個「but」...。</p>
+<p>有一些錯誤是無法以 if 判斷式預防的，一定要等到執行了才知道會不會出錯，比方說你的程式現在要讀取一個檔案，即使在程式中檢查了檔名是否正確、預先檢查檔案是否存在，
+可是你一定要開始讀取檔案了，才可能知道「權限不足」、「檔案損毀不完全」、「記憶體用盡」這些錯誤，寫入檔案的時候也是，寫入過程中才可能知道「磁碟已滿」這樣的錯誤，
+像這些在程式執行當中 <strong>try</strong> 了某段程式碼才會遇上的錯誤類型，稱之為 <strong>例外(exception)</strong>，如何在程式執行當中 <strong>捕捉(catch)</strong> 這些例外狀況並處理，也是程式語言中的重要語法。</p>
+<p>程式語言的 <strong>例外處理(Exception Handling)</strong> 語法包含兩部分：「要捕捉例外的程式碼區塊」以及「要捕捉的例外類型」，以 Python 語言來說，其語法為：</p>
+<pre>
+ try:
+    要捕捉例外的程式碼區塊
+
+except 例外類型1:
+     處理例外類型1的程式碼
+
+except 例外類型2:
+     處理例外類型2的程式碼
+...
+
+except Exception as e:
+    處理剩下的所有例外(例外類型與訊息在 e 裡)
+
+else:
+    沒有發生例外的情形要執行的程式碼
+
+finally:
+    無論有沒有發生例外，都一定要執行的程式碼
+</pre>
+<p>下面的例子把 BMI 計算由事前過濾數值改成在執行過程中捕捉例外的版本 <a href="examples/GetBMI4.py">GetBMI4.py</a> 如下：</p>
+<pre><code class="language-python">try:
+    height = float(input(&quot;Input your height (cm): &quot;)) / 100
+    weight = float(input(&quot;Input your weight(kg): &quot;))
+    bmi = weight / (height * height)
+
+except ValueError: 
+    print(&quot;Ivalid input, must be a number!&quot;)    # 輸入的不是數字，float( ) 引發 ValueError
+
+except ZeroDivisionError:    
+    print(&quot;The height can not be zero!&quot;)    # 身高輸入為 0，bmi=weight/(height*height) 引發 ZeroDivisionError
+
+else:
+    print(f&quot;Your BMI is {bmi:.2f}&quot;)    # 沒有任何例外，顯示計算完成的 bmi 值
+
+finally:
+    print(&quot;Program finished.&quot;) 
+</code></pre>
+<p>執行結果如下，故意輸入 0 身高，引發 ZeroDivisionError:</p>
+<p><img src="images/powershell16.png" alt="Windows PowerShell" /></p>
+<p>只要是發生的例外有被捕捉，程式就不會中止，至於每個函數可能會引發什麼例外，就必須參考該函數的說明文件了，以下是一些常見的例外類型：</p>
+<table>
+<thead>
+<tr>
+<th>例外名稱</th>
+<th>意義</th>
+<th>可能引發原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SyntaxError</td>
+<td>語法錯誤</td>
+<td>打錯字，漏了冒號，少了括弧，使用保留字作為變數名稱...</td>
+</tr>
+<tr>
+<td>NameError</td>
+<td>名稱錯誤</td>
+<td>使用了未宣告過的變數，變數名稱打錯字或大小寫...</td>
+</tr>
+<tr>
+<td>TypeError</td>
+<td>資料型態錯誤</td>
+<td>使用了不適用的資料型態，例如 input( ) 數字未經過 int( ) 或 float( ) 轉換進行四則運算...</td>
+</tr>
+<tr>
+<td>ValueError</td>
+<td>數值錯誤</td>
+<td>資料型態正確，但是數值不恰當，例如把根本不是數字的字串交給 int( ) 轉換成整數...</td>
+</tr>
+<tr>
+<td>IndentationError</td>
+<td>縮排錯誤</td>
+<td>應縮排而未縮排，或是同一個區塊內的程式碼行縮排卻不一樣多...</td>
+</tr>
+<tr>
+<td>IndexError</td>
+<td>索引錯誤</td>
+<td>輸入 [ ] 運算子的索引值超出了串列或集合本身的長度...</td>
+</tr>
+<tr>
+<td>ZeroDivisionError</td>
+<td>除以零</td>
+<td>除法運算式中的除數為零...</td>
+</tr>
+<tr>
+<td>FileNotFoundError</td>
+<td>檔案不存在</td>
+<td>找不到指定的檔案或目錄。</td>
+</tr>
+<tr>
+<td>FileExistsError</td>
+<td>檔案已存在</td>
+<td>建立已存在的檔案或目錄。</td>
+</tr>
+<tr>
+<td>PermissionError</td>
+<td>權限錯誤</td>
+<td>缺少執行操作的權限（例如寫入受保護的目錄）</td>
+</tr>
+<tr>
+<td>IsADirectoryError</td>
+<td>非檔案</td>
+<td>把目錄當成檔案進行操作。</td>
+</tr>
+<tr>
+<td>NotADirectoryError</td>
+<td>非目錄</td>
+<td>把檔案當成目錄進行操作。</td>
+</tr>
+<tr>
+<td>TimeoutError</td>
+<td>逾時錯誤</td>
+<td>系統層級操作逾時。</td>
+</tr>
+<tr>
+<td>ConnectionError</td>
+<td>網路連線錯誤</td>
+<td>網路連線相關的錯誤。</td>
+</tr>
+</tbody>
+</table>
+<p>例外錯誤的類型那麼多，我怎麼知道要捕捉一種錯誤？有個小技巧是直接讓程式回報錯誤的名稱和原因，然後在試驗中逐步改進程式，把上面的例子改成只顯示錯誤類型和原因的
+<a href="examples/GetBMI4.1.py">GetBMI4.1.py</a> 版本如下，其中 repr( ) 函數會把例外 e 的錯誤名稱和訊息組織成字串，偵錯的時候很有用：</p>
+<pre><code class="language-python">try:
+    height = float(input(&quot;Input your height (cm): &quot;)) / 100
+    weight = float(input(&quot;Input your weight(kg): &quot;))
+    bmi = weight / (height * height)
+
+except Exception as e:
+    print(repr(e))
+
+else:
+    print(f&quot;Your BMI is {bmi:.2f}&quot;)
+
+finally:
+    print(&quot;Program finished.&quot;)   
+</code></pre>
+<p>為什麼不把整個程式都放進 try 區塊裡就好了？或是讓 Python 直譯器打從一開始就全程處於「捕捉例外中」的狀態？因為放在 try 區塊裡的程式碼會執行執行得比較慢，
+所以程式設計者通常只會把跟輸出入或網路相關的程式碼放在裡面。</p>
+<h2>為存在而存在的指令：pass</h2>
+<p>這個指令的效果就是「完全沒有效果」，那為什麼 Python 要有這個指令呢？因為有些狀況下，依語法必須要有程式碼，但是我們又真的什麼都不想做，比方說某段程式碼可能會產生例外，
+所以我們使用了 try...except 語法，但是又決定 <strong>無視</strong> 所有的例外、不做任何處理、連顯示都不要，這種時候就可以在 except 區塊放一個 pass 指令，你可以把上例中的「print(repr(e))」
+換成一行 pass 試試看。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="filerw_zh.htm">下一頁: 檔案處理</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

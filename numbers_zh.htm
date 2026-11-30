@@ -1,0 +1,355 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>數字型態與運算 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                數字型態與運算</div>
+
+            <div class="action_bar_button">
+                <a href="numbers_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="numbers_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a class="toc_current" href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>數字資料型態</h2>
+<p>說到資料(data)，直覺無非就是數字(numbers)跟文字(text)，然而在電腦裡，電子訊號只有 0 與 1，一個只有 0 與 1 的資料稱為一個位元(bit)，所有的程式語言
+實際上都是用有限數量的位元組去表達一個更大的數字，而有了數字以後就可以為全世界的字母和符號進行編號，於是電腦裡就有了「文字」資料可供使用，
+在這個初學者課程裡，暫且不解說 Python 直譯器如何用 0 與 1 來紀載數字，你只要記得一個重點：</p>
+<p><strong>電腦裡面的數字，其最大值、最小值，到小數點下幾位數的精準度，都是有限的！</strong></p>
+<p>雖然一般用途的程式也用不到這些極限數值，但是在心裡保持這個概念還是很重要的。</p>
+<p>Python 中的基本數字型態有三種：<strong>整數(integer)</strong>、有小數部分的<strong>浮點數(floating-point number)</strong> ，還有只有0與1兩種數值代表 False 跟 True，
+用來記錄判斷結果的<strong>布林數(boolean)</strong>，例如前面提到的 BMI 計算例子：</p>
+<pre><code class="language-python">h = 1.74       # 這是浮點數
+w = 75         # 這是整數
+b = True       # 這是布林數
+</code></pre>
+<p>我們在 Python 程式中使用數字時，不需要特別地去指明它們是什麼型態的數字，Python 直譯器會自動地用合適的型態去紀錄它們，通常有小數部分的數字都會
+自動地被當成浮點數，否則就當成整數，如果數值寫成 True 或  False 而非數字則當成布林數。</p>
+<p>此外，在上面的例子中，井字號 # 到該行行尾的內容都是<strong>註解(comment)</strong>，這是寫給人看的，Python 直譯器不會去處理這些部分，但可以讓閱讀你的程式碼的人
+更容易了解你的程式在做什麼。</p>
+<p>為什麼一樣是數字，在程式語言中卻要區分成整數(integer)和浮點數(floating-point number)兩種型態呢？有兩個原因，原因之一是因為在電腦內部，通常這種
+有小數部分的數字，是記錄成類似科學記號的型式的，例如以 64 個位元來記錄一個浮點數，IEEE制定的標準如下圖，用 1 個位元的 sign bit 來記錄這個數是正是負，
+用 52 位元的 fraction 部分記錄一個 1～2 之間的小數，然後用 11 個位元的 exponent 紀錄這個小數應該乘以 2 的幾次方。而記錄一個整數，則只要記錄它的二進位
+數字就好了。</p>
+<p><img src="images/IEEE754.png" alt="IEEE754 standard" /></p>
+<p>不管是在 Python 直譯器內部還是 CPU 裡面的數值計算電路，整數用的和浮點數用的都是不同的兩套機械碼和電路，所以在程式語言當中，也必須區分整數和浮點數。
+另外一個原因是，整數的除法有時候我們需要的運算是計算到幾分之幾的數值，有些時候我們需要的是取得一個整數商(quotient)和餘數(remainder)，這是用整數型態
+的資料才能進行的。</p>
+<h2>變數命名規則</h2>
+<p>前述的程式碼例子中有一行「h=1.74」，很直覺地這就是要把 1.74 這個數值指派(assign)給 h 這個變數(variable)，其中變數名稱是程式設計者可以任意自訂的，
+但必須符合以下基本規則：</p>
+<ol>
+<li>只能由英數字和底線符號構成，且首字母不可以為數字，但可以為底線。也就是說變數名稱取 2h 是不可以的、會被 Python 直譯器判別為數字，但是取 _h 是沒問題的。</li>
+<li>變數名稱不可以用到保留字，例如 if, else, for, while, break 這些控制程式流程用的指令。</li>
+<li>變數名稱區分大小寫，意即變數名稱如 height, HEIGHT, Height 會被 Python 直譯器視為三個不同的變數。</li>
+</ol>
+<p>變數名稱的程度則沒有限制。雖然用什麼名稱是個人的自由，但是強烈建議盡量使用有意義的字詞，或是已經約定成俗的字母，例如...</p>
+<table>
+<thead>
+<tr>
+<th>常用字母</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x, y, z, w, ...</td>
+<td>未知數</td>
+</tr>
+<tr>
+<td>n, m, ...</td>
+<td>數量</td>
+</tr>
+<tr>
+<td>i, j, k, ...</td>
+<td>索引或計數值</td>
+</tr>
+<tr>
+<td>a, b, c, ...</td>
+<td>多項式係數</td>
+</tr>
+<tr>
+<td>w, h, d</td>
+<td>寬度(或重量), 高度, 深度</td>
+</tr>
+</tbody>
+</table>
+<p>即便如此，單一字母仍然會有混淆的時候，例如程式碼中的 w 到底是寬度(width)還是重量(weight)還是權重呢？所以在命名變數的時候，不妨多打幾個字，變成：</p>
+<p>weight = 75</p>
+<p>這樣的程式碼就比較容易閱讀了，可以的話，變數名稱最好也不要僅限於一個單字，直接用多個英文單字串連起來，常見的串連方式有兩種：</p>
+<ul>
+<li>利用底線串連，例如 num_of_rows</li>
+<li>利用大小寫串連，例如 numOfRows</li>
+</ul>
+<p>命名變數的時候多打幾個字，會讓整份程式碼容易讓人閱讀，不但利人也利己，否則就算是你自己寫的程式，你也很容易過兩個禮拜後再回頭看，自己看不懂自己在寫什麼。</p>
+<h2>數字的運算</h2>
+<p>說到數字的運算當然先想到的就是加減乘除四則運算了，因為 Python 程式碼是純文字檔案，只能用鍵盤上打得出來的符號來代表加減乘除，它們分別是：</p>
+<table>
+<thead>
+<tr>
+<th>運算</th>
+<th style="text-align: center;">符號</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加</td>
+<td style="text-align: center;">+</td>
+<td>x = 3+ 2</td>
+</tr>
+<tr>
+<td>減</td>
+<td style="text-align: center;">-</td>
+<td>x = 3 - 2</td>
+</tr>
+<tr>
+<td>乘</td>
+<td style="text-align: center;">*</td>
+<td>x = 3 * 2</td>
+</tr>
+<tr>
+<td>除</td>
+<td style="text-align: center;">/</td>
+<td>x = 3 / 2</td>
+</tr>
+</tbody>
+</table>
+<p>這部分整數運算和浮點數運算是一樣的，另外還有一些整數特有的運算子：</p>
+<table>
+<thead>
+<tr>
+<th>運算</th>
+<th style="text-align: center;">符號</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相除取商</td>
+<td style="text-align: center;">//</td>
+<td>x = 7 // 2  # 結果 x 為 2</td>
+</tr>
+<tr>
+<td>相除取餘數</td>
+<td style="text-align: center;">%</td>
+<td>x = 7 % 2  # 結果 x 為 1</td>
+</tr>
+<tr>
+<td>次方</td>
+<td style="text-align: center;">**</td>
+<td>x = 3 ** 2  # x 為 3 的 2 次方，等於 9</td>
+</tr>
+</tbody>
+</table>
+<p>Python 程式碼中的運算式和一般數學原則一樣：括弧內的優先算，其他的先乘除後加減，和一般數學式不同的是程式碼當中不管是幾層的括弧都只使用小括弧符號 ( 和 )，
+因為中括弧符號 [ ] 和大括弧符號另有作用，這種時候你就知道前面介紹的程式碼編輯器中、自動顯示對應括弧的功能有多重要了吧！</p>
+<p>除了這些運算子以外，還有一個指派(assign)運算子 = 是我們已經一直在使用著的，等號符號在數學中可以是指派也可以是比較，但通常在程式碼當中只能是指派，
+比較運算子另有其他寫法。一個指派運算子會把右邊的運算式結果指派給左邊的儲存處，如同前面的「h=1.74」 ，兩邊不能對調。</p>
+<p><strong>儲存處 = 運算式</strong></p>
+<p>如上一個包含等號兩邊的程式碼稱為一行<strong>指令敘述(statement)</strong>，當中的運算式可以包含直接的數值、運算的結果、運算或功能函數的結果，或它們的混合，例如前面的 BMI
+計算例子的一行：</p>
+<p>bmi = w / (h * h)</p>
+<p>實際的效果就是：先計算括弧內的 h*h，再計算 w / h<sup>2</sup> 的結果，然後把結果指派給 bmi 變數。相同的道理，當你在程式碼當中看到：</p>
+<p>x = x + 1</p>
+<p>這個在數學上好像不該成立的式子，其實它所做的事情是：先把  x 加一，再把加一後的結果指派給 x 自己，達成的效果就是讓 x 變數累加了 1，像這種把原變數累加或遞減的運算，
+也有一套簡寫的運算子：</p>
+<table>
+<thead>
+<tr>
+<th>累積運算</th>
+<th style="text-align: center;">符號</th>
+<th>例子</th>
+<th>等同效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>累加</td>
+<td style="text-align: center;">+=</td>
+<td>x +=2  </td>
+<td>x = x+2</td>
+</tr>
+<tr>
+<td>累減</td>
+<td style="text-align: center;">-=</td>
+<td>x  -= 2  </td>
+<td>x = x - 2</td>
+</tr>
+<tr>
+<td>累乘</td>
+<td style="text-align: center;">*=</td>
+<td>x  *= 2  </td>
+<td>x = x * 2</td>
+</tr>
+<tr>
+<td>累除</td>
+<td style="text-align: center;">/=</td>
+<td>x  /= 2  </td>
+<td>x = x / 2</td>
+</tr>
+</tbody>
+</table>
+<p>除了四則運算之外，數字之間還需要的運算子是比較，由於等號 = 已經被用於指派，比較兩數是否相等用兩個連續的 = 號來表示：</p>
+<table>
+<thead>
+<tr>
+<th>比較運算</th>
+<th style="text-align: center;">符號</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大於</td>
+<td style="text-align: center;">&gt;</td>
+<td>a &gt; b</td>
+</tr>
+<tr>
+<td>小於</td>
+<td style="text-align: center;">&lt;</td>
+<td>a &lt; b</td>
+</tr>
+<tr>
+<td>等於</td>
+<td style="text-align: center;">==</td>
+<td>a == b</td>
+</tr>
+<tr>
+<td>大於或等於</td>
+<td style="text-align: center;">&gt;=</td>
+<td>a &gt;= b</td>
+</tr>
+<tr>
+<td>小於或等於</td>
+<td style="text-align: center;">&lt;=</td>
+<td>a &lt;= b</td>
+</tr>
+<tr>
+<td>不等於</td>
+<td style="text-align: center;">!=</td>
+<td>a != b</td>
+</tr>
+</tbody>
+</table>
+<p>運算的結果為布林值  True 或 False，這裡也帶出了為什麼需要一種數字型態來記錄判斷或比較結果，因為布林數值之間也有運算子可用：</p>
+<table>
+<thead>
+<tr>
+<th>布林運算</th>
+<th style="text-align: center;">符號</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>兩者皆成立</td>
+<td style="text-align: center;">and </td>
+<td>X and Y</td>
+</tr>
+<tr>
+<td>兩者其中之一成立</td>
+<td style="text-align: center;">or </td>
+<td>X or Y</td>
+</tr>
+<tr>
+<td>True 變 False、False 變  True</td>
+<td style="text-align: center;">not </td>
+<td>not X</td>
+</tr>
+</tbody>
+</table>
+<p>這種布林運算常與判斷式並用，例如前述的 BMI 計算例子，身高輸入的單位為公尺，但是我們講到身高通常是指公分，如果有人以公分輸入身高數值了呢？
+又或者有人以磅數輸入體重數值了呢？所以這個程式我們可以布林運算拒絕不合理的數值。假設我們的程式邏輯是不應該有人超過 3 公尺高，也不應該有人超過300公斤，
+因此如果有人輸入了超過3的身高或超過300的體重數值，我們提示使用者應該以正確的單位輸入身高體重，於是修改程式碼如下：</p>
+<pre><code class="language-python">if  h &gt; 3  or  w &gt; 300:
+    print(&quot;Please input height in meters, weight in kg.&quot;)
+else:
+    bmi = w / (h * h)
+    print(bmi)
+</code></pre>
+<p>這樣的修改能讓你寫的程式更加的友善(friendly)和強健(robust)，較不容易因為錯誤的輸入資料而崩潰。</p>
+<h2>親自動手做：運算式與浮點數誤差</h2>
+<p>打開終端機、啟動 Python 直譯器吧！輸入「a = 1+2」按下 Enter，顯然此刻 a 應該等於 3，再輸入「print( a == 3)」，理所當然地應該顯示 True，如下圖所示。</p>
+<p><img src="images/powershell5.png" alt="Windows PowerShell" /></p>
+<p>沒有任何意外，讓我們用浮點數再算一次，如下圖所示，我們讓 Python 計算「a = 0.1+0.2」，顯然 a 應該等於 0.3，於是「print( a == 0.3)」應該為 True，可是它卻顯示
+False，這是怎麼回事呢？於是我們用「print( a)」查看 a 的數值，發現它居然是 0.30000000000000004 而不是剛剛好 0.3，是 Python 算錯了？還是  CPU 有 bug？</p>
+<p><img src="images/powershell6.png" alt="Windows PowerShell" /></p>
+<p>都不是，這就是我們所強調的，在電腦中、小數位都是用前述的有限位元去「逼近」這個數值，所以浮點數本身就會有誤差存在，兩個浮點數加減乘除之後的數值當然也會有
+「累積的誤差」存在，所以用 == (比較運算子) 去比較兩個浮點數是否「完全相等」就很容易因這份誤差而出錯。</p>
+<p>所以在電腦程式中，我們應該盡量避免用 == 直接去比較兩個浮點數是否完全相等，而是應該比較它們是否「足夠相近」，比方說相減之後的絕對值小於某個容忍值，在 Python
+中有一個方便的函數來做這件事情，如下圖所示，比較  a 和 0.3 的時候用 math.isclose() 函數去取代 ==，它的容忍值大約是 10<sup>-9</sup>，然而這個函數是在 math 軟體套件裡的，
+因此程式一開始需要一行「import math」來引用套件以後才能夠使用此函數。</p>
+<p><img src="images/powershell7.png" alt="Windows PowerShell" /></p>
+
+
+            <p style="text-align:center"><a class="next_button" href="strings_zh.htm">下一頁: 字串處理</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

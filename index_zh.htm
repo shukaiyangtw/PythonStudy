@@ -1,0 +1,149 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>概觀 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                概觀</div>
+
+            <div class="action_bar_button">
+                <a href="index_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="index_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a class="toc_current" href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h1>初學 Python 程式設計</h1>
+<p>簡單來說，程式(program)是一份讓電腦遵循執行的條列命令書，而程式語言(programming language)就是撰寫這份文件所用的語言，在其中，要讓電腦逐條執行命令句依序條列，
+再加上一些註明「什麼情況下才要執行某一些命令」的判斷，以及「這一些命令要重複幾次」的迴圈，就構成了基本的程式，也因此，程式中的命令句看起來很像英文和數學多項式
+的混合體，並不複雜。</p>
+<p>而在數十種程式語言當中，Python 是最容易學習的一種直譯式語言，因為寫起程式來不需要使用特定的軟體，不需要先學習電腦科學的知識基礎，程式架構簡單到就算只有一行指令
+也能動；除此之外，學習 Python 是一件 CP 值非常高的事情，因為網路上龐大的免費套件庫讓人能夠用 Python 撰寫視窗應用程式、網路服務、以及 AI 程式等等，後續發展非常寬闊，
+使得 Python 長年位居 <a href="https://www.tiobe.com/tiobe-index/">TIOBE：最多人使用的程式語言排行榜</a> 的榜首。</p>
+<h2>什麼是程式語言？</h2>
+<p>顧名思義，程式語言就是人類用來撰寫讓電腦執行的程式用的語言，通常和英文很類似，由過去的軟體工程師所創造，然而在電腦中，大部分的程式是由 CPU 執行的，它只看得懂 0與1
+構成的電子訊號，每一款 CPU 能讀取並執行的電子訊號表稱為它的<strong>指令集(instruction set)</strong>，所以要令 CPU 執行以程式語言撰寫的程式文件，在這之間便需要「翻譯軟體」，而翻譯
+好的電子訊號文件稱為<strong>機械碼(machine code)<strong>或</strong>本地碼(native code)</strong>，相對的，翻譯前的程式文件便稱為<strong>原始程式碼(source code)</strong>。</p>
+<p>就像我們跟外國人溝通的時候需要翻譯人員、人類用程式碼跟 CPU 溝通的時候也需要的翻譯一樣，翻譯員的常見工作有兩種，一種是「即時口譯」，一種是「全文翻譯」，即時口譯是
+你講一句或一小段話，他翻譯一句或一段，全文翻譯是你把整份文件交給他，他全部翻譯好以後交還給你另一份譯文。</p>
+<p>相同的概念，程式語言可以粗略地分為**直譯式語言(interpreted language)<strong>和</strong>編譯式語言(compiled ianguage)**兩種，使用直譯式語言的時候，被稱為直譯器(interpreter)的軟體
+必須一直開啟著，你輸入一行原始程式碼或是提供包含一段原始程式碼的文件檔案，它立刻分析解讀原始碼，並且立刻令電腦執行；使用編譯式語言的時候，被稱為編譯器(compiler)的
+軟體將整份原始程式碼文件翻譯成機械碼文件、例如製成 Windows 系統下可執行的 .exe 檔案，之後你隨時可以直接執行該檔案，執行時不在需要翻譯員(直譯器或編譯器)。</p>
+<p><img src="images/whatspl_zh.jpg" alt="直譯式語言 vs 編譯式語言" /></p>
+<p>通常直譯式語言會比編譯式語言簡單易學，就像我們學習英文的時候，學會寫一個句子當然比學會寫整篇作文容易，對初學者來說，嘗試性地寫幾句指令、馬上執行、能夠馬上看到結果，
+學習門檻當然比較低；使用編譯式語言開發軟體的時候，就算再簡單的程式也必須寫出完整的程式架構，編譯器才能處理，而且通常在將原始程式碼編譯成可執行檔案的時候，需要做的
+工作不只有「編譯」這個步驟而已，而是將此程式執行時期所需的各種設定、各種相關資料、相關檔案都一起打包進去，所以編譯軟體會比直譯器複雜得多，學習編譯軟體的使用又是
+另一道門檻。</p>
+<p>然而，拿直譯式語言與編譯式語言相比較的優缺點也很明顯，以直譯式語言開發程式雖然學習門檻較低、也比容易偵測錯誤並修正，但是程式每次要執行的時候都需要直譯器來翻譯，
+所以執行效率較低，此外，如果你寫的程式要交給別人使用、在其他電腦上執行，那就必須先在其他電腦打造相同的執行環境，以 Python 為例，必須先在那部電腦安裝 Python 直譯器
+以及所有使用到的軟體套件，在這方面，編譯式語言開發的軟體就只要交付打包好的執行檔或安裝檔，執行的時候直接以機械碼執行，所以執行效率的時候也快得多。最後還有一個考慮點，
+以直譯式語言開發的程式在交給別人使用的時候，原始程式碼會被人看光光，當中如果包含獨家技術或商業機密也可能會被人抄襲，這是開發軟體的公司所不樂見的。</p>
+<table>
+<thead>
+<tr>
+<th>直譯式語言</th>
+<th>編譯式語言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>- 學習門檻較低</td>
+<td>- 學習門檻較高</td>
+</tr>
+<tr>
+<td>- 容易偵錯除錯</td>
+<td>- 較難偵錯除錯</td>
+</tr>
+<tr>
+<td>- 執行效率較低</td>
+<td>- 執行效率較高</td>
+</tr>
+<tr>
+<td>- 在其他電腦執行須先打造相同的電腦環境</td>
+<td>- 容易移到其他電腦執行</td>
+</tr>
+<tr>
+<td>- 會被看到原始程式碼</td>
+<td>- 不會被看到原始程式碼</td>
+</tr>
+</tbody>
+</table>
+<p>Python 是一種非常熱門的直譯式語言，當然會具有以上的優缺點，無論如何，它非常適合作為初學者先接觸的第一種程式語言，也適用於各種需要用到自製程式的資料處理或研究工作，
+所以無論你將來是否想要從事資訊科技相關的職業生涯，先學習 Python 都沒有壞處，也不會是浪費時間。</p>
+<h2>初學者如何學習程式語言</h2>
+<p>一句話，就是<strong>多動手寫程式</strong>！同時也可以多看看別人寫的範例程式碼，直接問AI或是直接抄襲都無所謂(僅限學習階段)。初學者學習任何一種程式語言的時候，看著別人寫得密密麻麻
+的程式碼，或是書店裡厚厚一本、動輒幾百上千頁的教學書籍，常常會心生畏懼，更有人以為要將這龐大的內容都背進腦袋裡才能開始寫程式，這是完全錯誤的誤會！每一種程式語言的
+核心都只有少量的保留字(reserved word)，用來管制程式的流程，例如「if」，在寫程式的時候任何自訂名稱都不可以使用這些字，而程式中密密麻麻的，帶著括弧的「字」例如「min( )」，
+這些是函數(function)，每一個函數都是別人先幫你寫好的程式碼片段、讓你可以直接用的功能，對於這些大量的函數名稱，你是不用背下來，你所需要的只有「知道它們的存在」就夠了，
+寫程式會想到使用它們，而不必自己傻傻地再把相同功能的程式碼重寫一遍，至於使用它們的方法，到需要用的時候再翻查範例程式或是直接問AI都可以，坊間那些厚厚的程式設計書籍，
+有一大半都是在介紹常用函數的使用方法，你現在要學習 Python 語言，不必急著熟悉這些函數的用法，先動手能寫出第一個簡短的程式開始。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="preparation_zh.htm">下一頁: 準備工作</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

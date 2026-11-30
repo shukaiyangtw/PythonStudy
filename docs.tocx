@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <home lang="en" url="https://shukaiyangtw.github.io/studies_en.htm">Home</home>
+  <home lang="zh" url="https://shukaiyangtw.github.io/studies_zh.htm">首頁</home>
+  <toc>
+    <chapter name="index">
+      <title lang="en">Overview</title>
+      <title lang="zh">概觀</title>
+    </chapter>
+    <chapter name="preparation">
+      <title lang="en">Preparation</title>
+      <title lang="zh">準備工作</title>
+    </chapter>
+    <chapter name="numbers">
+      <title lang="en">Numbers and Operators</title>
+      <title lang="zh">數字型態與運算</title>
+    </chapter>
+    <chapter name="strings">
+      <title lang="en">String Operations</title>
+      <title lang="zh">字串處理</title>
+    </chapter>
+    <chapter name="flowctrl">
+      <title lang="en">Flow Control</title>
+      <title lang="zh">流程控制</title>
+    </chapter>
+    <chapter name="lists">
+      <title lang="en">Lists</title>
+      <title lang="zh">萬用的容器：串列</title>
+    </chapter>
+    <chapter name="searchsort">
+      <title lang="en">Searching and Sorting</title>
+      <title lang="zh">搜尋與排序</title>
+    </chapter>
+    <chapter name="datastrucs">
+      <title lang="en">Tuple, Dictionary, Set</title>
+      <title lang="zh">數組、字典、集合</title>
+    </chapter>
+    <chapter name="func">
+      <title lang="en">Define Functions</title>
+      <title lang="zh">自建函數</title>
+    </chapter>
+    <chapter name="tryexcept">
+      <title lang="en">Memory and Error Handling</title>
+      <title lang="zh">記憶體與例外處理</title>
+    </chapter>
+    <chapter name="filerw">
+      <title lang="en">File Handling</title>
+      <title lang="zh">檔案處理</title>
+    </chapter>
+    <chapter name="oop">
+      <title lang="en">Compound Objects</title>
+      <title lang="zh">複合資料結構</title>
+    </chapter>
+    <chapter name="modular">
+      <title lang="en">Modular Design</title>
+      <title lang="zh">模組化設計</title>
+    </chapter>
+    <chapter name="furthermore">
+      <title lang="en">Furthermore...</title>
+      <title lang="zh">此外...</title>
+    </chapter>
+  </toc>
+</doc>

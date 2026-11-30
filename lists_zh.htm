@@ -1,0 +1,278 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>萬用的容器：串列 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                萬用的容器：串列</div>
+
+            <div class="action_bar_button">
+                <a href="lists_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="lists_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a class="toc_current" href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>串列(list)</h2>
+<p>前面已經介紹了基本的數字與文字資料型態、運算、以及迴圈，電腦的優勢就在於能夠成批地處理大量資料，但是大量的資料需要「容器」，Python
+語言最基本、最萬用的資料結構就是 <strong>串列(list)</strong>，其實語法非常地簡單，此前也已經使用多次了，就是以中括弧 [ ] 包裹多筆資料，並且依索引值取得數值或賦予數值，
+使用 len( ) 函數可以取得串列的長度，也就是裡面的資料項目數量，再次提醒，所有的索引值都是從 0 開始的，見下面的例子：</p>
+<pre><code class="language-python">grades = [  70, 83, 55, 96, 88, 91, 58, 76, 92, 68  ]   # 數字的串列
+fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]   # 字串的串列
+empty_list = [ ]   # 空串列
+
+print(grades[4])    # 取用第 5 位同學的分數
+fruits[3] = &quot;pineapple&quot;  # 把第 4 個水果從 mango 換成 pineapple
+</code></pre>
+<p>如果你接觸過其他程式語言的語法，你可能會覺得「這不就是 <strong>陣列(array)</strong> 嗎？」在此強調，在 Python 語言中串列和陣列是不同的資料結構，
+雖然非常相似，但是 Python 的陣列要求所有的資料都是相同的資料型態，例如一個整數陣列就必須所有的資料都是整數，但是串列可以允許不同型態的資料混合在同一個串列裡，
+例如：</p>
+<pre><code class="language-python">my_data = [  &quot;ShuKaiYang&quot;, 174, 75  ]  
+</code></pre>
+<p>串列中的資料項目也可以是另一個串列，甚至以此構成二維的串列，例如：</p>
+<pre><code class="language-python">family_hw_data = [  [ 174, 75 ] , [ 158, 54 ], [ 161, 42 ] ]   # 一家三口的身高體重
+
+print(family_hw_data[1][0])    # 顯示第2人的身高數值: 158
+</code></pre>
+<p>Python 中的 **陣列(array) **是軟體套件 NumPy 的一種資料結構，雖然表面語法上跟串列(list)非常類似，但是因為所有資料項目都必須是相同型態，因此資料在記憶體當中可以排列得很緊密，
+而且每一筆資料的實際記憶體位置都可以用推算的、而不必用尋找的，所以在處理大量數據的時候會更有效率，在此初學者課程中暫且不介紹，先學習使用最萬用的串列語法。</p>
+<h2>串列的運算子 * 與 [ ]</h2>
+<p>在 Python 語言中，串列(list)的語法和用途是非常重要的，因為許多運算的中間資料都是串列，例如函數要輸入一批資料的時候用串列、要輸出一批資料的時候也傳回一個串列，
+成批的資料要分割用串列、要合併也用串列，何況串列還允許不同型態的資料混合在一起，所以一份 Python 程式碼檔案當中經常到處是串列。</p>
+<p>串列的 * 與 [ ] 運算子和字串的運算子語法和效果都非常類似，* 運算子可以用來產生重複的串列內容，[ ] 運算子除了可以存取特定索引位置的資料以外，還可以擷取串列中的某一段資料，
+並以此建立新的串列(不影響原串列內容)，如下面語法：</p>
+<p>new_list = old_list[ 起始索引 : 終止索引 :  索引遞增量 ]</p>
+<p>你可以在 Python 中試試以下的程式碼：</p>
+<pre><code class="language-python">L = [ 1, 2, 3, 4, 5 ]
+lst = L[0: 5: 2]
+print(lst)     # 輸出 [1, 3, 5]
+</code></pre>
+<p>同樣地，如果 [ ] 中的索引值是負數 -k，則是取得倒數第幾 k 個資料項目，而串列用 * 乘以一個整數 n，則是會產生一個將它重複 n 次的新串列，如下面例子：</p>
+<pre><code class="language-python">L = [ 1, 2 ]
+lst = L * 3
+print(lst)     # 輸出 [1, 2, 1, 2, 1, 2]
+</code></pre>
+<p>到這裡為止，* 與 [ ] 運算子的語法和效果都和字串相同，但是對於串列，* 運算子放在變數前、不乘上數字的時候，還多了兩種用法。當 * 號在等號的右邊、它會把串列 <strong>展開(unpack)</strong>，
+可用於構成新串列：</p>
+<pre><code class="language-python">a= [ 1, 2 ]
+b = [*a, 3, 4]
+print(b)     # 輸出 [ 1, 2, 3, 4 ] 而非二維串列 [ [1, 2], 3, 4]
+</code></pre>
+<p>當 * 號在等號的左邊，用來接收運算結果的時候，它會產生一個串列來接收「剩餘部分」，如下面的例子：</p>
+<pre><code class="language-python">first, *others, last = [1, 2, 3, 4, 5]
+ print(others)     # 輸出 [2, 3, 4]
+</code></pre>
+<p>在這個例子中你可以看到 Python 的一個特色：等號的左邊可以不只一個變數，左邊的變數會「依序」接收右邊的運算結果。</p>
+<h2>利用 + 和 [ ] 運算子增減串列的內容 (不影響原串列)</h2>
+<p>串列的 + 運算子會將兩個串列合併成一個新串列，如下面例子，非常簡單明瞭：</p>
+<pre><code class="language-python">a= [ 1, 2 ]
+b = [ 3, 4]
+lst = a + b
+print(lst)     # 輸出 [ 1, 2, 3, 4 ] 
+</code></pre>
+<p>如果我想併入的是一個新資料，而不是一個新串列，只要把新資料先包裹成串列就可以了：</p>
+<pre><code class="language-python">a= [ 1, 2 ]
+x = 3
+b = [ x ]
+lst = a + b
+print(lst)     # 輸出 [ 1, 2, 3 ] 
+</code></pre>
+<p>如果要從串列中剃除某一個資料元素，可以利用 [ ] 取得兩個「部分串列」，在用 + 將它們合併就可以了，如下例：</p>
+<pre><code class="language-python">a= [ 1, 2, 3, 4, 5 ]
+lst = a[0: 2] + a[3:5]  # 跳過索引為 2 的數字
+print(lst)     # 輸出 [ 1, 2, 4, 5 ] 
+</code></pre>
+<p>雖然本課程在此介紹了這個利用 + 和 [ ] 運算子增減串列內容的方法，但是並不是要推薦這個做法，反而是要強調：這是非常沒有效率的做法！
+因為當中每一個步驟都會在記憶體中產生新的串列，再將它們合併成一個新串列)。</p>
+<p>以 lst = a[0: 2] + a[3:5] 為例，事實上 Python 直譯器執行這一行的時候，先在記憶體從 a 串列複製出 a[0: 2] 串列，再在記憶體中複製了 a[3: 5] 串列，
+然後執行 + 運算子的時候又再產生了 [ 1, 2, 4, 5 ] 新串列，只為了要從原串列刪除一個元素，卻在記憶體中產生了 3 個新串列！如果在你的程式中用這個方法去增減串列的內容，
+只要串列稍微一長，你的程式會執行得又慢又耗費記憶體！</p>
+<h2>增減串列的內容 (修改原串列)</h2>
+<p>所以當我們的目的是要修改串列的內容而不是產生複製品的時候，我們應該使用串列自帶的方法(method)，常用的如下表，假設現有一個串列 a = [1, 2] 和一個串列 b = [3, 4]，以及一項資料  x=3：</p>
+<table>
+<thead>
+<tr>
+<th>運算方法</th>
+<th>意義</th>
+<th>例子</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>append( )</td>
+<td>附加新資料到此串列</td>
+<td>a.append( x )</td>
+<td>a = [1, 2, <span style="color:red">3</span>]</td>
+</tr>
+<tr>
+<td>extend( )</td>
+<td>附加新串列到此串列</td>
+<td>a.extend( b )</td>
+<td>a = [ 1, 2, <span style="color:red">3, 4</span> ]</td>
+</tr>
+<tr>
+<td>insert ( )</td>
+<td>在指定索引位置插入新資料</td>
+<td>a.insert( 1, x )</td>
+<td>a = [1, <span style="color:red">3</span>, 2 ]</td>
+</tr>
+<tr>
+<td>remove( )</td>
+<td>刪除指定資料</td>
+<td>a.remove(2)</td>
+<td>a = [1]</td>
+</tr>
+<tr>
+<td>pop( )</td>
+<td>刪除指定索引的資料，並傳回之</td>
+<td>y = a.pop(0)</td>
+<td>a = [2], y = 1  # 取出串列最前端的資料</td>
+</tr>
+<tr>
+<td>clear( )</td>
+<td>清空整個串列</td>
+<td>a.clear( )</td>
+<td>a = [ ] # 變成空串列</td>
+</tr>
+</tbody>
+</table>
+<p>如果我不是要增減，而是要 <strong>替換</strong> 串列中的內容，那直接使用 [ ] 運算子即可，例如 a[0] = 3，那麼 a 變成了 [ <span style="color:red">3</span>, 2 ]，
+使用以上的方法(method)來更動串列的內容不會在過程中產生新串列，所以執行效率高得多。</p>
+<h2>重要觀念：指派運算子「=」不能複製串列</h2>
+<p>先讓我們看看下面這一段程式碼，很顯而易見地，有一個 a 串列其內容為 [ 1, 2, 3, 4, 5 ]，然後將 b 指派給 a，接著將 b 索引為 2 的資料元素替換為 9，以 print( ) 觀察 a, b 兩串列的內容：</p>
+<pre><code class="language-python">a= [ 1, 2, 3, 4, 5 ]
+b = a
+b[2] = 9
+print(a)
+print(b)
+</code></pre>
+<p>讓我們把這段程式碼貼到 Python 直譯器去執行，結果如下圖：</p>
+<p><img src="images/powershell11.png" alt="Windows PowerShell" /></p>
+<p>執行結果雖然程式碼只有更動了 b[2]，可是 a, b 兩串列的內容都變了，這是怎麼回事呢？這是因為當資料內容不是一個單純的數字的時候，在 Python 裡將資料指派給變數的時候，
+事實上是將該變數 <strong>指派給資料所在的記憶體位址</strong>，以這段程式碼為例，[ 1, 2, 3, 4, 5 ] 在記憶體佔用了一段空間，a=... 將變數名稱 a 指向這段記憶體，而 b = a 又把 a
+指向的記憶體位址指派給 b，所以此時 a 和 b 事實上是指向記憶體的同一個資料物件，透過 b[2] = 9 替換了 [ 1, 2, 3, 4, 5 ] 的第3個元素，後面的 print(a) 和 print(b)
+事實上是顯示同一段記憶體的內容，當然都顯示了  [ 1, 2, 9, 4, 5 ]，不是 b 影響了 a，而是 b 和 a 本來就自始至終都指向同一個資料物件。</p>
+<p>那我們要怎麼知道兩個變數是否指向同一份資料呢？在 Python 中有一個「is」比較運算子會告訴你，同為比較運算子，「==」比較的是其內容數值，「is」比較的是「是否為同一物件」，
+下面的例子可以看出它們的差異。</p>
+<pre><code class="language-python">a = [ 1, 2, 3 ]
+b = [ 1, 2, 3 ]
+print(a == b)  # 顯示 True
+print(a is b)   #顯示 False
+</code></pre>
+<p>上面的例子中，a 和 b 各自指向了一個個別建立、內容相同的兩份串列資料，因此「==」比較其內容傳回 True，「is」比較其記憶體位址傳回 False，我們把 b = [ 1,2,3 ] 改成「b = a」，
+此時「==」和「is」比較都顯示 True 了。</p>
+<pre><code class="language-python">a = [ 1, 2, 3 ]
+b = a
+print(a == b)  # 顯示 True
+print(a is b)   #顯示 True
+</code></pre>
+<p>這裡揭露了一個初學者常見的盲點：指派運算子「=」不能用來複製資料結構，不只是串列，對之後其他的容器或自訂資料結構也皆是如此，那我們要如何複製串列呢？很簡單，利用上面提到的
+[ : : ] 運算即可。</p>
+<pre><code class="language-python">a= [ 1, 2, 3, 4, 5 ]
+b = a[ : ]
+b[2] = 9
+print(a)
+print(b)
+</code></pre>
+<p>把上面例子中的 b = a 修改為 b = a[ : ]，不必填寫數字，因為起始索引本來就預設是 0，終止索引本來預設是串列長度，索引遞增量本來就預設是 1 而且可以忽略不寫，所以 [ ] 只要放一個冒號即可，
+執行結果如下，由於 b 已經是指向 a 串列的複製品，修改 b 不再影響 a 了：</p>
+<p><img src="images/powershell12.png" alt="Windows PowerShell" /></p>
+<p>其實這裡仍然有一個小小的陷阱，若當 a 串列中還有內嵌串列的時候，b = a[ : ] 複製內嵌串列的時候不會自動地跟著採用 [ : ]  而是仍然試圖以「=」去「複製」之，
+這會導致這些內嵌串列的資料項目仍然指向相同的記憶體位址而非完全複製，為此，Python 準備了一個名為 copy 的軟體套件來進行 <strong>深度複製(deep copy)</strong>，如下例：</p>
+<pre><code class="language-python">import copy
+a= [ 1, 2, 3,  [ &quot;x&quot;, &quot;y&quot; ] ]
+b = copy.deepcopy(a)
+b[3][1] = &quot;z&quot;
+print(a)
+print(b)
+</code></pre>
+<p>執行結果如下：</p>
+<p><img src="images/powershell13.png" alt="Windows PowerShell" /></p>
+<h2>字串的分割與合併</h2>
+<p>字串(string)和串列(list)有個密不可分的應用是將字串依指定的符號(例如標點符號)分割為字串串列、或是重新將字串串列合併為單一字串，這非常有用！在實際的應用中，
+有時候我們是需要把一句話拆分成多個單字，有時候我們是要把一行用逗號隔開的實驗數據拆分為多個數字字串，再各自轉換為整數或浮點數，都可以透過字串串的 split( )
+方法達成，語法如下。</p>
+<p><strong>輸出的串列 = 字串變數.split( &quot;分隔字元&quot;)</strong></p>
+<p>其中 Python 內建的 split( ) 一次只能指定一個分隔字元，如果有需要依照多種標點符號拆分字串，須另外使用軟體套件「re」的功能，在此不介紹。以下的程式例子依空白拆分句子為串列：</p>
+<pre><code class="language-python">str = &quot;This is a book!&quot;
+lst = str.split(&quot; &quot;)   # 指定依空白分割字串
+print(lst)     # 會輸出 ['This', 'is', 'a', 'book!']
+</code></pre>
+<p>有時候依標點符號拆分下來的單字會帶有空白，可以使用字串的 strip( ) 方法去除頭尾的空白。而 join( ) 方法所做的事和 split( )相反，它把串列中的字串重新連接起來，但是它能做的事情又比字串的
+「＋」運算子更多，它可以在連接字串的時候，插入特定的符號，例如下面例子，你要把實驗數據輸出為以逗號隔開的文字檔案的時候：</p>
+<pre><code class="language-python">lst =  [&quot;70&quot;, &quot;83&quot;, &quot;55&quot;, &quot;96&quot;, &quot;88&quot; ]
+str = &quot;, &quot;.join(lst)   # 指定以&quot;, &quot; 將 lst 中的字串連接起來
+print(str)  # 會輸出 &quot;70, 83, 55, 96, 88&quot;
+</code></pre>
+<p>到目前為止我們只介紹了對於串列內容的建立、編修、以及複製而已，由於串列經常被作為許多演算法暫存資料的容器，Python 語言中跟它有關的語法和觀念相當多，下一章節繼續介紹對於串列資料的搜尋與排序。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="searchsort_zh.htm">下一頁: 搜尋與排序</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

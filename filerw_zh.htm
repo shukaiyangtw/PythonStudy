@@ -1,0 +1,287 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>檔案處理 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                檔案處理</div>
+
+            <div class="action_bar_button">
+                <a href="filerw_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="filerw_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a class="toc_current" href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>開啟文字檔案並讀取</h2>
+<p>到目前為止，我們的程式仍然依賴使用者從鍵盤輸入資料，而且只能將結果顯示在螢幕上，要讓程式可以處理大量資料，終究還是需要從檔案讀取資料，
+處理之後還要能夠寫入到檔案中，以保存結果或再交給下一個程式處理。要讀取檔案之前，首先要開啟檔案，語法如下：</p>
+<p>代表檔案的變數 = open( 檔名, &quot;模式字串&quot;)</p>
+<p>模式字串包含以下的字元來代表開啟模式：</p>
+<ul>
+<li>r  開啟為讀取(read)用途，若檔案不存在會回報 FileNotFoundError 例外。</li>
+<li>w 開啟為寫入(write)用途，若檔案不存在會產生新檔案，若檔案已存在會覆蓋掉。</li>
+<li>a  開啟為附加(append)用途，若檔案不存在會產生新檔案，若檔案已存在，寫入的內容會附加在原檔案尾端。</li>
+<li>x  建立(create)新檔案，若檔案已存在會回報 FileExistsError 例外。</li>
+</ul>
+<p>為什麼有了 w 模式還要有 x 模式呢？視你的用途而定，有時候我們期望程式不要不小心覆蓋掉舊檔案，這種情況下可以考慮用 x 模式來建立檔案。</p>
+<p>模式字串除了以上四種開啟模式以外，還可以指定要把檔案內容當作文字內容(例如 .txt 檔案)、還是一般的二進位檔(例如圖片檔案)。</p>
+<ul>
+<li>t  當作文字(text)檔案讀取，可以使用 readline( ) 方法逐行讀取為字串，或一次以 readlines( ) 方法將整個檔案內容讀取為字串串列。</li>
+<li>b 當作二進位(binary)檔讀取，通常使用  read( ) 讀取指定數量的位元組(bytes)，然後自行解讀檔案格式。</li>
+</ul>
+<p>由於開啟檔案和讀取資料有可能會牽涉到作業系統層級的例外情況，包括檔案不存在(FileNotFoundError)或無讀取權限(PermissionError)之類的錯誤，
+所以把開檔和讀檔的指令包裹在 try-except 區塊中會是個好主意。完成檔案的讀寫以後，記得要使用檔案的 close( ) 方法來關閉檔案，讓我們看看下面的
+<a href="examples/DumpCsv.py">DumpCsv.py</a> 範例程式：</p>
+<pre><code class="language-python">try:
+    f = open(&quot;HeightsWeights.csv&quot;, &quot;rt&quot;)
+except FileNotFoundError:
+    print(&quot;HeightsWeights.csv does not exist!&quot;)
+    exit()
+
+while True:
+    str = f.readline()
+    if str == &quot;&quot;:
+        break
+    print(str)
+
+f.close()
+</code></pre>
+<p>其中文字檔案 HeightsWeights.csv 的內容如下：</p>
+<pre>
+Name,Height,Weight
+Shukai,174,75
+Yitin,158,54
+Cindy,161,42
+</pre>
+<p>在這個例子中，以 &quot;rt&quot; 模式開啟文字檔案 HeightsWeights.csv，並捕捉 FileNotFoundError 例外，如果發生此例外就顯示錯誤訊息以後結束程式。成功開啟檔案以後，
+程式想要以 readline( ) 方法持續逐行讀入，直到 readline() 傳回空字串為止，所以設計成無窮迴圈(while True:)，但是讀取到空字串就以 break 離開迴圈，然後以 f.close( )
+關閉檔案。</p>
+<p>這個範例程式很單純地每次以 readline( ) 讀取到一行 str，就以 print(str) 顯示一行，照理說顯示出來的結果應該會和原檔案完全一樣，但結果卻如下是：
+程式每顯示一行就額外空一行，為什麼會這樣呢？</p>
+<pre>
+Name,Height,Weight
+
+Shukai,174,75
+
+Yitin,158,54
+
+Cindy,161,42
+</pre>
+<p>這是因為 readline( ) 會保留 str 行尾的換行符號「\n 或 \r\n」，而 print( ) 在顯示的時候又會再加上換行符號「\n」，所以等於是每一行都顯示了兩個「\n」。
+要解決這個問題，可以使用前面介紹過的 rstrip( ) 方法，去除 str 尾端的換行符號，再給 print( )顯示，於是上例修改如下：</p>
+<pre><code class="language-python">while True:
+    str = f.readline()
+    if str == &quot;&quot;:
+        break
+    str = str.rstrip()
+    print(str)
+</code></pre>
+<p>如果想要以  readlines( )  一次性的讀取整個檔案的內容，把 while 迴圈替代如下：</p>
+<pre><code class="language-python">try:
+    f = open(&quot;HeightsWeights.csv&quot;, &quot;rt&quot;)
+except FileNotFoundError:
+    print(&quot;HeightsWeights.csv does not exist!&quot;)
+    exit()
+
+lst = f.readlines()
+print(lst)
+
+f.close()
+</code></pre>
+<p>使用 readlines( ) 的好處是它不會在讀入的各行字串尾端附加多餘的「\n」，但是為了要一次性地裝載整個文件檔案的內容，會占用較多的記憶體，顯示結果如下：</p>
+<pre>['Name,Height,Weight\n', 'Shukai,174,75\n', 'Yitin,158,54\n', 'Cindy,161,42']</pre>
+<h2>寫入文字檔案</h2>
+<p>要開啟或建立一個可以寫入的文字檔案，首先要使用 open( ) 以 &quot;wt&quot; 或 &quot;at&quot; 或 &quot;xt&quot; 模式開啟檔案，接下來類似地可以 write( ) 寫入字串，或以 writelines( ) 寫入字串串列。
+需注意的是，write( ) 和 writelines( ) 都不會在寫入的字串尾端附加換行符號「\n」，下面例子把上面的內容另外寫入為另外一個檔案。</p>
+<pre><code class="language-python">f = open(&quot;Another.csv&quot;, &quot;wt&quot;)
+f.write(&quot;Name,Height,Weight\n&quot;)
+f.write(&quot;Shukai,174,75\n\n&quot;)
+f.write(&quot;Yitin,158,54\n'\n&quot;)
+f.write(&quot;Cindy,161,42&quot;)
+f.close()
+</code></pre>
+<p>或是</p>
+<pre><code class="language-python">lst = ['Name,Height,Weight\n', 'Shukai,174,75\n', 'Yitin,158,54\n', 'Cindy,161,42']
+f = open(&quot;Another.csv&quot;, &quot;wt&quot;)
+f.writelines(lst)
+f.close()
+</code></pre>
+<h2>檢查檔案是否存在</h2>
+<p>在上面的例子中，程式捕捉了 open( ) 的時候可能發生的 FileNotFoundError 例外，以此得知檔案是否存在，如果我想要在開啟檔案之前就先預知該檔案是否存在，
+例如、我只是想檢查某些檔案是否存在，如果不存在就從別的地方複製過來、而非開檔寫入，可以使用來自 os 軟體套件的以下函數。</p>
+<pre><code class="language-python">import os
+somepath = &quot;/某個檔案或目錄路徑/&quot;
+
+if os.path.exists(somepath):
+    #此路徑存在 (不分是檔案還是目錄)
+
+if os.path.isfile(somepath):
+    #此路徑存在，而且是個檔案
+
+if os.path.isdir(somepath):
+    #此路徑存在，而且是個目錄
+</code></pre>
+<p>在 os 軟體套件當中也有刪除檔案的函數：</p>
+<pre><code class="language-python">import os
+os.remove(&quot;某個檔案的路徑&quot;)
+</code></pre>
+<h2>親自動手做：讀寫簡單的 CSV 檔案</h2>
+<p>各種試算表或資料庫軟體之間最簡單、最共通的檔案格式就是 CSV 檔案，其名稱單純就是 <strong>以逗號隔開的數值(Comma-separated values, CSV)</strong> 的意思，前面例子所使用的
+<a href="examples/HeightsWeights.csv">HeightsWeights.csv </a> 檔案是一個簡單的範例，它是個純文字檔案、可以被 EXCEL 軟體讀寫， 當中每一行都對應 EXCEL 中的每一列(row)，
+而每一行當中以逗號隔開的數字都對應 EXCEL 中每一列中的一個資料欄(field)，第一列通常是 <strong>標頭列(header row)</strong>，包含的是欄位名稱(如果被 SQL 資料庫軟體匯入的話)，
+第二列開始為 <strong>資料列(data row)</strong>，資料如果本身就包含逗號的話、例如字串或是每千位一逗號的金額數字，該資料必須以雙引號包裹起來。</p>
+<p>其實 Python 有內建的 .csv 讀寫模組 <a href="https://docs.python.org/3/library/csv.html">csv</a>，但在此為了示範文字的檔案的讀寫，我們自行實作了逐行讀入並切割字串的過程。
+綜合以上和前幾個章節的知識，我們可以寫一個從 HeightsWeights.csv 檔案讀寫一家三口的身高體重，計算 BMI 以後再寫入 BMIs.csv 檔案的
+<a href="examples/GetBMIfromCSV.py">GetBMIfromCSV.py</a> 程式如下：</p>
+<pre><code class="language-python"># 定義一個函數來根據身高體重計算 BMI 值:
+def get_bmi(height, weight):
+    meters = height / 100
+    bmi = weight / (meters * meters)
+    return bmi
+
+# 嘗試開啟要讀取的檔案:
+try:
+    f = open(&quot;HeightsWeights.csv&quot;, &quot;rt&quot;)
+except FileNotFoundError:
+    print(&quot;HeightsWeights.csv does not exists.&quot;)
+    exit()
+
+# 準備三個串列來儲存名字、身高、體重:
+names = [ ]
+heights = [ ]
+weights = [ ]
+
+# 第一列是標頭列，直接忽略掉 (讀取，但不指派給任何變數):
+f.readline( )
+
+# 逐列讀取資料列，直到空字串為止:
+while True:
+    str = f.readline()
+    if str == &quot;&quot;:
+        break
+
+    # 去除尾端的換行字元:
+    str = str.rstrip()
+
+    # 依逗號分割讀取到的資料列，例如 &quot;Shukai,174,75&quot; 變成 [ &quot;Shukai&quot;, &quot;174&quot;, &quot;75&quot; ]:
+    lst = str.split(&quot;,&quot;)
+
+    # 把分割好的資料儲存到串列中，並實施必要的轉換 (字串轉整數):
+    names.append(lst[0])
+    heights.append( int(lst[1]) )
+    weights.append( int(lst[2]) )
+
+# 讀取完畢，關閉檔案:
+f.close()
+
+# 準備一個儲存 BMI 值得串列:
+BMIs = [ ]
+
+# 對每個身高體重值計算 BMI 並儲存到串列:
+for i in range( len(heights) ):
+    BMIs.append( get_bmi(heights[i], weights[i]) )
+
+# 嘗試開啟要寫入的檔案:
+try:
+    f = open(&quot;BMIs.csv&quot;, &quot;wt&quot;)
+except Exception as e:
+    print(repr(e))
+    exit()
+
+# 寫入輸出檔案的標頭列:
+f.write(&quot;Name,BMI\n&quot;)
+
+# 逐行寫入名字和計算好的 BMI 數值
+for i in range( len(BMIs) ):
+    str = f&quot;{names[i]},{BMIs[i]:.2f}\n&quot;
+    f.write(str)
+
+# 寫入完畢，關閉檔案:
+f.close()
+</code></pre>
+<p>準備好 HeightsWeights.csv 檔案並在命令列執行「python GetBMIfromCSV.py」之後，就會在同目錄下產生 BMIs.csv 檔案，你可以  EXCEL 去開啟它。</p>
+<p>為什麼程式不直接讀寫試算表或資料庫的原生檔案格式呢？除了複雜以外，要知道 <strong>檔案格式也是有版權</strong> 的，你或許可以找到讓你讀寫商業軟體檔案格式的開源軟體套件，
+但是如果你寫的程式也要公開發表，就必須注意開源軟體套件本身、以及該檔案格式的授權條款是否允許你做這件事。</p>
+<h2>讀取命令列參數</h2>
+<p>程式能夠讀寫檔案了，但是要替換檔案名稱的話，還是要在程式碼裡面修改或是依賴使用者輸入，我們習慣的是在命令列中直接指定檔名，其實以 Python 直譯器執行某個 .py
+檔案的時候，所有的命令列參數就已經以字串串列的形式，儲存在 sys.argv 裡了，如下面的 <a href="examples/ShowArgv.py">ShowArgv.py</a> 範例：</p>
+<pre><code class="language-python">import sys
+print(sys.argv)
+</code></pre>
+<p>執行結果如下，當我們在命令列以 python ShowArgv.py 執行 ShowArgv.py 程式的時候，對 python.exe 來說，ShowArgv.py 其實是它的第一個命令列參數，之後的
+HeightsWeights.csv 是它的第二個命令列參數，於是 sys.argv 串列的內容如下圖。</p>
+<p><img src="images/powershell17.png" alt="Windows PowerShell" /></p>
+<h2>提前結束程式</h2>
+<p>正常情況下，Python 直譯器執行某個 .py 會一路執行到它的最後一行程式碼為止，但這往往不是我們想要的，例如程式以檔案為輸入資料來源，但是一開始檢查就發現檔案不存在，
+那後續程式碼都沒必要執行了，這時候可以 exit( ) 函數或 quit( ) 函數立即結束程式。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="oop_zh.htm">下一頁: 複合資料結構</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

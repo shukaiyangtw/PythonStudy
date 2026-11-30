@@ -1,0 +1,164 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>準備工作 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                準備工作</div>
+
+            <div class="action_bar_button">
+                <a href="preparation_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="preparation_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a class="toc_current" href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>安裝 Python 直譯器</h2>
+<p>前面說到 Python 是一種直譯式語言，所以第一步當然是要取得 Python 直譯器軟體，其實網路上有一些免安裝的網站版本直譯器，例如 <a href="https://pythoncompiler.io/">Online Python Compiler</a>，
+你只要把你的程式碼貼上去，就可以在網站上執行，但是這麼一來就會錯失 Python  最精彩的部分：龐大的 Python 套件社群，畢竟你不能在別人的網站主機上任意地安裝
+Python 擴充套件，但是在你自己的電腦上就可以，所以最好還是學會如何在自己的電腦上布置 Python 相關軟體並直行之。</p>
+<p>到 Python 官方網站(https://www.python.org/) <a href="https://www.python.org/downloads/">下載</a> 最新版本的 Python 軟體，如下圖網站所示，點擊黃色按鈕
+「Download Python install manager」或其他自選版本的 Python installer 並執行，如果安裝過程中詢問你任何問題，例如「要不要將 Python 加到 PATH?」
+或「要不要順便安裝 CPython?」之類的問題，全部都選 Yes 就可以了。</p>
+<p><img src="images/python_org.png" alt="Python 官網" /></p>
+<p>執行上述的安裝程式之後，基本上就可以在這部電腦上撰寫 Python 程式並執行了，以 Windows 作業系統環境下為例，雖然 Python 的程式碼檔案只是普通的文字檔，
+用系統內建的記事本就可以編寫，但是強烈建議你另外安裝一個專門用來撰寫程式碼的免費文字編輯器，例如最常見的 <a href="https://code.visualstudio.com/">Visual Studio Code</a>
+或 <a href="https://notepad-plus-plus.org/">Notepad++</a>，原因就如下圖使用  Notepad++ 的例子，用這些專為程式開發用途的編輯器在寫程式的時候，它們會貼心地把該
+程式語言當中的數值、保留字、常用函數、自訂變數等等字詞用不同的顏色標示，並且顯示行號(line number)，於是當你執行程式出錯時，Python 直譯器會告訴你錯在哪一行，
+你就可以快速地找到那一行並修正。</p>
+<p><img src="images/bmi_py_npp.png" alt="Notepad++ 螢幕截圖" /></p>
+<p>除此之外，這些編輯器會顯示對應括弧，這在程式中編寫運算式的時候很有用，而且當你在打字的時候，編輯器也會猜你是不是要打某個函數名稱，例如我在程式中
+準備使用 print( ) 函數，剛打了「pr」底下就跳出了 print 函數讓我選用，這就是為什麼前面說到你根本不必去背這些函數的名稱。</p>
+<h2>親自動手做：從終端機執行我的第一個程式</h2>
+<p>在個人電腦上，大部分人都已經習慣透過「視窗應用程式」來使用電腦的各項功能，用滑鼠或觸控點開畫面上的應用程式圖示，接著使用鍵盤與滑鼠持續地操作這些程式，
+然而，早期的電腦操作沒有這些漂亮的視窗畫面，只能透過稱為**終端機(terminal)**的程式連線，只能透過鍵盤輸入控制命令，接收並察看只有文字的輸出結果。這麼「樸素」
+的電腦操作方式到了今天仍然存在，原因之一是當我們經由遠端連線 Linux 主機的時候，往往只能使用終端機指令，原因之二是開發自動控制或 AI 程式的時候，程式本身只能
+從鍵盤、檔案、與螢幕進行純文字的輸出入，反而使得整套程式鏈變得單純。正因為「還是用得著、而且又很單純」，所以大部分程式的學習都會從在終端機上使用的
+**命令列程式(command-line program)**開始，學習 Python 也不例外。</p>
+<p>以 Windows 系統為例，內建有兩個終端機程式，分別是<strong>終端機(PowerShell)<strong>和</strong>命令提示字元(Command Prompt)</strong>，兩者都可以用來執行 Python 直譯器以及以下的常用指令：</p>
+<table>
+<thead>
+<tr>
+<th>終端機指令</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cd</td>
+<td>查看目前所在的目錄</td>
+</tr>
+<tr>
+<td>cd <em>目錄名稱</em>  </td>
+<td>移動到指定的目錄</td>
+</tr>
+<tr>
+<td>cd ..</td>
+<td>回到上一層目錄</td>
+</tr>
+<tr>
+<td>dir</td>
+<td>列出目前目錄裡的檔案</td>
+</tr>
+<tr>
+<td>cls</td>
+<td>清除畫面</td>
+</tr>
+</tbody>
+</table>
+<p>接下來就要請你親自動手做了，首先在 Windows 的選單中尋找 <strong>終端機(PowerShell)</strong> 或 <strong>命令提示字元(Command Prompt)</strong>，擇一開啟，你會看到畫面：</p>
+<p><img src="images/powershell1.png" alt="Windows PowerShell" /></p>
+<p>如上圖例子，畫面的 PS C:\Users\ShuKaiYang&gt; 告訴你目前所在的目錄，在此輸入的任何檔案名稱，都會在這個目錄裡尋找。接著輸入 python 然後按下 Enter 鍵，於是你先前
+安裝的 Python 直譯器就啟動了，畫面出現了版本訊息，並停留在 &gt;&gt;&gt; 等待你逐行輸入 Python 程式碼。</p>
+<p>我們以**身體質量指數(BMI) **的計算來當例子，計算公式是 BMI = 體重 (公斤) 除以 身高(公尺)的平方，以我身高 174cm、體重 75 kg 為例，於是我在 &gt;&gt;&gt; 輸入 h=1.74
+然後按下 Enter 鍵，如下圖所示，似乎沒有發生任何事，只是出現了 &gt;&gt;&gt; 等待你輸入下一行程式碼，這並不是它沒有做工作，python 已經建立了一個名為 h 的變數，
+並把它的數值設定為 1.74 了，只是我們沒有輸入任何要求它顯示的程式碼罷了。</p>
+<p><img src="images/powershell2.png" alt="Windows PowerShell" /></p>
+<p>接著我們逐行輸入 w=75、按  Enter，輸入運算式 bmi = w / (h * h)、按  Enter，最後輸入 print(bmi) 要求它把 bmi 的數值顯示出來，於是畫面顯示 24.772096...，然後回到</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>等待你繼續輸入程式碼，如下圖所示，如果你只要執行到此為止，你可以輸入 exit( ) 結束 python 直譯器，回到 PS C:\Users\ShuKaiYang&gt;，於是你知道你已經離開了
+python 直譯器，回到終端機命令列。</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<p><img src="images/powershell3.png" alt="Windows PowerShell" /></p>
+<p>這就是前面介紹的「即時口譯」方式，你輸入一句 Python 程式碼、直譯器就立刻執行它，但是如果我每次要計算 BMI 的時候都要把這幾行程式碼打一次，也很麻煩！所以我把它
+儲存成 <a href="examples/MyBMI.py">MyBMI.py</a> 檔案，於是我要重複做這件事的時候，我只需要叫 python 直譯器去執行它就好，如下圖所示。</p>
+<p><img src="images/powershell4.png" alt="Windows PowerShell" /></p>
+<p>請注意！圖中的終端機剛啟動的時候，我所在的目錄是 C:\Users\ShuKaiYang，但是我的程式檔案 MyBMI.py 並不在這裡，我如果在這裡執行「python MyBMI.py」，它會說找不到檔案！
+所以我先執行「cd C:\Projects\ShuKaiYang\PythonStudy\examples」切換到檔案所在的目錄，然後才執行「python MyBMI.py」，並且成功地顯示了 24.772096...
+獲得了相同的成果。</p>
+<p>當然這個程式還有很多改進的空間，如果 MyBMI.py 程式只能固定計算身高 174cm、體重 75 kg 的 BMI 值，那也太沒用了！能不能把它改成可以輸入任意的身高體重值？
+可不可以把它改成從某個檔案一次讀取許多人的身高體重、計算所有人的 BMI 值並且進行統計？當然可以！那就是後續課程要介紹的內容。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="numbers_zh.htm">下一頁: 數字型態與運算</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

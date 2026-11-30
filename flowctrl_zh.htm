@@ -1,0 +1,263 @@
+﻿<!doctype html>
+<html lang="zh-Hant-TW">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="Content-Language" content="zh-tw" />
+    <title>流程控制 - shukaiyangtw.github.io</title>
+    <link rel="stylesheet" href="style.css" type="text/css" />
+    <link rel="stylesheet" href="style_toc.css" type="text/css" />
+    <script type="text/javascript">
+        function onTocClicked() {
+             let toc = document.getElementById("toc_div");
+             if (toc.style.display == "block") {  toc.style.display = "none";  }
+             else {  toc.style.display = "block";  }
+        }
+    </script>
+</head>
+
+<body>
+<div id="page_container">
+    <div id="action_bar_row">
+        <div id="action_bar">
+            <div class="action_bar_button">
+                <a href="https://shukaiyangtw.github.io/studies_zh.htm"><img src="images/back.png" /></a>
+                <a class="action_bar_textlink" href="https://shukaiyangtw.github.io/studies_zh.htm">首頁</a>
+            </div>
+
+            <div id="toc_button" class="action_bar_button">
+                <a href="javascript: onTocClicked();"><img src="images/toc.png" /></a>
+                <a class="action_bar_textlink" href="javascript: onTocClicked();">目錄</a>
+            </div>
+
+            <div class="action_bar_title">
+                流程控制</div>
+
+            <div class="action_bar_button">
+                <a href="flowctrl_en.htm"><img src="images/lang.png" /></a>
+                <a class="action_bar_textlink" href="flowctrl_en.htm">English</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="context_row">
+        <div class="context_wrapper" style="position: relative">
+
+        <div id="toc_div"><ul>
+            <li><a href="index_zh.htm">概觀</a></li>
+
+            <li><a href="preparation_zh.htm">準備工作</a></li>
+
+            <li><a href="numbers_zh.htm">數字型態與運算</a></li>
+
+            <li><a href="strings_zh.htm">字串處理</a></li>
+
+            <li><a class="toc_current" href="flowctrl_zh.htm">流程控制</a></li>
+
+            <li><a href="lists_zh.htm">萬用的容器：串列</a></li>
+
+            <li><a href="searchsort_zh.htm">搜尋與排序</a></li>
+
+            <li><a href="datastrucs_zh.htm">數組、字典、集合</a></li>
+
+            <li><a href="func_zh.htm">自建函數</a></li>
+
+            <li><a href="tryexcept_zh.htm">記憶體與例外處理</a></li>
+
+            <li><a href="filerw_zh.htm">檔案處理</a></li>
+
+            <li><a href="oop_zh.htm">複合資料結構</a></li>
+
+            <li><a href="modular_zh.htm">模組化設計</a></li>
+
+            <li><a href="furthermore_zh.htm">此外...</a></li>
+
+        </ul></div>
+
+        <div class="content_div">
+
+<h2>流程控制與程式碼區塊</h2>
+<p>如果一種程式語言只像流水帳一樣，執行固定的步驟，那它的用途就會大打折扣，有用的程式應該要能夠準備很多套腳本，並依實際情況選擇使用，此外，電腦強大
+之處之一就在於能夠快速地執行大量的重複工作，而且已經建立好的腳本還要能夠重複使用於類似的狀況，所以<strong>流程控制(flow control)<strong>和</strong>模組化(modularization)</strong>
+都是每一種程式語言的必備要素。</p>
+<p>這裡不談複雜的軟體架構或工程，基本的流程控制靠的是條件敘述(conditional statement)和迴圈(loop)，也就是指明程式中的哪一部分是在特定條件下才會執行的，
+而程式中的哪一部分又是要重複幾次或重複到滿足特定條件的，首要問題是，這個「部分程式碼」是如何界定的？「第幾行到第幾行」嗎？許多程式語言用大括弧 { }
+來界定那些程式碼屬於同一個<strong>程式碼區塊(code block)</strong>，例如 C/C++、Java、C #、JavaScript 語言都是如此，例如下面的例子，被 { } 包裹的那兩行程式碼是只有當條件
+bmi &gt; 24 成立的時候才會執行的<strong>程式碼區塊</strong>，後面一行的「review_next_user( );」則是區塊外，無論如何都會接著執行的程式碼。</p>
+<pre><code class="language-C">if ( bmi &gt; 24)
+{
+    printf(&quot;You are overweight!&quot;);
+    add_to_diet_list( user );
+}
+
+review_next_user( );
+</code></pre>
+<p>但是 Python 不同，它以「程式碼前的縮排」來界定哪幾行程式碼屬於同一個區塊，同樣的例子以 Python 語言來寫就變成下面的例子，跟在「if bmi &gt; 24:」
+之後的那兩行程式碼前面都有4個空白的縮排，所以被 Python 直譯器判斷為屬於同一個<strong>程式碼區塊</strong>，只有當條件 bmi &gt; 24 成立的時候才會執行，隨後的一行
+「review_next_user( )」因為沒有前置空白，判別為區塊外，是無論如何都會接著執行的程式碼。</p>
+<pre><code class="language-python">if bmi &gt; 24:
+    print(&quot;You are overweight!&quot;)
+    add_to_diet_list( user )
+
+review_next_user( )
+</code></pre>
+<p>以大括弧 { } 界定區塊的語法給予程式設計師「寫作風格」上的自由度，他可以任意決定程式碼的排列樣態，如果你稍微注意一下，你會發現 C 語言每一行的程式碼尾端都有個分號「;」，
+以此界定一行程式碼的結束，就像文章中標點符號一樣，所以 C 語言可以將多句程式碼寫在同一行，也可以將單句程式碼拆成好幾行來寫，而 Python 則是規定基本上每句程式碼就是一行，
+而且程式碼都要縮排程凹凹凸凸的樣子，等於是變相地強迫所有人的寫作風格必須一模一樣。兩種做法都有好有壞，前者強調程式設計者的自由度，後者強調不同程式設計者之間的協作度，
+讓素不相識的共同開發者們容易閱讀彼此的程式碼。</p>
+<p>在程式碼區塊中還可以再有區塊，以 C 語言來說是 { } 之中還可以再有 { }，以 Python 語言來說就是已經縮排的程式碼之中還可有更縮排的程式碼，例如上面的例子中，我們已經在 bmi &gt; 24
+的時候顯示過重，我們要進一步地給 bmi &gt; 27 的人預約去看醫生，於是改寫程式碼如下：</p>
+<pre><code class="language-python">if bmi &gt; 24:
+    print(&quot;You are overweight!&quot;)
+    add_to_diet_list( user )
+
+    if bmi &gt; 27:
+        print(&quot;You must see a doctor!&quot;)
+        make_an_appointment_with_a_doctor( user )
+
+review_next_user( )
+</code></pre>
+<p>在 Python 語言這種強制縮排的規範下，難道我寫程式的時候還要去數每一行程式碼前面有幾個空格嗎？鍵盤上有一個按鍵「Tab」俗稱<strong>跳格鍵</strong>，依照文字編輯軟體的自訂設定不同，
+按一下就是跳 2 格或 4 個空白的寬度，通常也可以設定在跳格之後，在文件中是保留跳格字元(也就是 &quot;\t&quot;)或是要插入同等數量的空白，在寫程式的時候非常地好用。</p>
+<h2>條件敘述</h2>
+<p>當你認知到「有相同縮排的程式碼就是同一個程式碼區塊」之後，我們介紹 if-else 判斷式，語法如下，很直觀地 <strong>如果「if」</strong> 之後冒號，後面接著的縮排區塊就是該情況發生(條件1成立)
+的時候要執行的程式碼，後面選擇性地還可以接續多個 <strong>不然「elif」</strong> (即 else if)的情況下要行的程式碼區塊，以及最後當所有條件都不成立的時候，選擇性地有一個**否則「else」**區塊。</p>
+<pre>
+if <i>條件1</i> :
+&nbsp;&nbsp;當條件1成立的時候要執行的程式碼區塊
+
+elif <i>條件2</i> :
+&nbsp;&nbsp;當條件1不成立、但是條件2成立的時候要執行的程式碼區塊
+
+else:
+&nbsp;&nbsp;當所有條件都不成立的時候要執行的程式碼區塊
+</pre>
+<p>if 和 elif 語法中條件可以是前面介紹過的各種數字與布林運算式，以達成更複雜的邏輯判斷，舉例來說，我要讓一段程式碼只有在條件1和條件2<strong>同時成立</strong>的時候才執行，我可以這樣寫：</p>
+<pre><code class="language-python">if 條件1:
+    if 條件2:
+        兩條件都成立的時候要執行的程式碼區塊
+</code></pre>
+<p>但是也可以更簡潔地利用 and 運算子：</p>
+<pre><code class="language-python">if 條件1 and 條件2:
+    兩條件都成立的時候要執行的程式碼區塊
+</code></pre>
+<h2>親自動手做：顯示BMI警告</h2>
+<p>請你修改先前的 BMI 計算程式碼，我們希望在告知使用者 BMI 值之外，如果數值過輕或過重的時候顯示不同程度的警告訊息。</p>
+<pre><code class="language-python">height = float(input(&quot;Input your height (cm): &quot;)) / 100
+weight = float(input(&quot;Input your weight(kg): &quot;))
+bmi = weight / (height * height)
+print(f&quot;Your BMI is {bmi:.2f}&quot;)
+
+if bmi &lt; 18.5:
+    print(&quot;You are underweight.&quot;)
+elif bmi &gt;= 35:
+    print(&quot;You are extremely obese.&quot;)
+elif bmi &gt;=30:
+    print(&quot;You are moderately obese.&quot;)
+elif bmi &gt;=27:
+    print(&quot;You are slightly obese.&quot;)
+elif bmi &gt;=24:
+    print(&quot;You are overweight.&quot;)
+else:
+    print(&quot;Your BMI is normal.&quot;)
+</code></pre>
+<p>在上面的例子中，第一條判斷是 if bmi &lt; 18.5，當它成立的時候則顯示為過輕(underweight)，當過輕不成立的時候才會檢視 elif bmi &gt;= 35 是否成立，如果成立則顯示過度肥胖(extremely obese)，
+當這兩項判斷都不成立的時候，才會嘗試 elif bmi &gt;=30 是否成立，如果在此成立，則表示 bmi 的數值落在 30 &lt;= bmi &lt;  35 之間(因為 bmi &gt;=30 成立但是 bmi &gt;= 35 不成立)，顯示為中度肥胖(moderately obese)，
+同理，bmi 的數值落在 27 &lt;= bmi &lt;  30 之間(因為 bmi &gt;= 27 成立但是 bmi &gt;= 30 不成立)的時候顯示輕度肥胖(slightly obese)，當以上的 if 和 elif 判斷都不成立的時候，顯示為正常(normal)。</p>
+<h2>迴圈</h2>
+<p>在 Python 語言中有兩種迴圈(loop)來執行重複的工作，而工作內容當然是縮排的程式碼區塊，很直覺地我們有兩種情形需要電腦進行重複的工作，一種是針對「已知數量的資料集合體或數值範圍」，
+對當中每一項資料做一次的工作，另一種是「反覆地做某件事，直到滿足特定條件為止」，前者是 <strong>for</strong> 迴圈，後者是 <strong>while</strong> 迴圈語法所做的事，for 迴圈的語法是：</p>
+<pre>
+for <i>自訂變數</i> in <i>資料集合體</i>
+&nbsp;&nbsp;對於自訂變數進行處理的程式碼區塊
+</pre>
+<p>其中的資料集合體，最常見的就是下一頁要介紹的串列(list)或是以 range( ) 產生的數字範圍，簡單的串列是一個以中括弧包裹起來的資料序列，for 迴圈會依序以<strong>自訂變數</strong>代表當中的每一項資料，
+並執行一遍程式碼區塊，如下面的例子：</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+for fruit in fruits :
+    print(fruit)
+</code></pre>
+<p>這段程式會依序以串列 fruits 中的字串帶入自訂變數 fruit，並各執行一遍 print(fruit)，所以執行結果是把 fruits 中所有的字串都逐行顯示。</p>
+<p>數值範圍函數 range( ) 裡面有三個參數：起始值, 終點, 遞增量，起始值預設為 0、可省略不寫，遞增量預設為 1、也可忽略不寫，以下的迴圈語法中的自訂變數會由起始值開始，在小於終點值的條件下，
+每執行程式碼區塊一次就依遞增量增加自訂變數的值，所以須注意的是迴圈會執行的數值範圍不包括終點值，例如 range(0, 5) 只會將自訂變數由 0 數到 4 而已。</p>
+<pre>
+for <i>自訂變數</i> in <i>range(起始值, 終點, 遞增量)</i>
+&nbsp;&nbsp;對於自訂變數進行處理的程式碼區塊
+</pre>
+<p>以 range( ) 語法修改上面的例子，使用一個整數 i 從 0 數到 4，並以 i 為索引從串列 fruits 中取得資料並逐行顯示。</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+for i in range(5) :
+    print(fruits[i])
+</code></pre>
+<p>如果把上例中的 range(5) 改成 range(0, 5, 2) 就只會顯示第 0, 2, 4 項了，而 while 迴圈的語法就比較單純，跟 if 很類似，差別只在於 if 只會做一次，while 迴圈是只要條件還成立著，就會無限次數地執行下去，
+語法如下：</p>
+<pre>
+while <i>條件</i> :
+&nbsp;&nbsp;當條件成立的時候要執行的程式碼區塊
+</pre>
+<p>使用 while 迴圈的時候特別要注意的是，如果你迴圈中的程式碼無法產生讓條件不成立的情況，那麼你的程式流程就永遠不會跳出這個迴圈，你的程式也就會永遠地僵在這裡，看起來就像是電腦當機了一般，
+這種永不結束的迴圈也稱為無窮迴圈(infinite loop)，以 while 迴圈的語法來取代上面的例子如下：</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+i = 0
+
+while i &lt; 5 :
+    print(fruits[i])
+    i += 1
+</code></pre>
+<p>在這個例子中，我們手動地初始了變數 i 為 0，只要 i &lt; 5 還保持成立，此 while 迴圈就會以 i 為索引從串列 fruits 中取得資料並逐行顯示，關鍵的是迴圈裡的那行 i += 1，如果拿掉了這一行，變數 i
+就會保持在 0 的狀態，因此條件 i &lt; 5 便永遠成立，這段程式會無限次地顯示 &quot;apple&quot; 永不停止，成了一個無窮迴圈。</p>
+<p>但反過來說，在某些程式裡我們是故意要製造這種無窮迴圈的，例如在一些裝置控制程式裡，我們要程式反覆地擷取資料，除非裝置被斷電，我們會故意設計永遠成立的條件，
+或是直接在條件欄位給個布林值 True，例子如下：</p>
+<pre><code class="language-python">while True :
+    m = get_message( )
+    process_message(m)
+</code></pre>
+<p>然而，Python 程式也並不是一定要執行滿 for 迴圈所指定的圈數，或是非得一定要執行到 while 迴圈的條件失效的，有一個 break 指令可以提前離開迴圈，或是以 continue 指令忽略迴圈的剩餘部分，
+直接開始下一圈的工作，例如上面的例子中，我們希望找到 &quot;orange&quot; 就不再顯示其他水果，修改程式如下：</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+for i in range(5) :
+    print(fruits[i])
+    if fruits[i] == &quot;orange&quot;:
+        print(f&quot;oragne is found at index {i}&quot;)
+        break;
+</code></pre>
+<p>執行結果是它只顯示到 orange 為止，顯示「oragne is found at index 2」之後就離開迴圈了，聰明的你會發現，for 迴圈跟 break 的組合非常適合用來做 <strong>搜尋(search)</strong> 的功能。
+而 continue 可以略過迴圈程式碼的其他部分，但是不離開迴圈，例子如下：</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+for i in range(5) :
+    print(fruits[i])
+    if fruits[i] == &quot;orange&quot;:
+        continue;
+    print(f&quot;{fruits[i]} is found at index {i}&quot;)
+</code></pre>
+<p>執行效果是當 for 迴圈執行到 orange 的時候，它略過了該圈的 print(f&quot;{fruits[i]} is found at index {i}&quot;)，所以唯獨只有 orange 的索引值不會被顯示出來。</p>
+<h2>親自動手做：檢查 BMI 程式的輸入</h2>
+<p>在前面的程式中，我們讓使用者以 input( ) 輸入自己的身高體重然後計算 BMI，但是如果使用者輸入了非數字的值，或是一時失誤多按了一下 Enter，可能導致程式錯誤，因此我們要以 while
+迴圈反覆要求使用者重新輸入、直到輸入了合理的數字才進行計算，修改後的程式 <a href="examples/GetBMI3.py">GetBMI3.py</a> 如下：</p>
+<pre><code class="language-python">height = 0  # 給 height 和 weight 一個不合理的初始值
+weight = 0
+
+# 身高小於 1 公尺 或體重小於 30 公斤都視為不合理的值，除此之外，也檢查輸入是否為數字
+while height &lt; 1:
+    str = input(&quot;Input your height (cm): &quot;)
+    if str.isnumeric( ):
+        height = float(str) / 100
+
+while weight &lt; 30:
+    str = input(&quot;Input your weight(kg): &quot;)
+    if str.isnumeric( ):
+        weight = float(str)
+
+# 進行 BMI 計算
+bmi = weight / (height * height)
+print(f&quot;Your BMI is {bmi:.2f}&quot;)
+</code></pre>
+<p>執行效果是除非使用者輸入了100以上的身高或30以上的體重，否則無法離開 while 迴圈，因此當程式流程能夠到達 bmi 計算的時候，已經可以確保身高體重是正確地輸入的合理數值，
+這個程式小技巧經常用來設計程式的「防呆機制」，避免使用者因一時失誤而以錯失再次輸入的機會。</p>
+
+
+            <p style="text-align:center"><a class="next_button" href="lists_zh.htm">下一頁: 萬用的容器：串列</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
