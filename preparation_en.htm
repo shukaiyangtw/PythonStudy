@@ -62,7 +62,90 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<h2>Install the Python interpreter</h2>
+<p>As mentioned, Python is an interpreted language, so the first step is obviously to obtain a Python interpreter software on tour computer. There are some web-based
+interpreters available online, such as the <a href="https://pythoncompiler.io/">Online Python Compiler</a>. You simply paste your code and run it on the website. However, this
+means missing out on the most exciting part of Python: its vast community of Python extensions. After all, you can't arbitrarily install Python extensions on someone
+else's web hosting, but you can on your own computer. Therefore, it's best to learn how to install Python-related software on your own computer and run it directly.</p>
+<p><a href="https://www.python.org/downloads/">Download</a> the latest version of Python software from the official Python website (https://www.python.org/) . As shown below,
+click the yellow button &quot;Download Python install manager&quot; or another version of the Python installer you choose and run it. If you are asked any questions during
+the installation process, such as &quot;Do you want to add Python to your PATH?&quot; or &quot;Do you want to install CPython as well?&quot;, just click &quot;Yes&quot; for all.</p>
+<p><img src="images/python_org.png" alt="Python Official Site" /></p>
+<p>After the installation program, you can basically write and run Python programs on this computer. Taking the Microsoft Windows as an example, although Python code
+files are just ordinary text files and can be written using the built-in Notepad, it is strongly recommended that you install a free text editor specifically for writing code,
+such as <a href="https://code.visualstudio.com/">Visual Studio Code</a> or <a href="https://notepad-plus-plus.org/">Notepad++</a>. The reason is shown in the example of using Notepad++
+below. When writing programs with these editors, they will thoughtfully mark the numerical values, reserved words, commonly used functions, custom variables, etc.
+with different colors and display line numbers. So when you run the program and encounter an error, the Python interpreter will tell you the line number where the
+statement is wrong, and you can quickly find it and correct it.</p>
+<p><img src="images/bmi_py_npp.png" alt="Notepad++ Screenshot" /></p>
+<p>In addition, these editors will display corresponding parentheses, which is very useful when writing expressions in programs. Moreover, when you are typing, the editor
+will guess whether you are going to type a certain function name. For example, if I am going to use the **print( ) **function in my program, as soon as I type &quot;pr&quot;, the print
+function will pop up below for me to choose. This is why you don't need to memorize the names of these functions at all.</p>
+<h2>DIY: Running your first Python program from the terminal</h2>
+<p>On PCs, most people are accustomed to using various functions through &quot;Windows applications,&quot; clicking on the application icon on the screen, and then continuously
+operating these programs using the keyboard and mouse. However, early computer operations lacked these beautiful graphical interfaces; they could only be accessed
+through a program called a <strong>terminal</strong> , where control commands were entered via the keyboard, and text-only output results were received and viewed. This &quot;simple&quot;
+way of operating computers still exists today. One reason is that when we connect to a Linux host remotely, we often can only use terminal commands. Another reason
+is that when developing automatic control or AI programs, the program itself can only input and output pure text from the keyboard, files, and screen, which simplifies
+the entire software toolchain. Because it is &quot;still useful and very simple,&quot; most programming learning begins with <strong>command-line programs</strong> used on the terminal,
+and learning Python is no exception.</p>
+<p>Taking Microsoft Windows as an example, there are two built-in terminal programs: <strong>PowerShell</strong> and <strong>Command Prompt</strong> . Both can be used to execute the Python
+interpreter and the following commonly used commands:</p>
+<table>
+<thead>
+<tr>
+<th>Terminal command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cd</td>
+<td>View the current directory</td>
+</tr>
+<tr>
+<td>cd <em>directory_name</em>  </td>
+<td>Move to the specified directory</td>
+</tr>
+<tr>
+<td>cd ..</td>
+<td>Return to the previous directory</td>
+</tr>
+<tr>
+<td>dir</td>
+<td>List the files in the current directory</td>
+</tr>
+<tr>
+<td>cls</td>
+<td>Clear screen</td>
+</tr>
+</tbody>
+</table>
+<p>Next, you'll need to do it yourself. First, find <strong>PowerShell</strong> or <strong>Command Prompt</strong> in the Windows menu , and open it. You'll see the following screen:</p>
+<p><img src="images/powershell1.png" alt="Windows PowerShell" /></p>
+<p>As shown above, the prompt &quot;PS C:\Users\ShuKaiYang&gt;&quot; tells you your current directory. Any filename you enter here will be searched in this directory.
+Next, type &quot;python&quot; and press Enter. Your previously installed Python interpreter will then start, displaying version information and stopping at &gt;&gt;&gt;,
+waiting for you to enter your Python code line by line.</p>
+<p>Let's take the calculation of <strong>Body Mass Index (BMI)</strong> as an example. The formula is BMI = weight (kg) divided by the square of height (m). For example,
+if I am 174cm tall and weigh 75kg, I would enter h=1.74 in the &gt;&gt;&gt; field and press Enter. As shown in the image below, it seems nothing happens;
+it just displays &gt;&gt;&gt; waiting for you to enter the next line of code. This doesn't mean it didn't do anything. Python has already created a variable named h
+and assign the value 1.74 to it; we just haven't entered any code that requires it to display this value.</p>
+<p><img src="images/powershell2.png" alt="Windows PowerShell" /></p>
+<p>Next, we typed w=75 and pressed Enter. Then we entered the expression bmi = w / (h * h) and pressed Enter. Finally, we typed print(bmi) to display the value of bmi.
+The screen displayed 24.772096... and then returned to &gt;&gt;&gt;.  You are waiting to continue entering code, as shown in the image below. If you only want to
+stop here, you can enter &quot;exit( )&quot; to end the Python interpreter and return to &quot;PS C:\Users\ShuKaiYang&gt;&quot;. Then you will know that you have left the Python
+interpreter and returned to the terminal command line.</p>
+<p><img src="images/powershell3.png" alt="Windows PowerShell" /></p>
+<p>This is the &quot;real-time interpretation&quot; method introduced earlier. You input a line of Python code, and the interpreter executes it immediately. However, it would be
+troublesome to type out these lines of code every time I need to calculate BMI! So I save it as a <a href="examples/MyBMI.py">MyBMI.py</a> file. When I need to do this again,
+I just need to ask the Python interpreter to execute it, as shown in the figure below.</p>
+<p><img src="images/powershell4.png" alt="Windows PowerShell" /></p>
+<p>Please note! When the terminal first starts, as shown in the image, my directory is C:\Users\ShuKaiYang, but my program file MyBMI.py is not there. If I execute
+&quot;python MyBMI.py&quot; here, it will say that the file cannot be found! So I first execute &quot;cd C:\Projects\ShuKaiYang\PythonStudy\examples&quot; to switch to the directory
+where the file is located, and then execute &quot;python MyBMI.py&quot;, and successfully displayed 24.772096... and obtained the same result.</p>
+<p>Of course, there's still a lot of room for improvement in this program. If MyBMI.py can only calculate the BMI value for someone who is 174cm tall and weighs 75kg,
+then it's pretty useless! Could we change it to allow input of any height and weight value? Could we change it to read the height and weight of many people from
+a file at once, calculate the BMI value of everyone, and perform statistical analysis? Of course! That's what we'll cover in the next lesson.</p>
 
 
             <p style="text-align:center"><a class="next_button" href="numbers_en.htm">Next: Numbers and Operators</a></p>
