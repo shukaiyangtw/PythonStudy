@@ -62,8 +62,103 @@
 
         <div class="content_div">
 
-<h2>Design Your Own Functions</h2>
-<p>Here is a list of built-in functions available to Python: <a href="https://docs.python.org/3/builtins/functions.html">Python Built-in functions</a></p>
+<h2>Create your own function</h2>
+<p>Before this, we have used many functions, such as the <strong>input</strong>( ) and <strong>print</strong>( ) functions for inputting and outputting text, or the <strong>max</strong>( ) and <strong>min</strong>( ) functions
+for getting the maximum and minimum values. In fact, functions in programming languages ​​are very similar to the common mathematical function concept, except
+that the operations that can be performed in a function are not limited to mathematical expressions. Basically, any function can be performed, and other functions
+can also be used.</p>
+<p>If we have a mathematical expression y = 2x + 1, and mathematically define a function f(x) = 2x + 1, when we want to know what y equals when x = 3, we substitute 3
+into all x values ​​in the function, and get y = f(3) = 2 * 3 + 1 = 7. This is the familiar mathematical function syntax. In programming languages, f is called the <strong>function name</strong>,
+x is called the <strong>parameter</strong> , and the value returned by the function f to y is called the <strong>return value</strong> . The most basic syntax for creating a function in Python is as follows:</p>
+<pre>
+def <b>function_name</b> ( <i>parameter_name1</i>, <i>parameter_name2</i>, ... )
+    Code blocks within functions
+    return <i>value</i>
+</pre>
+<p>A crucial part of programming languages ​​is enabling programmers to create reusable code. Functions are one of the most fundamental ways to achieve this.
+In Python, functions can even be created within separate .py files and then referenced using the import directive. This eliminates the need to copy and paste
+the same code everywhere. The example <a href="examples/GetBMI5.py">GetBMI5.py</a> below rewrites the previous BMI calculation into a function, making it applicable
+to various data sets.</p>
+<pre><code class="language-python">def get_bmi(height, weight):
+    meters = height / 100  # centimeters to meters
+    bmi = weight / (meters * meters)
+    return bmi
+
+bmi1 = get_bmi(174, 75)
+print(f&quot;Shukai's BMI is {bmi1:.2f}&quot;)
+
+bmi2 = get_bmi(158, 54)
+print(f&quot;Yitin's BMI is {bmi2:.2f}&quot;)
+
+bmi3 = get_bmi(161, 42)
+print(f&quot;Cindy's BMI is {bmi3:.2f}&quot;)
+</code></pre>
+<p>In this example, the input parameters are <em>height</em> and <em>weight</em>, and the return value is <em>bmi</em>. The reserved word <strong>return</strong> allows the program flow to leave
+the function and return to the original call point. If the function does not need to return a value, such as the <strong>print</strong>( ) function which only displays, then return
+does not need a subsequent parameter.</p>
+<p>Let's consider this question: As mentioned earlier, many programmers design functions not only for their own reuse but also potentially as open-source code
+for others. Could programmers who don't know each other inadvertently use the same variable names? For example, in the <strong>get_bmi</strong>( ) function above, we
+used the variables <em>meters</em> and <em>bmi</em>. In the example below, if the program uses variables with the same names elsewhere, will these code snippets interfere
+with each other?</p>
+<pre><code class="language-python">def get_bmi(height, weight):
+    meters = height / 100  # centimeters to meters
+    bmi = weight / (meters * meters)
+    return bmi
+
+meters = 100  # Declare a variable meters and assign it 100
+
+bmi1 = get_bmi(174, 75)   # Call the function for calculation, variable meters is assigned 1.74
+print(f&quot;Shukai's BMI is {bmi1:.2f}&quot;)
+
+print(meters)  # Outputs 100 or 1.74?
+</code></pre>
+<p>The result is that the value displayed by <em>meters</em> is still 100, indicating that the variable with the same name inside the function does not change the variable
+outside the function! Let's modify the program again and try:</p>
+<pre><code class="language-python"># meters = 100
+
+bmi1 = get_bmi(174, 75)   # Declare a variable meters and assign it 100
+print(f&quot;Shukai's BMI is {bmi1:.2f}&quot;)
+
+print(meters)  # Outputs 1.74?
+</code></pre>
+<p>In this example, we added a <strong>#</strong> before &quot;meters = 100&quot; to make the entire line of code a useless <strong>comment</strong>. Finally, <strong>print</strong>(<em>meters</em>) displays
+&quot;NameError: meters undefined!&quot;, indicating that the variable defined inside the function does not exist outside the function at all!</p>
+<p>From these two examples, we can see that using a variable with any name inside a function will not only not affect variables with the same name outside the function,
+but also prevent them from being used outside the function. This means that when designing functions, we don't need to worry about name conflicts between functions
+and external code, or between your function and other people's functions! This feature allows us to confidently divide large programs into many custom functions.</p>
+<p>What if my requirement is to modify the value of an external variable from inside a function? For example, what if I design a variable as a counter or usage statistic,
+and certain functions need to increment its count for calculations? Python actually has some reserved words, <strong>nonlocal</strong> and <strong>global</strong>, which allow you to declare
+within a function that a variable with a certain name should access an external variable with the same name. However, to familiarize beginners with the locality
+of variables , we won't introduce them here. You can search for their syntax if you need to use them someday.</p>
+<h2>Formulate the parameters of functions</h2>
+<p>When using functions in Python, parameters are passed in order by default. For example, in the above example, the function &quot;def get_bmi(height, weight)&quot;
+defines its parameters as <em>height</em> and <em>weight</em> in that order. When using the function, &quot;bmi1 = get_bmi(174, 75)&quot; will pass <em>height</em> as 174 and <em>weight</em> as 75
+in that order. In addition to this method, you can also directly specify which parameter to pass in which value, regardless of the order, for example,
+&quot;bmi2 = get_bmi(weight=54, height=158)&quot;. Both ways of calling the function are acceptable.</p>
+<pre><code class="language-python">bmi1 = get_bmi(174, 75)  
+print(f&quot;Shukai's BMI is {bmi1:.2f}&quot;)
+
+bmi2 = get_bmi(weight=54, height=158)
+print(f&quot;Yitin's BMI is {bmi2:.2f}&quot;)
+</code></pre>
+<p>In addition, when designing functions, we can give the parameters <strong>default values</strong> . For example, in the following example, we directly specify the default value of
+<em>weight</em> as 42 in &quot;def get_bmi(height, weight=42)&quot;. When using the function, for example, &quot;bmi3 = get_bmi(161)&quot; without specifying the second parameter,
+this default value will be applied directly.</p>
+<pre><code class="language-python">def get_bmi(height, weight=42):
+    ...
+
+bmi3 = get_bmi(161)  
+</code></pre>
+<p>When designing a function, in addition to specifying the names and default values ​​of the parameters, you can also add a ***** sign before the parameter name
+to represent a set of &quot;unfixed number of parameters&quot;. All the values ​​substituted when using this function will be collected into a tuple with this name, and then
+the code in the function can use a for loop to extract them, as shown in the example below.</p>
+<pre><code class="language-python">def hello_to( *names ):
+    for name in names:
+        print(f&quot;Hello, {name}!&quot;)
+
+hello_to( &quot;Leo&quot;, &quot;Eric&quot;,  &quot;William&quot;,  &quot;Lily&quot;, &quot;Annie&quot; )
+</code></pre>
+<p>Many of the functions we've used before were designed in this way. Here is a list of Python built-in functions for your reference: <a href="https://docs.python.org/3/builtins/functions.html">Python Built-in functions</a></p>
 
 
             <p style="text-align:center"><a class="next_button" href="tryexcept_en.htm">Next: Memory and Error Handling</a></p>
