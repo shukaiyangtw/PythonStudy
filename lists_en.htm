@@ -62,7 +62,220 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<h2>Lists</h2>
+<p>We've already introduced basic numeric and text data types, operators, and loops. The advantage of computers lies in their ability to process large amounts
+of data in batches. However, large amounts of data require &quot;containers.&quot; The most basic and versatile data structure in Python is <strong>list</strong>. Its syntax is very simple
+and we've used it many times before. It involves enclosing multiple data items in square brackets [ ] and retrieving or assigning values ​​based on their indexes.
+The <strong>len</strong>( ) function can be used to get the length of the list, which is the number of data items within it. Again, all indexes start from 0, as shown in the example below:</p>
+<pre><code class="language-python">grades = [  70, 83, 55, 96, 88, 91, 58, 76, 92, 68  ]   # a list of numbers
+fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]   # a list of strings
+empty_list = [ ]   # an empty list
+
+print(grades[4])    # Get the grade of 5th student
+fruits[3] = &quot;pineapple&quot;  # Replace 4th fruit &quot;mango&quot; with &quot;pineapple&quot;
+</code></pre>
+<p>If you're familiar with the syntax of other programming languages, you might think, &quot;Isn't this just an **array **?&quot; It's important to emphasize that in Python, lists and arrays
+are different data structures. Although they are very similar, Python arrays require all data to be of the same data type; for example, an integer array must contain only integers.
+However, lists can allow data of different types to be mixed within the same string. For example:</p>
+<pre><code class="language-python">my_data = [  &quot;ShuKaiYang&quot;, 174, 75  ]  
+</code></pre>
+<p>The data items in a list can also be another list, or even form a two-dimensional list, for example:</p>
+<pre><code class="language-python">family_hw_data = [  [ 174, 75 ] , [ 158, 54 ], [ 161, 42 ] ]   # heights and weights of a family
+
+print(family_hw_data[1][0])    # Show the height of the 2nd person
+</code></pre>
+<p>In Python, <strong>arrays</strong> are data structures in the NumPy package. Although their syntax is very similar to lists, all data items must be of the same type, allowing data to be arranged
+very tightly in memory. Furthermore, the actual memory location of each data item can be estimated rather than searched, making it more efficient when processing large amounts
+of data. This will not be introduced in this beginner's course; instead, we will first learn to use the more versatile <strong>list</strong> syntax.</p>
+<h2>The operators * and [ ] in a list.</h2>
+<p>In Python, the syntax and uses of lists are very important because many operations use lists as intermediate data. For example, functions use lists to input a batch of data and return
+a list when outputting a batch of data. Lists are also used to split or merge batches of data. Moreover, lists allow different types of data to be mixed together. Therefore, a Python code
+file often contains lists everywhere.</p>
+<p>The * and [ ] operators for lists are very similar in syntax and effect to those for substrings. The * operator can be used to generate repeated list items, while the [ ] operator,
+in addition to accessing the item at a specific index position, can also extract a portion of items from a list and use it to create a new list (without affecting the original list),
+as shown in the following syntax:</p>
+<pre>
+new_list = old_list[start_index:end_index:index_increment]
+</pre>
+<p>You can try the following code in Python:</p>
+<pre><code class="language-python">L = [ 1, 2, 3, 4, 5 ]
+lst = L[0: 5: 2]
+print(lst)     # Outputs [1, 3, 5]
+</code></pre>
+<p>Similarly, if the index value in [ ] is a negative number -<em>k</em>, it retrieves the <em>k</em>th item from the end. Multiplying a list by an integer <em>n</em> will generate a new list that repeats
+<em>n</em> times, as shown in the following example:</p>
+<pre><code class="language-python">L = [ 1, 2 ]
+lst = L * 3
+print(lst)     # Outputs [1, 2, 1, 2, 1, 2]
+</code></pre>
+<p>Up to this point, the syntax and effects of the * and [ ] operators are the same as for strings. However, for sequences, when the * operator is placed before the variable
+and not multiplied by a number, two additional uses are available. When the * sign is on the right side of the equals sign, it <strong>unpacks</strong> the sequence , which can be used
+to construct new sequences:</p>
+<pre><code class="language-python">a= [ 1, 2 ]
+b = [*a, 3, 4]
+print(b)     # Outputs [ 1, 2, 3, 4 ], not a 2D list [ [1, 2], 3, 4]
+</code></pre>
+<p>When the * sign is on the left side of the equals sign to receive the result, it generates a list to receive the &quot;remaining part,&quot; as shown in the following example:</p>
+<pre><code class="language-python">first, *others, last = [1, 2, 3, 4, 5]
+ print(others)     # Outputs [2, 3, 4]
+</code></pre>
+<p>This example shows a unique feature of Python: the left side of the equals sign can have more than one variable, and the variables on the left side
+will receive the results of the operations on the right side &quot;in sequence&quot;.</p>
+<h2>Add or remove items using + and [ ] (without modifying the list).</h2>
+<p>The + operator for lists will merge two lists into a new list, as shown in the example below, which is very simple and clear:</p>
+<pre><code class="language-python">a= [ 1, 2 ]
+b = [ 3, 4]
+lst = a + b
+print(lst)     # Outputs [ 1, 2, 3, 4 ] 
+</code></pre>
+<p>If I want to merge a new item, rather than a new list, I can simply wrap the new item into a list first:</p>
+<pre><code class="language-python">a= [ 1, 2 ]
+x = 3
+b = [ x ]
+lst = a + b
+print(lst)     # Outputs [ 1, 2, 3 ] 
+</code></pre>
+<p>To remove a specific data element from a list, you can use [ ] to obtain two &quot;partial lists&quot;, and then use + to merge them, as shown in the following example:</p>
+<pre><code class="language-python">a= [ 1, 2, 3, 4, 5 ]
+lst = a[0: 2] + a[3:5]  # Skip the number at index 2
+print(lst)     # Outputs [ 1, 2, 4, 5 ] 
+</code></pre>
+<p>Although this course introduces the method of adding and removing list items using the + and [ ] operators, it is not recommended to do so. On the contrary,
+it is emphasized that this is a very inefficient approach! This is because each step generates a new list in memory and then merges them into a new list.</p>
+<p>Taking &quot;lst = a[0: 2] + a[3: 5]&quot; as an example, when the Python interpreter executes this statement, it first copies the sub-list &quot;a[0: 2]&quot; from the list <em>a</em> in memory,
+then copies the sub-list &quot;a[3: 5]&quot; in memory, and then generates a new list &quot;[1, 2, 4, 5]&quot; when executing the + operator. Just to delete one element from the
+original list, three new lists are generated in memory! If you use this method to add or remove list items in your program, your program will become slow and
+consume a lot of memory if the list is even slightly long!</p>
+<h2>Add or remove items (modifying the original list).</h2>
+<p>Therefore, when our goal is to modify the items of a list rather than create a copy, we should use the list's built-in methods. Commonly used methods are shown
+in the table below. Assume we have a list <em>a</em> = [1, 2] and a list <em>b</em> = [3, 4], and a data item *x *= 3:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Significance</th>
+<th>Example</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>append( )</td>
+<td>Add new data to this list</td>
+<td>a.append( x )</td>
+<td>a = [1, 2, <span style="color:red">3</span>]</td>
+</tr>
+<tr>
+<td>extend( )</td>
+<td>Append new list to this list</td>
+<td>a.extend( b )</td>
+<td>a = [ 1, 2, <span style="color:red">3, 4</span> ]</td>
+</tr>
+<tr>
+<td>insert ( )</td>
+<td>Insert new item at the specified index</td>
+<td>a.insert( 1, x )</td>
+<td>a = [1, <span style="color:red">3</span>, 2 ]</td>
+</tr>
+<tr>
+<td>remove( )</td>
+<td>Delete the specified item</td>
+<td>a.remove(2)</td>
+<td>a = [1]</td>
+</tr>
+<tr>
+<td>pop( )</td>
+<td>Delete the item in the specified index and return it.</td>
+<td>y = a.pop(0)</td>
+<td>a = [2], y = 1  # Retrieve the data at the very beginning</td>
+</tr>
+<tr>
+<td>clear( )</td>
+<td>Empty the entire list</td>
+<td>a.clear( )</td>
+<td>a = [ ] # This becomes an empty list</td>
+</tr>
+</tbody>
+</table>
+<p>If I want to <strong>replace</strong> the item in the list instead of adding or subtracting , I can directly use the [ ] operator. For example, if a[0] = 3, then <em>a</em> becomes [ 3 , 2 ].
+Using the above method to change the content of the list will not generate new lists in the process, so the execution efficiency is much higher.</p>
+<h2>Important! The assignment operator &quot;=&quot; does not copy lists.</h2>
+<p>Let's look at the following code snippet. It's quite obvious that there's a list <em>a</em> containing the sequence [1, 2, 3, 4, 5]. Then, <em>a</em> is assigned to <em>b</em>.
+Next, the item at index 2 of <em>b</em> is replaced with 9. Finally, <strong>print</strong>( ) is used to observe the contents of lists <em>a</em> and <em>b</em>.</p>
+<pre><code class="language-python">a= [ 1, 2, 3, 4, 5 ]
+b = a
+b[2] = 9
+print(a)
+print(b)
+</code></pre>
+<p>Let's paste this code into the Python interpreter and execute it. The result is shown in the image below:</p>
+<p><img src="images/powershell11.png" alt="Windows PowerShell" /></p>
+<p>Although the code only changed <em>b</em>[2], the contents of both <em>a</em> and <em>b</em> lists changed. How did this happen? This is because when the data content is not a simple number,
+in Python, when assigning data to a variable, it actually assigns the variable to <strong>the memory address</strong> where the data is located . Taking this code as an example, [1, 2, 3, 4, 5]
+occupies a space in memory. <em>a</em> = ... points the variable name a to this memory, and <strong>b = a</strong> assigns the memory address pointed to by <em>a</em> to <em>b</em>. So at this time, <em>a</em> and <em>b</em>
+actually point to the same data object in memory. The third element of [1, 2, 3, 4, 5] is replaced by &quot;b[2] = 9&quot;. The subsequent <strong>print</strong>(<em>a</em>) and <strong>print</strong>(<em>b</em>) actually display
+the content of the same memory segment. Of course, they both display [1, 2, 9, 4, 5]. It is not that <em>b</em> affects <em>a</em>, but that <em>b</em> and <em>a</em> have always pointed to the same data object.</p>
+<p>So how do we know if two variables point to the same data? In Python, there is an <strong>is</strong> comparison operator that will tell you. While both are comparison operators, <strong>==</strong>
+compares the values ​​of the data, while <strong>is</strong> compares whether they are the same object. The following example shows their difference.</p>
+<pre><code class="language-python">a = [ 1, 2, 3 ]
+b = [ 1, 2, 3 ]
+print(a == b)  # Outputs True
+print(a is b)   # Outputs False
+</code></pre>
+<p>In the example above, a and b each point to two separately created lists with identical content. Therefore, <strong>==</strong> returns True when comparing their contents, and <strong>is</strong>
+returns False when comparing their memory addresses. If we change &quot;b = [1,2,3]&quot; to &quot;b = a&quot;, then both <strong>==</strong> and <strong>is</strong> will return True.</p>
+<pre><code class="language-python">a = [ 1, 2, 3 ]
+b = a
+print(a == b)  # Outputs True
+print(a is b)   # Outputs True
+</code></pre>
+<p>This reveals a common blind spot for beginners: the assignment operator <strong>=</strong> cannot be used to copy data structures, not just lists, but also other containers or custom data structures.
+So how do we copy strings? It's simple, just use the [::] operator mentioned above.</p>
+<pre><code class="language-python">a= [ 1, 2, 3, 4, 5 ]
+b = a[ : ]
+b[2] = 9
+print(a)
+print(b)
+</code></pre>
+<p>Modify &quot;b = a&quot; in the example above to &quot;b = a[:]&quot;. No numbers are needed because the starting index is defaulted to 0, the ending index to the length,
+and the index increment to 1 (which can be ignored). Therefore, only a colon is needed for &quot;[:]&quot;. The result is as follows: since <em>b</em> already points to a copy of the list <em>a</em>,
+modifying <em>b</em> no longer affects <em>a</em>.</p>
+<p><img src="images/powershell12.png" alt="Windows PowerShell" /></p>
+<p>There's still a small pitfall here. If list <em>a</em> contains nested lists, when copying the nested lists using &quot;b = a[:]&quot;, it won't automatically use &quot;[:]&quot;. Instead, it will still try to copy them
+using operator <strong>=</strong>. This will cause the data items of these nested lists to still point to the same memory address instead of being completely copied. To address this,
+Python provides a package called <strong>copy</strong> for deep copying , as shown in the following example:</p>
+<pre><code class="language-python">import copy
+a= [ 1, 2, 3,  [ &quot;x&quot;, &quot;y&quot; ] ]
+b = copy.deepcopy(a)
+b[3][1] = &quot;z&quot;
+print(a)
+print(b)
+</code></pre>
+<p>The result is as follows:</p>
+<p><img src="images/powershell13.png" alt="Windows PowerShell" /></p>
+<h2>String splitting and merging</h2>
+<p>Strings and lists have an inseparable application: splitting a string into substring lists based on specified symbols (such as punctuation marks) or recombining substring lists
+into a single string. This is extremely useful! In practical applications, sometimes we need to split a sentence into multiple words, and sometimes we need to split a line of
+experimental data separated by commas into multiple numeric strings, and then convert each string into an integer or floating-point number. This can all be achieved using
+the <strong>split</strong>( ) method of the string class, with the following syntax.</p>
+<pre>
+<i>The list of substrings</i> = <i>string variable</i>.split( "<i>a separator character</i>")
+</pre>
+<p>Python's built-in <strong>split</strong>( ) can only specify one delimiter character at a time. If you need to split a string according to multiple punctuation marks, you must use the spackage <strong>re</strong>,
+which will not be discussed here. The following program example splits a sentence into a list according to whitespace:</p>
+<pre><code class="language-python">str = &quot;This is a book!&quot;
+lst = str.split(&quot; &quot;)   # Split the string by space
+print(lst)     # Outputs ['This', 'is', 'a', 'book!']
+</code></pre>
+<p>Sometimes, words split by punctuation marks may contain whitespace. You can use the <strong>strip</strong>( ) method of a string to remove leading and trailing whitespace.
+The <strong>join</strong>( ) method does the opposite of <strong>split</strong>( ); it merges the substrings in a list. However, it can do more than the <strong>+</strong> operator. It can insert specific symbols
+when joining substrings. For example, in the following example, if you want to output experimental data as a comma-separated text file:</p>
+<pre><code class="language-python">lst =  [&quot;70&quot;, &quot;83&quot;, &quot;55&quot;, &quot;96&quot;, &quot;88&quot; ]
+str = &quot;, &quot;.join(lst)   # Concatenate the sub-strings with &quot;, &quot;
+print(str)  # Outputs &quot;70, 83, 55, 96, 88&quot;
+</code></pre>
+<p>So far, we have only introduced the creation, editing, and copying of lists. Since lists are often used as containers for temporary data in many algorithms, there are quite
+a few related syntaxes and concepts in the Python language. The next chapter will continue to introduce the searching and sorting of list data.</p>
 
 
             <p style="text-align:center"><a class="next_button" href="searchsort_en.htm">Next: Searching and Sorting</a></p>

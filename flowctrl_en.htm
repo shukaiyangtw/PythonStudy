@@ -62,7 +62,217 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<h2>Flow control and code blocks</h2>
+<p>If a programming language builds only programs that simply execute fixed steps, its usefulness will be greatly reduced. A useful program should be able to
+prepare many scripts for actual situations. In addition, one of the strengths of computers is that they can quickly execute a large number of repetitive tasks,
+and the scripts that have been created should be able to be reused in similar situations. Therefore, <strong>flow control</strong> and <strong>modularization</strong> are essential
+elements of every programming language.</p>
+<p>This discussion doesn't delve into complex software architecture or engineering. Basic flow control relies on conditional statements and loops, specifying
+which part of the program executes under specific conditions, and how many times it should be repeated until a specific condition is met. The primary question is:
+how is this &quot;part of code&quot; defined? Is it &quot;from line number <em>x</em> to line number <em>y</em>&quot;? Many programming languages ​​use curly braces { } to delineate code that
+belongs to the same <strong>code block</strong> , such as C/C++, Java, C#, and JavaScript. For example, in the following example, the two lines of code enclosed in { } are
+the <strong>code block</strong> that will only execute when the condition bmi &gt; 24 is true . The &quot;review_next_user() ;&quot; line after that is outside the block and will continue
+executing regardless.</p>
+<pre><code class="language-C">if ( bmi &gt; 24)
+{
+    printf(&quot;You are overweight!&quot;);
+    add_to_diet_list( user );
+}
+
+review_next_user( );
+</code></pre>
+<p>However, Python is different. It uses indentation before the code to define which lines of code belong to the same block. The same example written in
+Python becomes the following example. The two lines of code following &quot;if bmi &gt; 24:&quot; have four spaces before them, so the Python interpreter judges
+them as belonging to the same code block . They will only be executed when the condition bmi &gt; 24 is true. The following line &quot;review_next_user()&quot; is
+not preceded by a space, so it is judged as outside the block and will continue to be executed no matter what.</p>
+<pre><code class="language-python">if bmi &gt; 24:
+    print(&quot;You are overweight!&quot;)
+    add_to_diet_list( user )
+
+review_next_user( )
+</code></pre>
+<p>The syntax of using curly braces { } to delimit blocks gives programmers freedom in their &quot;writing style.&quot; They can arbitrarily decide the arrangement
+of code. If you pay a little attention, you'll notice that each line of code in C ends with a semicolon &quot;;&quot;, just like punctuation marks in writing. Therefore,
+C can write multiple lines of code on the same line or split a single line of code across several lines. Python, on the other hand, stipulates that each line
+of code is basically on one line, and the code must be indented in a distinct, scraggly style, effectively forcing everyone to have the same writing style.
+Both approaches have their advantages and disadvantages. The former emphasizes the programmer's freedom, while the latter emphasizes collaboration
+between different programmers, making it easier for strangers to read each other's code.</p>
+<p>Within code blocks, there can be further blocks. In C, this means there can be more &quot;{ }&quot; within &quot;{ }&quot;. In Python, this means there can be even more
+indented code within already indented code. For example, in the example above, we've already displayed &quot;overweight&quot; when BMI &gt; 24. To further
+enable appointments for people with BMI &gt; 27, we would rewrite the code as follows:</p>
+<pre><code class="language-python">if bmi &gt; 24:
+    print(&quot;You are overweight!&quot;)
+    add_to_diet_list( user )
+
+    if bmi &gt; 27:
+        print(&quot;You must see a doctor!&quot;)
+        make_an_appointment_with_a_doctor( user )
+
+review_next_user( )
+</code></pre>
+<p>Under Python's mandatory indentation rules, do I really need to count the number of spaces before each line of code when I'm writing a program?
+There's a key on the keyboard called &quot;Tab&quot;. Depending on the custom settings of the word processing software,  pressing it once will skip 2 or 4 spaces.
+It can usually be set after the tab, and in the file, it can either preserve the tab character (i.e., &quot;\t&quot;) or insert the same number of spaces. It's very useful
+when writing programs.</p>
+<h2>Conditional statements</h2>
+<p>Once you understand that &quot;code with the same indentation is the same code block&quot;, we introduce the if-else conditional statement. The syntax is as follows:
+intuitively, if there is a colon after <strong>if</strong> , the indented block that follows is the code to be executed when that condition occurs (<em>condition 1</em> is true). Optionally,
+multiple <strong>elif</strong> (means else if) blocks can be followed to execute the code blocks in the &quot;otherwise&quot; cases. Finally, when all conditions are false, there is an
+optional <strong>else</strong> block.</p>
+<pre>
+if <i>condition 1</i> :
+&nbsp;&nbsp;The code block to be executed when condition 1 is met.
+
+elif <i>condition2</i> :
+&nbsp;&nbsp;The code block to be executed when condition 1 is false but condition 2 is true.
+
+else:
+&nbsp;&nbsp;The code block to be executed when all conditions are not met.
+</pre>
+<p>In the <strong>if</strong> and <strong>elif</strong> syntax, the conditions can be various numbers and Boolean operations as introduced earlier, to achieve more complex logical judgments.
+For example, if I want a piece of code to execute only when both <em>condition 1</em> and <em>condition 2</em> are true , I can write it like this:</p>
+<pre><code class="language-python">if condition 1:
+    if condition 2:
+        The code block to be executed when both conditions are met.
+</code></pre>
+<p>However, it's also possible to use the <strong>and</strong> operator more concisely:</p>
+<pre><code class="language-python">if condition 1 and condition 2:
+    The code block to be executed when both conditions are met.
+</code></pre>
+<h2>DIY：Display BMI warning messages</h2>
+<p>Please modify the previous BMI calculation code. We want to display different warning messages if the BMI value is too low or too high,
+in addition to informing the user of the BMI value.</p>
+<pre><code class="language-python">height = float(input(&quot;Input your height (cm): &quot;)) / 100
+weight = float(input(&quot;Input your weight(kg): &quot;))
+bmi = weight / (height * height)
+print(f&quot;Your BMI is {bmi:.2f}&quot;)
+
+if bmi &lt; 18.5:
+    print(&quot;You are underweight.&quot;)
+elif bmi &gt;= 35:
+    print(&quot;You are extremely obese.&quot;)
+elif bmi &gt;=30:
+    print(&quot;You are moderately obese.&quot;)
+elif bmi &gt;=27:
+    print(&quot;You are slightly obese.&quot;)
+elif bmi &gt;=24:
+    print(&quot;You are overweight.&quot;)
+else:
+    print(&quot;Your BMI is normal.&quot;)
+</code></pre>
+<p>In the example above, the first condition is &quot;if BMI &lt; 18.5&quot;. If this condition is true, the individual is considered underweight. If the underweight
+condition is not true, the &quot;elif BMI &gt;= 35&quot; condition is checked. If true, the individual is considered extremely obese. If neither of these conditions
+is true, the &quot;elif BMI &gt;= 30&quot; condition is checked. If true, the individual's BMI falls between 30 and 35 (because &quot;bmi &gt;= 30&quot; is true, but &quot;bmi &gt;= 35&quot; is not),
+and the individual is considered moderately obese. Similarly, if the individual's BMI falls between 27 and 30 (because &quot;bmi &gt;= 27&quot; is true, but &quot;bmi &gt;= 30&quot; is not),
+the individual is considered slightly obese. If neither of the above <strong>if</strong> nor <strong>elif</strong> conditions is true, the individual is considered normal.</p>
+<h2>loops</h2>
+<p>In Python, there are two types of loops for performing repetitive tasks. The tasks themselves are indented blocks of code. Intuitively, there are two
+scenarios where a computer needs to perform repetitive work: one is performing the task once for each item <strong>in a known set of data or range of values</strong>;
+the other is repeatedly performing a task <strong>while a specific condition is met</strong>. The former is done using a <strong>for</strong> loop, and the latter using a <strong>while</strong> loop.
+The syntax for a for loop is:</p>
+<pre>
+for <i>custom variables</i> in <i>a data set</i>
+&nbsp;&nbsp;Code blocks that process custom variables
+</pre>
+<p>The most common data collections are <strong>lists</strong> (which will be introduced on the next page) or ranges of numbers generated by <strong>range</strong>( ).
+A simple list is a sequence of data enclosed in square brackets. The <strong>for</strong> loop will sequentially represent each item in the list with a <strong>custom variable</strong>
+and execute the code block once, as shown in the following example:</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+for fruit in fruits :
+    print(fruit)
+</code></pre>
+<p>This program will sequentially input the strings in the <em>fruits</em> list into the custom variable <em>fruit</em> and execute <strong>print</strong>(<em>fruit</em>) once for each string.
+Therefore, the result is to display all the strings in <em>fruits</em> line by line.</p>
+<p>The <strong>range</strong>( ) function takes three parameters: <em>start value</em>, <em>end value</em>, and <em>increment</em>. The start value is 0 by default and can be omitted.
+The increment is 1 by default and can also be omitted. In the following loop syntax, the custom variable will start from the start value. As long as
+the value is <strong>less than</strong> the end value, the value of the custom variable will be incremented by the increment every time the code block is executed.
+Therefore, it should be noted that the range of values ​​executed by the loop does not include the end value. For example, range(0, 5) will only count
+the <em>custom variable</em> from 0 to 4.</p>
+<pre>
+for <i>custom variables</i> in <i>range(start value, end value, increment)</i>
+&nbsp;&nbsp;Code blocks that process custom variables
+</pre>
+<p>Modify the example above using the <strong>range</strong>( ) syntax, using an integer <em>i</em> to count from 0 to 4, and using <em>i</em> as the index to retrieve data from
+the list <em>fruits</em> and display it line by line.</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+for i in range(5) :
+    print(fruits[i])
+</code></pre>
+<p>If we change <strong>range</strong>(5) in the example above to <strong>range</strong>(0, 5, 2), only items 0, 2, and 4 will be displayed. The syntax of a <strong>while</strong> loop is simpler,
+similar to <strong>if</strong>, except that **if **executes only once, while a <strong>while</strong> loop executes indefinitely as long as the condition is true. The syntax is as follows:</p>
+<pre>
+while <i>condition</i> :
+&nbsp;&nbsp;The code block to be executed when the condition is met.
+</pre>
+<p>A crucial point to note when using a while loop is that if the code within the loop cannot produce a situation that makes the condition false, then your
+program flow will never exit the loop, and your program will remain frozen indefinitely, appearing as if the computer has crashed. This never-ending loop
+is also called an <strong>infinite loop</strong>. The following example uses the syntax of a while loop to replace the above:</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+i = 0
+
+while i &lt; 5 :
+    print(fruits[i])
+    i += 1
+</code></pre>
+<p>In this example, we manually initialized the variable <em>i</em> to 0. As long as <strong>i &lt; 5</strong> remains true, this while loop will retrieve data from the list <em>fruits</em> using <em>i</em> as
+the index and display it line by line. The key is the line in the loop where <strong>i += 1</strong>. If this line is removed, the variable <em>i</em> will remain in the state of 0, so the
+condition <strong>i &lt; 5</strong> will always be true. This program will display &quot;apple&quot; infinitely and never stop, becoming an infinite loop.</p>
+<p>Conversely, in some programs we intentionally create such infinite loops. For example, in some device control programs, we need the program to repeatedly
+retrieve data. Unless the device is powered off, we might intentionally design a condition that is always true, or directly set a Boolean value of True in the
+condition field. Examples are as follows:</p>
+<pre><code class="language-python">while True :
+    m = get_message( )
+    process_message(m)
+</code></pre>
+<p>However, Python programs don't necessarily have to execute the full number of loops specified by the <strong>for</strong> loop, or necessarily until the condition of the <strong>while</strong>
+loop expires. There's a <strong>break</strong> statement to exit the loop early, or a <strong>continue</strong> statement to ignore the remaining parts of the loop and start the next loop directly.
+For example, in the example above, if we want to stop displaying other fruits once &quot;orange&quot; is found, the program would be modified as follows:</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+for i in range(5) :
+    print(fruits[i])
+    if fruits[i] == &quot;orange&quot;:
+        print(f&quot;oragne is found at index {i}&quot;)
+        break;
+</code></pre>
+<p>The execution result is that it only displays up to &quot;orange&quot;, then exits the loop after displaying &quot;orange is found at index 2&quot;. You'll cleverly notice that the combination
+of a for loop and break is very suitable for <strong>search</strong> functionality. On the other hand, <strong>continue</strong> can skip other parts of the loop code without exiting the loop,
+as shown in the following example:</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]
+for i in range(5) :
+    print(fruits[i])
+    if fruits[i] == &quot;orange&quot;:
+        continue;
+    print(f&quot;{fruits[i]} is found at index {i}&quot;)
+</code></pre>
+<p>The execution result is that when the for loop reaches orange, it skips the statement &quot;print(f&quot;{fruits[i]} is found at index {i}&quot;)&quot; for that loop,
+so only the index value of orange is not displayed.</p>
+<h2>DIY: Check the input of the BMI program</h2>
+<p>在前面的程式中，我們讓使用者以 input( ) 輸入自己的身高體重然後計算 BMI，但是如果使用者輸入了非數字的值，或是一時失誤多按了一下 Enter，可能導致程式錯誤，因此我們要以 while
+迴圈反覆要求使用者重新輸入、直到輸入了合理的數字才進行計算，修改後的程式 <a href="examples/GetBMI3.py">GetBMI3.py</a> 如下：</p>
+<p>In the previous program, we asked the user to input their height and weight using the <strong>input</strong>( ) function and then calculated their BMI. However, if the user entered
+a non-numeric value or accidentally pressed Enter multiple times, it could cause a program error. Therefore, we need to use a <strong>while</strong> loop to repeatedly ask the user
+to re-enter the data until a valid number is entered before performing the calculation. The modified program <a href="examples/GetBMI3.py">GetBMI3.py</a> is as follows:</p>
+<pre><code class="language-python">height = 0  # Initialized with unreasonable values
+weight = 0
+
+# height less than 1m or weight less than 30kg are unreasonable, also, make sure the inputted are numbers:
+while height &lt; 1:
+    str = input(&quot;Input your height (cm): &quot;)
+    if str.isnumeric( ):
+        height = float(str) / 100
+
+while weight &lt; 30:
+    str = input(&quot;Input your weight(kg): &quot;)
+    if str.isnumeric( ):
+        weight = float(str)
+
+# Both height and weight are ok, do BMI calculation:
+bmi = weight / (height * height)
+print(f&quot;Your BMI is {bmi:.2f}&quot;)
+</code></pre>
+<p>The execution effect is that the program cannot exit the while loop unless the user enters a height of 100 or more or a weight of 30 or more. Therefore, when the program
+reaches the BMI calculation, it can be ensured that the height and weight are the correct and reasonable values. This programming trick is often used to design the &quot;foolproof mechanism&quot;
+of the program to prevent the user from missing the opportunity to enter the value again due to a momentary mistake.</p>
 
 
             <p style="text-align:center"><a class="next_button" href="lists_en.htm">Next: Lists</a></p>
