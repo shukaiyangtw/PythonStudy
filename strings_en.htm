@@ -62,7 +62,397 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<h2>Textual data format</h2>
+<p>In Python, any data enclosed in single quotes ' ' or double quotes &quot;&quot; is considered &quot;text,&quot; for example:</p>
+<pre><code class="language-python">a = 1    # This is an integer 1
+a = &quot;1&quot;  # This is text 1
+</code></pre>
+<p>The smallest unit of text is called a <strong>character</strong> (or <strong>char</strong> for short) . A letter, a punctuation mark, or even a space is a character. As for a Chinese
+character, it depends on the programming language. In Python, a Chinese character is also considered a character, but in C, it is not (depending on
+the character encoding). Here we will only discuss the case of Python.</p>
+<p>In programming languages, text is a &quot;sequence of characters,&quot; called a string, for example:</p>
+<p>str = &quot;Hello&quot;</p>
+<p>In Python, objects in a sequence can be accessed by their <strong>index</strong>, as can characters in a string. It should be noted that in all programming languages,
+the index starts from 0 and ends at <em>n</em>-1, where <em>n</em> is the length of the sequence. The operator for accessing a value by its index is the square bracket
+&quot;[ ]&quot;, so <em>str</em>[0] is &quot;H&quot;.</p>
+<p>The <strong>len( )</strong> function returns the length of a string, which in this case is the length of the string, i.e., the number of characters in the string. So <strong>len</strong>(<em>str</em>)
+will be 5. In Python, there is no limit to the length of a string; you can treat an entire article as a very long string, which is actually quite common practice.</p>
+<p>A string can have an unlimited number of characters, or it can have zero characters, called an empty string , which is written as follows:</p>
+<p>str = &quot;&quot;
+of str = ''</p>
+<p>where <em>len</em>*(<em>str</em>) is  0.</p>
+<h2>Special characters in a string</h2>
+<p>When we write a string in a Python program, we simply wrap it in single or double quotes. The concept is very simple, but if you think about it for a few minutes,
+you'll find that this approach actually has problems. First, what if the characters we want to use in the string are either single or double quotes? So, you cleverly
+think that if a string needs single quotes, I'll wrap it in double quotes, and if a string needs double quotes, I'll wrap it in single quotes, like in the example below.
+There's no problem with that.</p>
+<pre><code class="language-python">str1 = &quot;It's a book&quot;  # a string declared with double quotes
+str2 = 'My 24&quot; TV'    # a string declared with single quotes
+</code></pre>
+<p>What if a string uses both single and double quotes? For example, how do you fit the sentence &quot;<em>It's my 24&quot; TV</em>&quot; into Python code? Furthermore, some special
+characters are difficult to input into strings using the keyboard. For instance, I might want a string to display with a newline character, but pressing the enter
+key results in my code being displayed on a newline. So how do I place a newline character within the string?</p>
+<p>There is a symbol on the keyboard that is rarely used in any document: the <strong>backslash &quot;&quot;</strong>. In many programming languages, it is used as a special symbol
+to solve this situation, called an <strong>escape character</strong>. Almost all interpreters or compilers do not treat this symbol in a string as a character to be displayed,
+but rather consider it together with the next symbol to determine the character to be included in the string.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">String symbol</th>
+<th>Actual character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">\n</td>
+<td>line break</td>
+</tr>
+<tr>
+<td style="text-align: center;">\t</td>
+<td>tab (equivalent to pressing the Tab key)</td>
+</tr>
+<tr>
+<td style="text-align: center;">\b</td>
+<td>delete the previous character (equivalent to pressing the Backspace key).</td>
+</tr>
+<tr>
+<td style="text-align: center;">\'</td>
+<td>a single quote</td>
+</tr>
+<tr>
+<td style="text-align: center;">\&quot;</td>
+<td>double quote</td>
+</tr>
+<tr>
+<td style="text-align: center;">\\</td>
+<td>the backslash itself</td>
+</tr>
+</tbody>
+</table>
+<p>Therefore, the correct answer to the previous question is:</p>
+<pre><code class="language-python">str = &quot;It\'s my 24\&quot; TV&quot;
+</code></pre>
+<p>The result will be:</p>
+<pre><code class="language-python">str = &quot;Hello,\nworld!&quot;
+print(str)
+</code></pre>
+<p>The result will be:<br />Hello,<br />world!</p>
+<h2>String operations</h2>
+<p>The Python language provides functions for concatenating, padding, splitting, searching, and converting case of strings; some are operators, and some are functions.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>connect</td>
+<td style="text-align: center;">+</td>
+<td>str = &quot;Hello,&quot; + &quot;world&quot;</td>
+<td>print(str) outputs the merged string &quot;Hello, world&quot;.</td>
+</tr>
+<tr>
+<td>repeat</td>
+<td style="text-align: center;">*</td>
+<td>str = &quot;Hello, &quot; * 3</td>
+<td>print(str) outputs &quot;Hello, Hello, Hello,&quot;</td>
+</tr>
+<tr>
+<td>get char</td>
+<td style="text-align: center;">[ ]</td>
+<td>ch = str[3]</td>
+<td>print(ch) outputs &quot;l&quot;. Note that the index value starts from 0, so [3] is actually the 4th character.</td>
+</tr>
+</tbody>
+</table>
+<p>You can also use operators like == and != to compare whether two strings are equal. Note that this is case-sensitive, so &quot;Hello&quot; and &quot;hello&quot; are not equal.</p>
+<table>
+<thead>
+<tr>
+<th>Comparison operation</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>equal strings</td>
+<td style="text-align: center;">==</td>
+<td>str == &quot;Hello&quot;</td>
+</tr>
+<tr>
+<td>strings are not equal</td>
+<td style="text-align: center;">!=</td>
+<td>str != &quot;Hello&quot;</td>
+</tr>
+</tbody>
+</table>
+<p>In addition to comparing whether strings are the same, you can also use operators such as &gt; and &lt; to compare the order of alphabets. For example, &quot;A&quot; &lt; &quot;B&quot; would be True.</p>
+<table>
+<thead>
+<tr>
+<th>Comparison operation</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alphabetical order greater than</td>
+<td style="text-align: center;">&gt;</td>
+<td>str1 &gt; str2</td>
+</tr>
+<tr>
+<td>alphabetical order less than</td>
+<td style="text-align: center;">&lt;</td>
+<td>str1 &lt; str2</td>
+</tr>
+<tr>
+<td>greater than or equal to</td>
+<td style="text-align: center;">&gt;=</td>
+<td>str1 &gt;= str2</td>
+</tr>
+<tr>
+<td>less than or equal to</td>
+<td style="text-align: center;">&lt;=</td>
+<td>str1 &lt;= str2</td>
+</tr>
+</tbody>
+</table>
+<p>In programming, sometimes we need a string variable to be initially empty and then append various content, and sometimes we need a string variable to
+be filled with specific symbols (such as spaces) from the beginning before displaying the text. The * operator is very useful in these situations. For example,
+if we want to display a blank space before displaying text or numbers, the program can be written like this:</p>
+<pre><code class="language-python">str = &quot; &quot; * 8 + &quot;Hello&quot;
+</code></pre>
+<p>The above code first repeats the whitespace character &quot; &quot; eight times, and then concatenates it with the string &quot;Hello&quot;, thus we get
+str = &quot;        Hello&quot;.</p>
+<p>When used with the <strong>len( )</strong> function, this technique is very useful when you need to align text or numbers for display. For example, if we want to display a
+16-digit string <em>str</em> line by line with right alignment, the program can be written as:</p>
+<pre><code class="language-python">print( &quot; &quot; * (16 - len(str)) + str)
+</code></pre>
+<p>The number of blanks to fill is exactly 16 minus the length of str.</p>
+<p>In addition to the operators mentioned above, strings have several <strong>methods</strong> that can convert the string to uppercase or lowercase, or detect whether
+it is a number, has different case, or contains specific other strings. See the following examples:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Significance</th>
+<th>Example</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>upper( )</td>
+<td>Convert to all uppercase</td>
+<td>s = &quot;Hello&quot;.upper( )</td>
+<td>str2 = &quot;HELLO&quot;</td>
+</tr>
+<tr>
+<td>lower( )</td>
+<td>Convert to lowercase</td>
+<td>s = &quot;Hello&quot;.lower( )</td>
+<td>str2 = &quot;hello&quot;</td>
+</tr>
+<tr>
+<td>capitalize( )</td>
+<td>Convert to capital letters</td>
+<td>s = &quot;hello, world&quot;.upper( )</td>
+<td>s = &quot;Hello, world&quot;</td>
+</tr>
+<tr>
+<td>replace( )</td>
+<td>Replace specific strings</td>
+<td>s = &quot;hello, world&quot;.replace(&quot;world&quot;, &quot;Jude&quot; )</td>
+<td>s = &quot;Hello, Jude&quot;</td>
+</tr>
+<tr>
+<td>strip( )</td>
+<td>Remove leading and trailing whitespace and line breaks.</td>
+<td>s = &quot;   hello   \n&quot;.strip( )</td>
+<td>s = &quot;hello&quot;</td>
+</tr>
+<tr>
+<td>rstrip( )</td>
+<td>Remove trailing whitespace and line breaks.</td>
+<td>s = &quot;   hello   \n&quot;.strip( )</td>
+<td>s = &quot;   hello&quot;</td>
+</tr>
+<tr>
+<td>isupper( )</td>
+<td>Are all characters uppercase?</td>
+<td>&quot;Hello&quot;.isupper( )</td>
+<td>False</td>
+</tr>
+<tr>
+<td>islower( )</td>
+<td>Are all characters lowercase?</td>
+<td>&quot;world&quot; islower( )</td>
+<td>True</td>
+</tr>
+<tr>
+<td>isnumeric( )</td>
+<td>All characters are numbers.</td>
+<td>&quot;9527&quot;.isnumeric( )</td>
+<td>True</td>
+</tr>
+<tr>
+<td>startswith( )</td>
+<td>Does it start with a specific string?</td>
+<td>&quot;Hello, world&quot;.startswith(&quot;Hello&quot;)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>endswith( )</td>
+<td>Does it end with a specific string?</td>
+<td>&quot;Hello, world&quot;.endswith(&quot;world&quot;)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>index( )</td>
+<td>Get the position (index) of the specific string;<br />return -1 if not found.</td>
+<td>i = &quot;Hello, world&quot;.index(&quot;world&quot;)</td>
+<td>i = 7</td>
+</tr>
+</tbody>
+</table>
+<p>It's important to note that <strong>isnumeric( )</strong> only checks if all characters are digits, not if the string is a valid number. Therefore, &quot;-9527&quot;.isnumeric( ) will return False
+because the string has an extra minus sign at the beginning. In addition, <strong>strip( )</strong> and <strong>rstrip( )</strong> by default remove characters including whitespace, &quot;\t&quot;, &quot;\r&quot;, and &quot;\n&quot;.
+You can also specify the characters to remove in the parameters.</p>
+<h3>The difference between functions and methods</h3>
+<p>Have you noticed that for a string variable <em>str</em>, the function to get its length is <strong>len</strong>(<em>str</em>), but the function to get its uppercase version is <em>str</em>.<strong>upper</strong>( )? Why not <strong>upper</strong>(<em>str</em>)?
+This is a concept that will be discussed in later chapters about <a href="oop_en.htm">composite data structures</a> , but I'll briefly mention it here. Conceptually, a function is simply
+a piece of reusable code, not specific to a particular data type. For example, the <strong>len</strong>( ) function can be used to get the length of both strings and lists, so the designers
+of the Python language made it a function. Methods, on the other hand, are usually specific to a particular data type, especially composite data. For example, functions like
+case conversion are only used by strings, so they are created as methods specific to string data. The syntactic difference between these two concepts is somewhat similar:</p>
+<p>Return value = <strong>function</strong> (<em>source</em>, parameters... )</p>
+<p>Return value = <em>data object</em> . <strong>method</strong> (parameters... )</p>
+<p>The operator &quot;.&quot; uses the specific method for retrieving the data. For example, to retrieve the <strong>upper</strong>( ) method of the string data <em>str</em>, it is <em>str</em>.<strong>upper</strong>( ).
+Basically, the difference between function and method is just a difference in design philosophy. For the same function, the programmer can decide whether to
+design it as a function or a method.</p>
+<h2>Use the [ ] operator to extract a portion of the string</h2>
+<p>In fact, the [ ] in a string can not only extract characters at specific indices, but it also has a special syntax that can extract any segment of the string (sub-string),
+commonly known as a <strong>slice</strong> .</p>
+<pre>
+s = str[ start index : end index :  index increment ]
+</pre>
+<p>All three values ​​can be omitted. The starting index is defaulted to 0, the ending index is defaulted to the string length (i.e., the end), and the index increment is 1 by default.
+These default values ​​can be omitted within the square brackets [ ] if they are not to be changed, but a colon &quot;:&quot; is not allowed; otherwise, the Python interpreter
+will interpret it as simply &quot;retrieving a character by index&quot;. Note that the ending index <strong>does not include</strong> the character; for example, <em>str</em>[0:5] actually retrieves the portion
+with index values ​​0 to 4. See the following examples for various usages:</p>
+<pre><code class="language-python">str = &quot;Hello, world&quot;
+s1 = str[ 7 : ]  # Get a substring since index 7 to the end, s1 = &quot;world&quot;
+s2 = str[ : 6]   # Get a substring since the beginning till index &lt; 6, that is index 0 to 5, s2 = &quot;world&quot;
+s3 = str[ 2 : 8]  # Get a substring since index 2 till index &lt; 8, that is index 0 to 5, s3 = &quot;llo, w&quot;
+s4 = str[ : : 2] # Get the whole string but increment is 2, that is getting the odd characters, s4 = &quot;Hlo ol&quot;
+s5 = str[1: 12: 2] # Get a substring since index 1 till index &lt; 12 with increment is 2, that is getting the even characters, s5 = &quot;el,wrd&quot;
+s6 = str[-5] # Get the 5th character to last, s6= &quot;w&quot;
+</code></pre>
+<p>In addition, the operator [ ] has a special function: when the index value is negative, it can retrieve the <em>n</em>th character from the end.</p>
+<h2>DIY Keyboard Input and Screen Output of Strings</h2>
+<p>We have been using the <strong>print</strong>( ) function to output strings. Here we introduce the input() function to input strings, with the following syntax:</p>
+<pre>
+string variable  = input("prompt text")
+</pre>
+<p>In the previous example program for calculating BMI, we directly wrote height and weight into the code file MyBMI.py. Here, we want users to be able to input these
+values ​​freely, so we modified the code as follows:</p>
+<pre><code class="language-python">h = input(&quot;Input your height (m): &quot;)
+w = input(&quot;Input your weight(kg): &quot;)
+bmi = w / (h * h)
+print(bmi)
+</code></pre>
+<p>Save the modified file as MyBMI2.py and run it. The screen will look like this:</p>
+<p><img src="images/powershell8.png" alt="Windows PoserShell" /></p>
+<p>As you can see, the prompt text in <strong>input</strong>( ) appears on the screen. I also entered 1.74 and 75 using the keyboard, but it eventually throws an error
+at bmi = w / (h * h). What's going on?</p>
+<h2>Conversion between numbers and text</h2>
+<p>The error is that <strong>input</strong>( ) always returns a string, and strings cannot be directly added, subtracted, multiplied, or divided with numbers.
+Therefore, we need to convert the input string into numbers first:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int ( )</td>
+<td>Convert to an integer</td>
+</tr>
+<tr>
+<td>float( )</td>
+<td>Convert to a floating point</td>
+</tr>
+<tr>
+<td>str( )</td>
+<td>Convert to a string</td>
+</tr>
+</tbody>
+</table>
+<p>Since the numbers we need to calculate have decimal places, we modified <a href="examples/MyBMI2.py">MyBMI2.py</a> to convert <em>h</em> and <em>w</em> to floating-point numbers,
+and then it ran without any problems.</p>
+<pre><code class="language-python">h = float( input(&quot;Input your height (m): &quot;) )
+w = float( input(&quot;Input your weight(kg): &quot;) )
+bmi = w / (h * h)
+print(bmi)
+</code></pre>
+<p>Running result:</p>
+<p><img src="images/powershell9.png" alt="Windows PoserShell" /></p>
+<p>At this point, the program that &quot;inputs height and weight and calculates BMI&quot; has been successfully executed. One annoying aspect is that the
+output is just a long number: 24.772096710265558. I want to output more information, telling the user that the number on the screen is their BMI,
+and only displaying it to two decimal places. I also want to change the height input unit to the more common centimeters. Therefore, I modified
+the program again and saved it as <a href="examples/GetBMI.py">GetBMI.py</a> as follows:</p>
+<pre><code class="language-python">height = float(input(&quot;Input your height (cm): &quot;)) / 100
+weight = float(input(&quot;Input your weight(kg): &quot;))
+bmi = weight / (height * height)
+print(f&quot;Your BMI is {bmi:.2f}&quot;)
+</code></pre>
+<p>Running result:</p>
+<p><img src="images/powershell10.png" alt="Windows PoserShell" /></p>
+<p>Besides the <strong>str</strong>( ) function, Python also offers a syntax called <strong>F-strings</strong> to convert numbers to strings. This syntax allows you to format a string
+in a structured way. The syntax involves adding an &quot;f&quot; before the format string, and then using curly braces &quot;{ }&quot; to embed previously used variables
+within the string, specifying the format for displaying those variables.</p>
+<pre>
+str = f"Other text {  <i>Variable name<i>: </i>width</i>.<i>decimal places </i> <i>type letter</i> } "
+</pre>
+<p>The <em>width</em> is the character width to be occupied by this variable (can be omitted if not needed), the <em>decimal places</em> is the position below the decimal
+point to be displayed (can be omitted if not needed), and the <em>type letter</em> indicates which type of data or number the variable should be displayed as:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Type letter</th>
+<th>Data type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">s</td>
+<td>string</td>
+</tr>
+<tr>
+<td style="text-align: center;">d</td>
+<td>decimal integer</td>
+</tr>
+<tr>
+<td style="text-align: center;">f</td>
+<td>floating-point number</td>
+</tr>
+</tbody>
+</table>
+<p>For example, if I want to display the BMI as a 10-character width (right-aligned) number to two decimal places, I can write:</p>
+<pre><code class="language-python">str = f&quot;Your BMI is {bmi:10.2f}&quot;
+print(str)
+</code></pre>
+<p>Alternatively, I don't need to save the organized string, so I can just organize the string directly in the <strong>print</strong>( ) function:</p>
+<pre><code class="language-python">print( f&quot;Your BMI is {bmi:10.2f}&quot;)
+</code></pre>
+<p>Python strings and lists have many more interactions, which will be introduced in later chapters.</p>
 
 
             <p style="text-align:center"><a class="next_button" href="flowctrl_en.htm">Next: Flow Control</a></p>

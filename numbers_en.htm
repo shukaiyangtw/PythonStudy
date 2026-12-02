@@ -62,7 +62,299 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction..." /></p>
+<h2>Numerical data types</h2>
+<p>When we talk about data, that it's intuitively numbers and text. However, in computers, electronic signals only use 0s and 1s. A piece of data consisting
+only of 0s and 1s is called a bit. All programming languages ​​actually use a limited bits to represent a larger number. With numbers, we can code all the
+alphabets and punctuation marks in the world, and thus, computers have &quot;text&quot; data available. In this beginner's course, we won't explain how the Python
+interpreter uses 0s and 1s to record numbers. Just remember one key point:</p>
+<p><strong>The maximum values, minimum values, and precision  of numbers stored in a computer are all limited!</strong></p>
+<p>Although these extreme values ​​are not used in general-purpose programs, it is still important to keep this concept in mind.</p>
+<p>Python has three basic numeric types: <strong>integers</strong> , <strong>floating-point numbers</strong> with a decimal part , and <strong>Boolean numbers</strong>, which use only 0 and 1 to represent
+False and True, respectively, and are used to record the result of a judgment , such as the BMI calculation example mentioned earlier.</p>
+<pre><code class="language-python">h = 1.74       # It's a floating-point number
+w = 75         # It's an integer
+b = True       # It's a Boolean number
+</code></pre>
+<p>When using numbers in Python programs, we don't need to explicitly specify their data types. The Python interpreter will automatically record them in the
+appropriate data type. Numbers with a decimal part are usually automatically treated as floating-point numbers, otherwise as integers. If the value is written
+as True or False instead of a number, it is treated as a Boolean number.</p>
+<p>Furthermore, in the example above, the content from the hash symbol # to the end of the line is a <strong>comment</strong>. This is written for humans to read. The Python
+interpreter will not process these parts, but it can make it easier for people reading your code to understand what your program is doing.</p>
+<p>Why are numbers, even though they are all numbers, distinguished into integers and floating-point numbers in programming languages? There are two reasons.
+One reason is that internally, numbers with decimal parts are usually recorded in a format similar to scientific notation. For example, a floating-point number is
+recorded using 64 bits. The IEEE standard, as shown in the diagram, uses 1 sign bit to indicate whether the number is positive or negative, 52 bits for the fraction
+to record a decimal between 1 and 2, and 11 bits for the exponent to record how many times the decimal should be multiplied by 2. Recording an integer, however,
+only requires recording its binary digits.</p>
+<p><img src="images/IEEE754.png" alt="IEEE754 standard" /></p>
+<p>Whether inside the Python interpreter or in the numerical calculation circuitry of the CPU, integers and floating-point numbers use two different sets of mechanical
+codes and circuits. Therefore, in programming languages, it is also necessary to distinguish between integers and floating-point numbers. Another reason is that
+integer division sometimes requires calculating a fractional value, while other times we need to obtain an integer quotient and remainder, which can only be done
+using integer data types.</p>
+<h2>Variable naming rules</h2>
+<p>In the code example above, there is a line &quot;h=1.74&quot;. Intuitively, this assigns the value 1.74 to the variable <em>h</em>. The variable name can be arbitrarily defined by
+the programmer, but it must conform to the following basic rules:</p>
+<ol>
+<li>It can only consist of alphanumeric characters and underscores, and the first letter cannot be a number, but it can be an underscore. That is to say, variable names
+like <em>2h</em> are not allowed, as they will be interpreted as numbers by the Python interpreter, but <em>_h</em> is fine.</li>
+<li>Variable names cannot use reserved words, such as &quot;if&quot;, &quot;else&quot;, &quot;for&quot;, &quot;while&quot;, &quot;break&quot;, which are instructions used to control program flow.</li>
+<li>Variable names are case-sensitive, meaning that variable names such as <em>height</em>, <em>HEIGHT</em>, and <em>Height</em> will be treated as three different variables by the
+Python interpreter.</li>
+</ol>
+<p>There are no restrictions on the degree of detail in variable names. While the choice of name is personal, it is strongly recommended to use meaningful words
+or established letters, such as...</p>
+<table>
+<thead>
+<tr>
+<th>Common letters</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x, y, z, w, ...</td>
+<td>unknown variables</td>
+</tr>
+<tr>
+<td>n, m, ...</td>
+<td>quantity</td>
+</tr>
+<tr>
+<td>i, j, k, ...</td>
+<td>Index or count</td>
+</tr>
+<tr>
+<td>a, b, c, ...</td>
+<td>polynomial coefficients</td>
+</tr>
+<tr>
+<td>w, h, d</td>
+<td>Width (or weight), height, depth</td>
+</tr>
+</tbody>
+</table>
+<p>Even so, single letters can still cause confusion. For example, in code, does 'w' represent width or weight? Therefore, when naming variables, it's helpful to use
+a few more words, such as:</p>
+<p>weight = 75</p>
+<p>This makes the code easier to read. If possible, variable names should not be limited to a single word; instead, multiple English words should be strung together.
+There are two common ways to do this:</p>
+<ul>
+<li>Use underscores to concatenate, for example, <em>num_of_rows</em></li>
+<li>Use case-sensitive concatenation, for example, <em>numOfRows</em></li>
+</ul>
+<p>Typing more words when naming variables makes the entire code easier to read, which benefits both yourself and others. Otherwise, even if you wrote
+the program yourself, you might not understand what you wrote when you look back at it two weeks later.</p>
+<h2>Numerical operations</h2>
+<p>When it comes to numerical operations, the first things that come to mind are addition, subtraction, multiplication, and division. Because Python code is plain text,
+it can only use symbols typed on the keyboard to represent addition, subtraction, multiplication, and division. These are:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add</td>
+<td style="text-align: center;">+</td>
+<td>x = 3+ 2</td>
+</tr>
+<tr>
+<td>subtract</td>
+<td style="text-align: center;">-</td>
+<td>x = 3 - 2</td>
+</tr>
+<tr>
+<td>multiply</td>
+<td style="text-align: center;">*</td>
+<td>x = 3 * 2</td>
+</tr>
+<tr>
+<td>divide</td>
+<td style="text-align: center;">/</td>
+<td>x = 3 / 2</td>
+</tr>
+</tbody>
+</table>
+<p>This part of integer arithmetic is the same as floating-point arithmetic, and there are also some integer-specific operators:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>divide and get the quotient</td>
+<td style="text-align: center;">//</td>
+<td>x = 7 // 2  # The result x is 2</td>
+</tr>
+<tr>
+<td>divide and get the remainder</td>
+<td style="text-align: center;">%</td>
+<td>x = 7 % 2  # The result is x = 1</td>
+</tr>
+<tr>
+<td>power</td>
+<td style="text-align: center;">**</td>
+<td>x = 3 ** 2  # x is 3 to the power of 2, which equals 9</td>
+</tr>
+</tbody>
+</table>
+<p>In Python code, the operation principle is the same as in general mathematics: operations within parentheses are calculated first, and others are multiplied and divided
+before addition and subtraction. Unlike general mathematical expressions, in code, regardless of the number of parentheses, only small parentheses &quot;(&quot; and &quot;)&quot; are used,
+because medium parentheses &quot;[  ] &quot; and large parentheses &quot;{  }&quot; have other functions. At this time, you will know how important the function of automatically displaying
+the corresponding parentheses in the code editor introduced earlier is!</p>
+<p>In addition to these operators, there is also an assignment operator &quot;=&quot; which we have been using. The *equals *sign in mathematics can be used for both assignment and
+comparison, but in code it is usually only used for assignment. Comparison operators have other notations. An assignment operator assigns the result of the expression
+on the right to the storage location on the left, as in &quot;h=1.74&quot; above. The two sides cannot be swapped.</p>
+<p><strong>Storage = expression</strong></p>
+<p>The code containing both sides of the equals sign is called a single line of instruction <strong>statement</strong> . The expression within it can contain direct numerical values, the result
+of an operation, the result of an operation or function, or a combination of these, such as the single line in the previous BMI calculation example:</p>
+<p>bmi = w / (h * h)</p>
+<p>The actual effect is: first calculate <em>h</em>h* within the parentheses, then calculate the result of <em>w</em> / <em>h</em><sup>2</sup>, and then assign the result to the <em>bmi</em> variable.
+The same logic applies when you see the following in the code:</p>
+<p>x = x + 1</p>
+<p>This mathematically incorrect expression actually does the following: it first adds one to <em>x</em>, then assigns the result of the addition to <em>x</em> itself, effectively incrementing
+the variable <em>x</em> by 1. There is also a simplified set of operators for this type of operation that adds or subtracts from the original variable.</p>
+<table>
+<thead>
+<tr>
+<th>Cumulative operation</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+<th>Equivalent effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>accumulation</td>
+<td style="text-align: center;">+=</td>
+<td>x +=2  </td>
+<td>x = x+2</td>
+</tr>
+<tr>
+<td>cumulative reduction</td>
+<td style="text-align: center;">-=</td>
+<td>x  -= 2  </td>
+<td>x = x - 2</td>
+</tr>
+<tr>
+<td>multiplication</td>
+<td style="text-align: center;">*=</td>
+<td>x  *= 2  </td>
+<td>x = x * 2</td>
+</tr>
+<tr>
+<td>cumulative division</td>
+<td style="text-align: center;">/=</td>
+<td>x  /= 2  </td>
+<td>x = x / 2</td>
+</tr>
+</tbody>
+</table>
+<p>In addition to the four arithmetic operations, the necessary operator between numbers is comparison. Since the equals sign &quot;=&quot; has already been used for assignment,
+comparing whether two numbers are equal is represented by two consecutive equals signs:</p>
+<table>
+<thead>
+<tr>
+<th>Comparison operation</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>greater than</td>
+<td style="text-align: center;">&gt;</td>
+<td>a &gt; b</td>
+</tr>
+<tr>
+<td>less than</td>
+<td style="text-align: center;">&lt;</td>
+<td>a &lt; b</td>
+</tr>
+<tr>
+<td>equal</td>
+<td style="text-align: center;">==</td>
+<td>a == b</td>
+</tr>
+<tr>
+<td>greater than or equal to</td>
+<td style="text-align: center;">&gt;=</td>
+<td>a &gt;= b</td>
+</tr>
+<tr>
+<td>less than or equal to</td>
+<td style="text-align: center;">&lt;=</td>
+<td>a &lt;= b</td>
+</tr>
+<tr>
+<td>not equal to</td>
+<td style="text-align: center;">!=</td>
+<td>a != b</td>
+</tr>
+</tbody>
+</table>
+<p>The result of the operation is a Boolean value of True or False. This also explains why a numeric type is needed to record the judgment or comparison result, because
+there are also operators available between Boolean values:</p>
+<table>
+<thead>
+<tr>
+<th>Boolean operation</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>both are true</td>
+<td style="text-align: center;">and </td>
+<td>X and Y</td>
+</tr>
+<tr>
+<td>one of the two is true</td>
+<td style="text-align: center;">or </td>
+<td>X or Y</td>
+</tr>
+<tr>
+<td>change True to False, and False to True</td>
+<td style="text-align: center;">not </td>
+<td>not X</td>
+</tr>
+</tbody>
+</table>
+<p>This Boolean operation is often used in conjunction with conditional statements. For example, in the BMI calculation example mentioned earlier, the height input is in
+meters, but we usually refer to height in centimeters. What if someone inputs a height value in centimeters? Or what if someone inputs a weight value in pounds?
+Therefore, this program can use the Boolean operation to reject unreasonable values. Suppose our program logic states that no one should be taller than 3 meters or
+heavier than 300 kilograms. Therefore, if someone inputs a height greater than 3 meters or a weight greater than 300 kilograms, we prompt the user to input their
+height and weight in the correct units. The modified code would be as follows:</p>
+<pre><code class="language-python">if  h &gt; 3  or  w &gt; 300:
+    print(&quot;Please input height in meters, weight in kg.&quot;)
+else:
+    bmi = w / (h * h)
+    print(bmi)
+</code></pre>
+<p>Such modifications can make your programs more user-friendly and robust, and less likely to crash due to incorrect input data.</p>
+<h2>DIY: Arithmetic Expressions and Floating-Point Errors</h2>
+<p>Open the terminal and start the Python interpreter! Type &quot;a = 1+2&quot; and press Enter. Obviously, a should now equal 3. Then type &quot;print( a == 3)&quot;, and it should display
+True, as shown below.</p>
+<p><img src="images/powershell5.png" alt="Windows PowerShell" /></p>
+<p>As expected, let's calculate it again using floating-point numbers. As shown in the figure below, we have Python calculate &quot;a = 0.1 + 0.2&quot;. Clearly, &quot;a&quot; should equal 0.3,
+so &quot;print(a == 0.3)&quot; should return True. However, it displays False. Why is this? We then use &quot;print(a)&quot; to check the value of &quot;a&quot; and find that it is 0.30000000000000004
+instead of exactly 0.3. Did Python make a mistake? Or is there a bug in the CPU?</p>
+<p><img src="images/powershell6.png" alt="Windows PowerShell" /></p>
+<p>No, that's not it. This is what we've been emphasizing: in computers, the decimal places are &quot;approximated&quot; to the value using the aforementioned finite number of bits.
+Therefore, floating-point numbers themselves have errors, and the values ​​obtained by adding, subtracting, multiplying, and dividing two floating-point numbers will naturally
+have &quot;cumulative errors.&quot; So, using == (the comparison operator) to compare whether two floating-point numbers are &quot;completely equal&quot; can easily lead to errors due to this error.</p>
+<p>Therefore, in computer programs, we should try to avoid using == to directly compare whether two floating-point numbers are completely equal. Instead, we should
+compare whether they are &quot;close enough,&quot; for example, the absolute value after subtraction is less than a certain tolerance value. In Python, there is a convenient function
+to do this. As shown in the figure below, when comparing a and 0.3, the <strong>math.isclose( )</strong> function is used instead of ==. Its tolerance value is about 10<sup>-9</sup>.
+However, this function is in the math software package, so the program needs to import the package with the line &quot;import math&quot; at the beginning before it can use this function.</p>
+<p><img src="images/powershell7.png" alt="Windows PowerShell" /></p>
 
 
             <p style="text-align:center"><a class="next_button" href="strings_en.htm">Next: String Operations</a></p>
