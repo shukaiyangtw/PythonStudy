@@ -62,7 +62,190 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<h2>Traversing the items of lists</h2>
+<p>When it comes to using computers to process large amounts of data, the most intuitive application is statistics, specifically finding the maximum,
+minimum, and average values. As mentioned earlier, we can use the [ ] operator to retrieve data from a list by index. Therefore, we can certainly use
+a <strong>for</strong> or <strong>while</strong> loop to iterate through each item in the list, as in the following example:</p>
+<pre><code class="language-python">grades = [  70, 83, 55, 96, 88, 91, 58, 76, 92, 68  ]   # the list of numbers
+
+min = grades[0]    # Initialize the minimum, maximum, and sum with the first value
+max = grades[0]  
+sum = grades[0]  
+
+for i in range(1, len(grades)) :
+    sum += grades[i]
+    if  grades[i] &lt; min:   # Please min if the value at index i is smaller
+        min = grades[i]
+    if  grades[i] &gt; max:    # Please max if the value at index i is larger
+        max = grades[i]
+
+avg = sum / len(grades)    # average = sum / len
+print(f&quot;minimum = {min}&quot;)
+print(f&quot;maximum = {max}&quot;)
+print(f&quot;average = {avg:.2f}&quot;)
+</code></pre>
+<p>If you only read and don't write, the built-in data structures in Python can directly use <strong>in</strong> to retrieve the substituted variables,
+as shown in the following example:</p>
+<pre><code class="language-python">grades = [  70, 83, 55, 96, 88, 91, 58, 76, 92, 68  ]   # The list of numbers
+sum = 0  # The sum is initialized 0
+
+for x in grades:
+    sum += x  # Sequentially, x equals one value in grades
+
+avg = sum / len(grades)    # average = sum / len
+print(f&quot;average = {avg:.2f}&quot;)
+</code></pre>
+<p>Because finding the minimum, maximum, and sum is such a frequently used function, Python provides built-in functions as follows,
+which can be used for all data structures, not just lists:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Effect</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>min( )</td>
+<td>Find the minimum value in the container</td>
+<td>a = min(grades)</td>
+</tr>
+<tr>
+<td>max( )</td>
+<td>Find the maximum value in the container</td>
+<td>b = max(grades)</td>
+</tr>
+<tr>
+<td>sum( )</td>
+<td>Find the sum of all the data in the container</td>
+<td>s = sum(grades)</td>
+</tr>
+</tbody>
+</table>
+<h2>Search for specific data in a list</h2>
+<p>Similarly, using loops, it's easy to check if a specific value exists in a list. For example,
+the following example checks if &quot;mango&quot; exists in the list <em>fruits</em>:</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]  
+found = False  # Initialize a Boolean variable to False, means that the target is for found yet
+
+for fruit in fruits:
+    if fruit == &quot;mango&quot;:
+        found = True  # Found it! Set found True and exit the loop
+        break
+
+print(found)
+</code></pre>
+<p>In Python, the <strong>in</strong> operator can be used to determine if a given set of data exists in a string. The same example can be rewritten as follows:</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]  
+found = &quot;mango&quot; in fruits
+print(found)
+</code></pre>
+<p>However, sometimes we not only need to know whether a certain value exists in the list, but if it does,
+we also need to know its index for subsequent processing:</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]  
+index = -1  # Initialize an integer variable index to -1 means that the target is for found yet
+
+for i in range( len(fruits) ):
+    if fruits[i] == &quot;mango&quot;:
+        index = i  # Found it! Update index and exit the loop
+        break
+
+if index == -1:  # If index is still -1 after the loop, the value is not found
+    print(&quot;Not found.&quot;)
+else:
+    print(f&quot;Found at index {index}&quot;)
+</code></pre>
+<p>Similarly, Python provides the <strong>index</strong>( ) method to do this, but the tricky part is that it will cause an exception and terminate the program
+if the object being searched for does not exist. Therefore, you should use <strong>in</strong> to confirm that the value exists before using it.</p>
+<pre><code class="language-python">fruits = [ &quot;apple&quot;, &quot;banana&quot;, &quot;orange&quot;, &quot;mango&quot;, &quot;pear&quot; ]  
+index = -1  # Initialize an integer variable index to -1 means that the target is for found yet
+
+if &quot;mango&quot; in fruits:  # Make sure that &quot;mango&quot; exists before using index( )
+    index = fruits.index(&quot;mango&quot;)
+
+if index == -1:  # If index is still -1 after the loop, the value is not found
+    print(&quot;Not found.&quot;)
+else:
+    print(f&quot;Found at index {index}&quot;)
+</code></pre>
+<h2>Sort the list items</h2>
+<p>This section will not introduce sorting algorithms, but only the sorting function <strong>sorted</strong>( ) and the sorting method <strong>list.sort</strong>( ) . Both are used in the same way,
+the difference being that <strong>sorted</strong>( ) does not modify the original list, but instead creates a new sorted list, while <strong>list.sort</strong>( ) actually re-sorts the list items.
+By default, both will use the comparison operators &quot;&lt;, ==, &gt;&quot; to sort from smallest to largest, and can be used for both numbers and strings. If sorting a list of numbers,
+it will sort the numbers from smallest to largest; if sorting a list of strings, it will sort them alphabetically from A to Z. See the example below:</p>
+<pre><code class="language-python">grades = [  70, 83, 55, 96, 88, 91, 58, 76, 92, 68  ] 
+grades.sort( )
+print(grades)  # Outputs [55, 58, 68, 70, 76, 83, 88, 91, 92, 96]
+
+names = [ &quot;Leo&quot;, &quot;Max&quot;, &quot;Eric&quot;, &quot;Kevin&quot;, &quot;William&quot;,  &quot;Lily&quot;, &quot;Elizabeth&quot;, &quot;Sophie&quot;, &quot;Annie&quot;, &quot;Flora&quot; ] 
+lst = sorted(names)
+print(lst)   # Outputs ['Annie', 'Elizabeth', 'Eric', 'Flora', 'Kevin', 'Leo', 'Lily', 'Max', 'Sophie', 'William']
+</code></pre>
+<p>Actually, the <strong>sorted</strong>( ) and <strong>list.sort</strong>( )  can have two optional parameters: <strong>key</strong> and <strong>reverse</strong>. Parameter <strong>key</strong> points to a custom comparison function,
+and the sorting will use the value of this function as the key value. If <strong>reverse</strong> is True, the sorting will proceed from largest to smallest. For example, if the <strong>len</strong>( )
+function is used as the key, the sorting result will be based on the string length, as shown in the following example:</p>
+<pre><code class="language-python">names = [ &quot;Leo&quot;, &quot;Max&quot;, &quot;Eric&quot;, &quot;Kevin&quot;, &quot;William&quot;,  &quot;Lily&quot;, &quot;Elizabeth&quot;, &quot;Sophie&quot;, &quot;Annie&quot;, &quot;Flora&quot; ] 
+lst = sorted(names, key=len, reverse=True)
+print(lst)   # Outputs ['Elizabeth', 'William', 'Sophie', 'Kevin', 'Annie', 'Flora', 'Eric', 'Lily', 'Leo', 'Max']
+</code></pre>
+<p>If you don't want to reorder the strings, but only want to reverse them, there are also the <strong>reversed</strong>( ) function and the <strong>list.reverse</strong>( ) method available,
+which do not require any parameters.</p>
+<p>Why is it necessary to sort the data? From the loops and min( )/max( ) functions introduced earlier, we can obtain the maximum and minimum values ​​of the data
+within a list. However, if we want to know the &quot;top few&quot;, &quot;bottom few&quot;, median, etc., we must sort the data first. Furthermore, if we want to search within a list, unsorted
+data must be traversed from beginning to end to confirm. But if the data is already sorted, we can use <strong>binary search</strong> to quickly find the data - the efficiency difference
+is enormous! Currently, Python does not have a built-in function or method for binary search; you can search online if you are interested.</p>
+<h2>DIY: 親自動手做：Enter the scores and calculate the average</h2>
+<p>Based on the above introduction, we will now use list and string processing functions to design a program that allows users to input (or copy and paste) a line of
+&quot;exam scores separated by commas&quot;. This program, <a href="examples/GradesAvg.py">GradesAvg.py</a> , will sort the scores from highest to lowest and display the highest
+score, lowest score, average score, and median.</p>
+<pre><code class="language-python"># Input a line str, split it into a list lst by commas:
+str = input(&quot;Please input the grades separated by commas: &quot;)
+lst = str.split(&quot;,&quot;)
+
+# Convert each string in lst into integers, and append it to list grades:
+grades = [ ]
+for s in lst:
+    grades.append(int(s))
+
+if len(grades) &gt; 0:
+    # Print he list after sorting it:
+    grades.sort(reverse=True) 
+    print(grades)
+
+    # Calculate the average:
+    avg = sum(grades) / len(grades)
+
+    # Find the median:
+    i = len(grades) // 2
+    median = grades[i]
+
+    # By the definition of median, it sould be the average of ith and (i+1)th if the length of list is even.
+    if (len(grades) % 2) == 0:
+        median = (median + grades[i+1]) / 2
+
+    # Get the front and rear items as the minimum and maximum because grades is already sorted:
+    print(f&quot;Top={grades[0]}, last={grades[-1]}, average={avg:.2f}, median={median:.1f}&quot;)
+else:
+    # Display the message if nothing is inputted:
+    print(&quot;No input!&quot;)
+</code></pre>
+<p>The result is as follows:</p>
+<p><img src="images/powershell14.png" alt="Windows PowerShell" /></p>
+<p>In the example above, the steps of splitting the input string <em>str</em> into <em>lst</em>, converting each list item to an integer, and then creating another list <em>grades</em> can be easily
+handled by Python's <strong>map</strong>( ) function. This function can conveniently apply a specified function to each item in an input container (not necessarily a list) and output
+the result as an iterator, which can then be used to create new lists. An iterator can be thought of as a &quot;pointer to data&quot; that reads data one by one. We won't go into
+detail here, but in short, the <strong>for</strong> loop in the example above can be easily replaced with the following line; feel free to try it if you're interested.</p>
+<pre><code class="language-python">grades = list( map(int, lst) )
+</code></pre>
+<h2>Ask AI for everything</h2>
+<p>Modern learners of Python don't need to memorize function names. If they encounter something they don't know how to do, they can simply ask AI. For example,
+open a Google page, switch to <strong>AI mode</strong>, and directly ask, &quot;<em>How do I implement a binary search in Python?</em>&quot;, as shown in the image below.</p>
+<p><img src="images/google_bsearch_en.png" alt="Google AI Mode" /></p>
+<p>AI answer you with sources:</p>
+<p><img src="images/google_bsearch_result_en.png" alt="Google AI Mode" /></p>
+<p>Learning a programming language isn't like learning English; you don't need to memorize vocabulary! You can also try asking AI other questions like,
+&quot;<em>How do I...   ...in Python?</em>&quot;</p>
 
 
             <p style="text-align:center"><a class="next_button" href="datastrucs_en.htm">Next: Tuple, Dictionary, Set</a></p>
