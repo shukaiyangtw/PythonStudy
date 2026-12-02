@@ -62,7 +62,183 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<h2>Tuples</h2>
+<p>A tuple is very similar to a list, also a sequence of data, except that the syntax uses parentheses &quot;( )&quot; while lists use square brackets &quot;[ ]&quot;. Note that since parentheses
+are also used in arithmetic operations, if a tuple contains only one value, a comma must be added for the Python interpreter to recognize it. The data can be numbers,
+strings, or another tuple, as shown in the following example:</p>
+<pre><code class="language-python">t = (1, )       # Tuple t contains only one value, so a &quot;,&quot; must be added
+t = (1, 2)    # The tuple contains two numbers
+t = (&quot;Hello&quot;, &quot;world&quot;) #  The tuple contains two strings
+t = (1, (2, 3) )  #  The tuple contains another tuple
+</code></pre>
+<p>Like lists, tuples can be connected using &quot;+&quot;, accessed by index using &quot;[ ]&quot;, and repeated using &quot;*&quot;. So why does Python need tuples after lists? Because tuple data is <strong>read-only</strong> ;
+once assigned, it cannot be modified, allowing for secure data transfer between code. Furthermore, since tuples have fewer functionalities than lists, they require less memory
+and are more efficient in computation.</p>
+<p>However, &quot;rich functions&quot; and &quot;high speed&quot; are not mutually exclusive. Tuples and lists can be converted to each other. The <strong>tuple</strong>( ) function can convert data into an tuple,
+while the <strong>list</strong>( ) function can convert data into a string. Here are some examples of conversion between the two:</p>
+<pre><code class="language-python">t = (1, 2, 3)
+lst = list(t)  # tuple to list
+print(lst)   # Outputs [1, 2, 3]
+
+u = tuple(lst) # list to tuple
+print(u)  # Outputs (1, 2, 3)
+</code></pre>
+<h2>Building a lookup table: Dictionary</h2>
+<p>Compared to lists and tuples, which are simply for storing data, <strong>dictionaries</strong> and <strong>sets</strong> are data structures designed for querying . While it's possible to achieve this using
+a regular list data structure with custom search code, it's cumbersome. For example, suppose we have the names and scores of 10 students. How would we write a program to
+query the score of any one student? You might do this:</p>
+<pre><code class="language-python">names = [ &quot;Leo&quot;, &quot;Max&quot;, &quot;Eric&quot;, &quot;Kevin&quot;, &quot;William&quot;,  &quot;Lily&quot;, &quot;Elizabeth&quot;, &quot;Sophie&quot;, &quot;Annie&quot;, &quot;Flora&quot; ] 
+grades = [  70, 83, 55, 96, 88, 91, 58, 76, 92, 68  ] 
+
+# Query the grade of William:
+if &quot;William&quot; in  names:  # Step 1: Check if he is on the list.
+    index = names.index(&quot;William&quot;)  # Step 2: Get his index in names
+    print(grades[index])  # Step 3: Get the grade in grades by index
+else:
+    print(&quot;No such student&quot;)
+</code></pre>
+<p>Adding functionality to add or modify student scores would be even more cumbersome. First, it would need to check if the student's information already exists in <em>names</em>.
+If it does, it would retrieve the index and update the corresponding score in <em>grades</em> accordingly. If not, it would add the entry to both <em>names</em> and <em>grades</em>. Why can't we
+simply use &quot;print(grades[&quot;William&quot;])&quot; to get the score or &quot;grades[&quot;William&quot;] = 90&quot; to set the score? Yes, that's what dictionaries do. Replacing the above example with a Python
+dictionary, as shown in the following example, makes it much simpler, doesn't it?</p>
+<pre><code class="language-python">grades = {  &quot;Leo&quot;:70, &quot;Max&quot;:83, &quot;Eric&quot;:55, &quot;Kevin&quot;:96, &quot;William&quot;:88, &quot;Lily&quot;:91, &quot;Elizabeth&quot;:58, &quot;Sophie&quot;:76, &quot;Annie&quot;:92, &quot;Flora&quot;:68  }
+
+if &quot;William&quot; in  grades: 
+    print(grades[&quot;William&quot;])
+else:
+    print(&quot;No such student&quot;)
+</code></pre>
+<p>The syntax of a dictionary is as shown in the example above. It consists of multiple data items enclosed in curly braces: <strong>&quot;key&quot;: value</strong>. The <strong>key</strong> is the reference for the
+query; it must be a string and cannot be duplicated. The value can be any data type. Then, you can use the syntax <strong>dictionary[&quot;key&quot;]</strong> to retrieve the value. Alternatively,
+you can create an empty dictionary using only &quot;{ }&quot; and then use the [ ] operator to add or modify data.</p>
+<pre><code class="language-python">grades = {   }
+grades[&quot;William&quot;] = 88
+print(grades)  # Outputs { 'William': 88 }
+</code></pre>
+<p>One problem is what happens if the key you're looking for doesn't exist in the dictionary, for example, if you're looking for &quot;grades[&quot;Allen&quot;]&quot;? It will return a <strong>KeyError</strong>
+and terminate the program. Therefore, in the example above, we first check if &quot;William&quot; exists in the dictionary <em>grades</em> using the <strong>in</strong> operator. If it's True, then we
+print(grades[&quot;William&quot;]). However, it's troublesome for code that uses a dictionary to keep terminating when it encounters non-existent data. Therefore, dictionaries
+provide a <strong>get</strong>( ) method to query the dictionary. If the data doesn't exist, it will return a special variable name, <strong>None</strong>, representing &quot;not found&quot;.</p>
+<pre><code class="language-python">grades = {   }
+print(grades[&quot;Allen&quot;])  # Reports KeyError and terminate the program
+print(grades.get(&quot;Allen&quot;))  # Outputs None
+</code></pre>
+<p>Similar to lists, to delete data with a specific key from a dictionary, use the <strong>pop</strong>( ) method, as shown in the example below. In addition, the <strong>clear</strong>( ) method
+can clear the entire dictionary.</p>
+<pre><code class="language-python">grades.pop(&quot;William&quot;)  # Delete the data for William
+grades.clear( )  # Delete all data, it becomes an empty dictionary
+</code></pre>
+<p>Two dictionaries can be merged, but not using the <strong>+</strong> operator. Dictionaries provide the <strong>update</strong>( ) method to update themselves using data from the other
+dictionary. If there are entries with the same key, the entry from the new dictionary will be used, as shown in the following example:</p>
+<pre><code class="language-python">a =  { &quot;Leo&quot;:70, &quot;Max&quot;:83 }
+b = { &quot;Max&quot;:90, &quot;Eric&quot;:55 }
+a.update(b)  # Update dictionary a with a
+ print(a) # Outputs { 'Leo': 70, 'Max': 90, 'Eric': 55 }
+</code></pre>
+<p>Although not frequently used, dictionaries provide <strong>keys</strong>( ), <strong>values</strong>( ), and <strong>items</strong>( ), each offering an iterator that can be retrieved using a <strong>for</strong> loop,
+as shown in the following examples:</p>
+<pre><code class="language-python">for k in grades.keys( ):
+    print(k)    # Get each key k of grades
+
+for k in grades
+    print(k)    # Get each key k of grades, the same with grades.keys( )
+
+for v in grades.values( ):
+    print(v)    # Get each value v of grades
+
+for k, v in grades.items( ):
+    print(k, v)    # Get each pair of key k and value v of grades
+</code></pre>
+<h2>Sets</h2>
+<p>Sets are also constructed using curly braces &quot;{ }&quot; to enclose multiple data items. Unlike dictionaries, sets no longer contain &quot;key:value&quot; pairs but only value elements.
+Elements can be of any data type but cannot be duplicated. This is because the purpose of sets is to perform logical deductions of &quot;whether something belongs to a set&quot;.
+If you put duplicated elements in the curly braces &quot;{ }&quot;, only one copy will be retained in the end. Note that empty sets cannot be constructed using curly braces &quot;{ }&quot;,
+otherwise the Python interpreter will interpret it as an empty dictionary. They must be constructed using the <strong>set</strong>( ) function. See the following example:</p>
+<pre><code class="language-python">boys = { &quot;Leo&quot;, &quot;Max&quot;, &quot;Eric&quot;, &quot;Kevin&quot;, &quot;William&quot; }   # The set of boy names
+girls = { &quot;Lily&quot;, &quot;Elizabeth&quot;, &quot;Sophie&quot;, &quot;Annie&quot;, &quot;Flora&quot; }   # The set of girl names
+emptySet =set( )   # Create an empty set
+</code></pre>
+<p>You can add or remove items from a collection using the <strong>add</strong>( ) and <strong>discard</strong>( ) methods, for example:</p>
+<pre><code class="language-python">boys.add( &quot;John&quot; )  # Add John to boys, no effect if John already exists
+girls.discard(&quot;Elizabeth&quot;)  # Remove Elizabeth from girls, no error if  Elizabeth does not exist
+</code></pre>
+<p>The true purpose of sets is to perform operations such as intersection and union. Through methods or operators, the value obtained will be a new set.
+Suppose <em>a</em> and <em>b</em> are both sets, their available operation syntax is as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Set operation</th>
+<th>Method</th>
+<th style="text-align: center;">Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intersection</td>
+<td>a.intersection(b)</td>
+<td style="text-align: center;">a &amp; b</td>
+</tr>
+<tr>
+<td>Union</td>
+<td>a.union(b)</td>
+<td style="text-align: center;">a | b</td>
+</tr>
+<tr>
+<td>Difference set</td>
+<td>a.difference(b)</td>
+<td style="text-align: center;">a - b</td>
+</tr>
+<tr>
+<td>Symmetric difference set  </td>
+<td>a.symmetric_difference(b)</td>
+<td style="text-align: center;">a ^ b</td>
+</tr>
+</tbody>
+</table>
+<p>In addition, comparison operators between sets can be used to determine whether a set <em>a</em> is a subset of another set <em>b</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th style="text-align: center;">Operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a is a subset of b (but they are not equal)</td>
+<td style="text-align: center;">a &lt; b</td>
+</tr>
+<tr>
+<td>a is a subset of b (they can be equal)</td>
+<td style="text-align: center;">a &lt;= b</td>
+</tr>
+<tr>
+<td>a and b are equal sets (the elements are the same, regardless of their order)  </td>
+<td style="text-align: center;">a == b</td>
+</tr>
+<tr>
+<td>a and b are not equal</td>
+<td style="text-align: center;">a != b</td>
+</tr>
+<tr>
+<td>a is a superset of b (but they are not equal)</td>
+<td style="text-align: center;">a &gt; b</td>
+</tr>
+<tr>
+<td>a is a superset of b (they can be equal)</td>
+<td style="text-align: center;">a &gt;= b</td>
+</tr>
+</tbody>
+</table>
+<p>Like other container data structures, sets can also use the <strong>len</strong>( ) function to get the number of elements,
+and <strong>in</strong> can be used to determine if a certain element is in the set, for example...</p>
+<pre><code class="language-python">print( len(boys) )  # Outputs 5
+print( &quot;William&quot; in boys)  # Outputs True
+</code></pre>
+<p>Similarly, a <strong>for</strong> loop can be used to list all elements in a collection.</p>
+<pre><code class="language-python">for x in boys:
+    print( x )
+</code></pre>
 
 
             <p style="text-align:center"><a class="next_button" href="func_en.htm">Next: Define Functions</a></p>
