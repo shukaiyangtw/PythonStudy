@@ -62,7 +62,266 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<p>In the example from the previous chapter, the data was for a family (name, height, weight), and the original .csv file looked like this:</p>
+<pre style="color:black">
+Name,Height,Weight
+Shukai,174,75
+Yitin,158,54
+Cindy,161,42
+</pre>
+<p>However, in the <a href="examples/GetBMIfromCSV.py">GetBMIfromCSV.py</a>  program that processes this data ,
+the data is stored using three corresponding lists as follows:</p>
+<pre><code class="language-python">names = [ &quot;Shukai&quot;, &quot;Yitin&quot;, &quot;Cindy&quot; ]
+heights = [ 174, 158, 161 ]
+weights = [ 75, 54, 42 ]
+</code></pre>
+<p>Therefore, when the program needs to retrieve the personnel data at index <em>i</em>, it first retrieves the name from <em>names</em>[<em>i</em>], and then retrieves the height and
+weight from <em>heights</em>[<em>i</em>] and <em>weights</em>[<em>i</em>] for calculation. If data is managed in this way, then inserting, moving, deleting, and sorting data requires
+performing the exact same processing on these lists to maintain their correspondence. This is inconvenient and error-prone. Is it possible to <strong>encapsulate</strong>
+the data and calculations related to a certain object into a package?</p>
+<h2>Custom composite data type</h2>
+<p>Therefore, mainstream programming languages ​​allow programmers to define complex composite data structures to design more complex program logic.
+The composite data type defined by the programmer is called a <strong>class</strong> , and its basic syntax is as follows:</p>
+<pre>
+class <i>class_name</i>:
+    <i>class_attribute</i> = <i>shared value</i>  # the variable declared here has a value shared by all data objects of this class
+
+    # This function is called a <b>constructor</b> and is used when creating a new data object:
+    def __init__ (<b>self</b>, <i>variable1</i>, <i>variable2</i>...):
+        self.<i>instance_variable1</i> = variable1 # instance variable  are used exclusively by each data object.
+        self.<i>instance_variable2</i> = variable2
+
+    # You can define a function specifically for this class, called <b>method</b>, which must have at least one <b>self</b> parameter:
+    def <i>methd_name</i>(<b>self</b>, <i>variable1</i>, <i>variable2</i>...):
+        The code block allows access to the internal data via self.<i>instance_variable1</i>
+</pre>
+<p>Once a new class is defined, multiple data objects can be created in the program using the class name.</p>
+<pre>
+<i>object</i> = <i>class_name</i>(<i>variable1</i>, <i>variable2</i>)
+</pre>
+<p>The example below, <a href="examples/GetBMI6.py">GetBMI6.py</a> , defines a custom <em>Human</em> class to encapsulate name, height, and weight information,
+and provides a method get_bmi( ) to calculate BMI. As you can see from the example below, when we create father, mother, and daughter data objects
+with Human( ), we simultaneously provide name and height and weight information. Afterwards, we don't need to input them again in get_bmi( ),
+and Human( ) actually calls <strong><strong>init</strong></strong>( ).</p>
+<p>下面例子 <a href="examples/GetBMI6.py">GetBMI6.py</a> 自訂一個 Human 類別來封裝名字、身高、體重資訊，並提供計算 BMI 的方法 get_bmi( )，從下面的例子中可以看到，我們在以
+Human( ) 建立 father, mother, daughter  資料物件的時候同時給予了姓名與身高體重資料，之後在 get_bmi( ) 就不必再輸入，而 Human( ) 實際上就是呼叫了 <strong>init</strong>( )。</p>
+<pre><code class="language-python">class Human:
+    def __init__(self, name, height, weight):
+        self.name = name
+        self.height = height
+        self.weight = weight
+  
+    def get_bmi(self):
+        meters = self.height / 100  # centimeters to meters
+        bmi = self.weight / (meters * meters)
+        return bmi
+
+father = Human(&quot;Shukai&quot;, 174, 75)
+mother = Human(&quot;Yitin&quot;, 158, 54)
+daughter = Human(&quot;Cindy&quot;, 161, 42)
+
+print(f&quot;{father.name}'s BMI is {father.get_bmi():.2f}&quot;)
+print(f&quot;{mother.name}'s BMI is {mother.get_bmi():.2f}&quot;)
+print(f&quot;{daughter.name}'s BMI is {daughter.get_bmi():.2f}&quot;)
+</code></pre>
+<p>Class attributes can be considered common properties of all objects in that class.
+For example, all humans, regardless of gender or age, have two legs, so we can define it as follows:</p>
+<pre><code class="language-python">class Human:
+
+    legs = 2
+  
+    ...
+
+father = Human(&quot;Shukai&quot;, 174, 75)
+...
+
+print(f&quot;{father.name} has {father.legs} legs&quot;)
+print(f&quot;{mother.name} has {mother.legs} legs&quot;)
+print(f&quot;{daughter.name} has {daughter.legs} legs&quot;)
+</code></pre>
+<p>The execution results show that father, mother, and daughter all have &quot;2 legs&quot;.</p>
+<p>This programming paradigm, which primarily uses composite data types, encapsulates the data properties of an object and the methods for processing that data
+into a single entity. Hence, it's called <strong>Object-Oriented Programming (OOP)</strong> . In this paradigm, <strong>name</strong>, <strong>height</strong>, and <strong>weight</strong> are properties of the <strong>Human</strong> object ,
+while <strong>get_bmi</strong>( ) is a method unique to Human. <em>father</em>, <em>mother</em>, and <em>daughter</em> are object instances declared using the <strong>Human</strong> class . Within the program,
+the properties and methods of these object instances can be accessed using <em>father.name</em> or <em>father</em>.get_bmi( ).</p>
+<p>Comparing this program example with the previous method of storing names, heights, and weights using lists, it's clear that object-oriented programming
+makes the entire program easier to read, easier to maintain, and easier to expand into larger and more complex software modules. Imagine you've developed a software module
+called xxx for someone else to use. Inputting data is done using &quot;xxx.data = ...&quot;, and using a function is done using &quot;xxx.method( ... )&quot;, which is very intuitive and easy to use, rather
+than &quot;first putting data a in list A, then putting data b in list B, and then calling func(a, b) to execute the function&quot;. Therefore, object-oriented programming is now widely used in
+all programming languages.</p>
+<p>If you only want to learn how to encapsulate data attributes and methods in a custom composite data type, this is enough. However, if you want to delve deeper into making
+your program large and reusable, there are many more concepts and syntaxes to learn about object-oriented programming.</p>
+<h2>Reading and writing data within an object via code-based properties</h2>
+<p>In Python, while we can access the height data property using &quot;instance.property&quot;, such as <em>father.height</em> in the example above, sometimes we don't want to do this.
+This is because we worry that some iproperties might be assigned unreasonable values ​​by others, and we don't have the opportunity to check or prevent this. Sometimes,
+we even want certain internal values ​​to be read-only and not modifiable by others. To achieve these goals, you cleverly thought of &quot;hiding&quot; all the data with strange names,
+allowing access only through methods, as shown in the following example.</p>
+<pre><code class="language-python">class Human:
+
+    def __init__(self, name):
+        self.__name__ = name
+        self.__height__ = 1  # The names of internal properties are underlined, and initialized to unreasonable values
+        self.__weight__ = 0
+
+    # Do not privide the name property directly. Others can only get the value via the get_name( ) method.
+    # There is no set_name( ) method, so the name property is read-only:
+    def get_name(self):
+        return self.__name
+
+    # Set the height property via set_height( ), it filters inappropriate values, e.g. acceptable height must be &gt; 100:
+    def set_height(self, value): 
+        if value &lt; 100:
+            print(&quot;The value is invalid!&quot;)
+            return
+        self.__height__ = value
+
+...
+print( father.get_name( ) )
+father.set_height(174)
+
+</code></pre>
+<p>While this achieves the desired result, it's not elegant! If you want the <strong>get_name</strong>( ) and <strong>set_height</strong>( ) methods above to &quot;look like&quot; data properties,
+Python provides the <strong>@property</strong> modifier, used as follows:</p>
+<pre><code class="language-python">class Human:
+
+    def __init__(self, name):
+        self.__name__ = name
+        self.__height__ = 1  # The names of internal properties are underlined, and initialized to unreasonable values
+        self.__weight__ = 0
+
+    # Do not privide the name property directly. Others can only get the value via the method:
+    # It looks like a variable, but it is actually a method.
+    @property
+    def name(self):
+        return self.__name
+
+    # Also, the method to set the height property looks like a variable, but it is actually a method:
+    @height.setter
+    def height(self, value): 
+        if value &lt; 100:
+            print(&quot;The value is invalid!&quot;)
+            return
+        self.__height__ = value
+
+...
+print(father.name)
+father.height = 174
+</code></pre>
+<p>As in the example above, methods within a class that are annotated with <strong>@property</strong> and @<em>property_name</em>.<strong>setter</strong> are called as if they directly access the data.
+This change only improves the syntax; otherwise, the underlined  <em>self.<strong>name</strong></em> property can still be directly accessed from outside. This &quot;hiding&quot; method is more about
+preventing honest people from accessing it than preventing malicious people. Underlining properties or methods is simply a convention indicating that these are private
+and should not be accessed directly by others.</p>
+<h2>Inheritance and polymorphism</h2>
+<p>The beauty of object-oriented programming lies not only in encapsulating data attributes and processing methods, but also in <strong>inheritance</strong> and <strong>polymorphism</strong>.
+Inheritance signifies a relationship between classes, with a <strong>base class</strong> and <strong>derived classes</strong>. For example, &quot;Human&quot; refers to a human being, and both &quot;Man&quot; and
+&quot;Woman&quot; are human, yet differences exist. In programming, this concept allows us to design base classes for common data and methods across software classes, and
+derived classes for different applications . The base class is also called the s<strong>uperclass</strong> , and the derived class is called the <strong>subclass</strong>. The syntax for designing
+derived classes is as follows:</p>
+<pre>
+class <i>DerivedClass_Name</i>(<i>BaseClass_Name</i>):
+
+    # This is the constructor of the derived class; it does not automatically call the constructor of the base class:
+    def __init__ (self, <b>self</b>, <i>variable1</i>, <i>variable2</i>...):
+        super( ).__init__(<i>variable1</i>)  # If needed, call super( ).__init__( ) to execute the constructor of the base class.
+        self.<i>instance_variable2</i> = variable2
+
+    # The following defines the methods for derived classes...
+    def <i>methd_name</i>(<b>self</b>, <i>variable1</i>, <i>variable2</i>...):
+        ...
+
+    # If a method with the same name as the base class is redefined, 
+    # the version from the derived class will be used during execution:
+    def <i>the_same_methd_name</i>(<b>self</b>, <i>variable1</i>, <i>variable2</i>...):
+</pre>
+<p>In the code of a derived class, when the <strong>self</strong>.<em>variable</em> is used, if it has been defined in the base class, it will be used directly. Therefore, the derived class does not
+need to repeatedly provide the data and methods already provided by the base class; this is <strong>inheritance</strong> . However, if the derived class provides a method with the
+same name as the base class, the new version of the derived class will be used at runtime; this is the concept of <strong>polymorphism</strong> .</p>
+<p>In the programming example above, we consider both men and women to be human, so they both have information such as <strong>name</strong>, <strong>height</strong>, and <strong>weight</strong>, as well as the
+<strong>get_bmi</strong>( ) method to calculate BMI. However, the same height value is classified differently for men and women, as shown in the table below:</p>
+<table>
+<thead>
+<tr>
+<th>Percentile Rank</th>
+<th>Man's height</th>
+<th>Women's height</th>
+<th>Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PR75</td>
+<td>175</td>
+<td>163</td>
+<td>High standard</td>
+</tr>
+<tr>
+<td>PR50</td>
+<td>172</td>
+<td>159</td>
+<td>Average</td>
+</tr>
+<tr>
+<td>PR25</td>
+<td>168</td>
+<td>156</td>
+<td>Low standard</td>
+</tr>
+<tr>
+<td>PR12</td>
+<td>166</td>
+<td>153</td>
+<td>Bottom standard</td>
+</tr>
+</tbody>
+</table>
+<p>Therefore, in the <a href="examples/GetBMI7.py">GetBMI7.py</a> example below, we designed derived classes Man and Woman, each inheriting from the Human class, and provided
+different <strong>classify</strong>( ) methods according to the table above.</p>
+<pre><code class="language-python">class Man(Human):
+    def __init__(self, name, height, weight):
+        super().__init__(name, height, weight)
+
+    def classify(self):
+        if self.height &gt; 175:
+            return &quot;the high standard&quot;
+        elif self.height &gt;= 172:
+            return &quot;about average&quot;
+        elif self.height &gt;= 168:
+            return &quot;the low standard&quot;
+        else:
+            return &quot;bottom standard&quot;
+
+class Woman(Human):
+    def __init__(self, name, height, weight):
+        super().__init__(name, height, weight)
+        
+    def classify(self):
+        if self.height &gt; 163:
+            return &quot;the high standard&quot;
+        elif self.height &gt;= 159:
+            return &quot;about average&quot;
+        elif self.height &gt;= 156:
+            return &quot;the low standard&quot;
+        else:
+            return &quot;bottom standard&quot;
+
+father = Man(&quot;Shukai&quot;, 174, 75)
+mother = Woman(&quot;Yitin&quot;, 158, 54)
+daughter = Woman(&quot;Cindy&quot;, 161, 42)
+
+print(f&quot;{father.name}'s BMI is {father.get_bmi():.2f}&quot;)
+print(f&quot;{mother.name}'s BMI is {mother.get_bmi():.2f}&quot;)
+print(f&quot;{daughter.name}'s BMI is {daughter.get_bmi():.2f}&quot;)
+
+print(f&quot;{father.name} is classified: {father.classify()}&quot;)
+print(f&quot;{mother.name} is classified: {mother.classify()}&quot;)
+print(f&quot;{daughter.name} is classified: {daughter.classify()}&quot;)
+</code></pre>
+<p>In this example, you can see that <em>father</em>, <em>mother</em>, and <em>daughter</em> are declared as Man and Woman classes, so they already have a **name **property
+and <strong>get_bmi</strong>() method that can be used directly. Next, call their <strong>classify</strong>( ) and <strong>print</strong>( ), and at this point, different male and female versions
+of the <strong>classify</strong>() method have been applied.</p>
+<p>The basics of object-oriented programming in Python are as described above. There are actually many more detailed related syntaxes, such as a derived
+class can inherit from multiple base classes, and a base class can be designed as an <strong>abstract class</strong> that can only be inherited and not used. If you are
+interested, please search online or refer to relevant books.</p>
 
 
             <p style="text-align:center"><a class="next_button" href="modular_en.htm">Next: Modular Design</a></p>

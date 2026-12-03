@@ -78,7 +78,9 @@
 <h2>開啟文字檔案並讀取</h2>
 <p>到目前為止，我們的程式仍然依賴使用者從鍵盤輸入資料，而且只能將結果顯示在螢幕上，要讓程式可以處理大量資料，終究還是需要從檔案讀取資料，
 處理之後還要能夠寫入到檔案中，以保存結果或再交給下一個程式處理。要讀取檔案之前，首先要開啟檔案，語法如下：</p>
-<p>代表檔案的變數 = open( 檔名, &quot;模式字串&quot;)</p>
+<pre>
+代表檔案的變數 = open( 檔名, "模式字串")
+</pre>
 <p>模式字串包含以下的字元來代表開啟模式：</p>
 <ul>
 <li>r  開啟為讀取(read)用途，若檔案不存在會回報 FileNotFoundError 例外。</li>
@@ -110,7 +112,7 @@ while True:
 f.close()
 </code></pre>
 <p>其中文字檔案 HeightsWeights.csv 的內容如下：</p>
-<pre>
+<pre style="color:black">
 Name,Height,Weight
 Shukai,174,75
 Yitin,158,54
@@ -121,7 +123,7 @@ Cindy,161,42
 關閉檔案。</p>
 <p>這個範例程式很單純地每次以 readline( ) 讀取到一行 str，就以 print(str) 顯示一行，照理說顯示出來的結果應該會和原檔案完全一樣，但結果卻如下是：
 程式每顯示一行就額外空一行，為什麼會這樣呢？</p>
-<pre>
+<pre style="color:black">
 Name,Height,Weight
 
 Shukai,174,75
@@ -152,7 +154,7 @@ print(lst)
 f.close()
 </code></pre>
 <p>使用 readlines( ) 的好處是它不會在讀入的各行字串尾端附加多餘的「\n」，但是為了要一次性地裝載整個文件檔案的內容，會占用較多的記憶體，顯示結果如下：</p>
-<pre>['Name,Height,Weight\n', 'Shukai,174,75\n', 'Yitin,158,54\n', 'Cindy,161,42']</pre>
+<pre style="color:black">['Name,Height,Weight\n', 'Shukai,174,75\n', 'Yitin,158,54\n', 'Cindy,161,42']</pre>
 <h2>寫入文字檔案</h2>
 <p>要開啟或建立一個可以寫入的文字檔案，首先要使用 open( ) 以 &quot;wt&quot; 或 &quot;at&quot; 或 &quot;xt&quot; 模式開啟檔案，接下來類似地可以 write( ) 寫入字串，或以 writelines( ) 寫入字串串列。
 需注意的是，write( ) 和 writelines( ) 都不會在寫入的字串尾端附加換行符號「\n」，下面例子把上面的內容另外寫入為另外一個檔案。</p>
@@ -173,7 +175,7 @@ f.close()
 <p>在上面的例子中，程式捕捉了 open( ) 的時候可能發生的 FileNotFoundError 例外，以此得知檔案是否存在，如果我想要在開啟檔案之前就先預知該檔案是否存在，
 例如、我只是想檢查某些檔案是否存在，如果不存在就從別的地方複製過來、而非開檔寫入，可以使用來自 os 軟體套件的以下函數。</p>
 <pre><code class="language-python">import os
-somepath = &quot;/某個檔案或目錄路徑/&quot;
+somepath = &quot;某個檔案或目錄路徑&quot;
 
 if os.path.exists(somepath):
     #此路徑存在 (不分是檔案還是目錄)
@@ -237,7 +239,7 @@ while True:
 # 讀取完畢，關閉檔案:
 f.close()
 
-# 準備一個儲存 BMI 值得串列:
+# 準備一個儲存 BMI 值的串列:
 BMIs = [ ]
 
 # 對每個身高體重值計算 BMI 並儲存到串列:

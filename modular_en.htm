@@ -62,7 +62,48 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<h2>Use resources from other program files</h2>
+<p>In the previous example, <a href="examples/GetBMI7.py">GetBMI7.py</a>, we designed three classes: Human, Man, and Woman. If we want to share these
+classes across many programs, do we need to copy the same code into every .py file? If these classes are redesigned, do we need to modify each .py
+file accordingly? To enable sharing of these across programs, we store the code for these three classes separately in a file named <a href="examples/HumanModule.py">HumanModule.py</a>.
+We then modify the original program to <a href="examples/GetBMI8.py">GetBMI8.py</a> , requiring only one <strong>import</strong> statement to specify the importation
+of the Man and Woman classes from HumanModule. This allows us to use them directly in the program. Since we don't directly use the base
+class Human, we don't need to import Human.</p>
+<pre><code class="language-python">from HumanModule import Man, Woman
+
+father = Man(&quot;Shukai&quot;, 174, 75)
+mother = Woman(&quot;Yitin&quot;, 158, 54)
+daughter = Woman(&quot;Cindy&quot;, 161, 42)
+</code></pre>
+<p>In fact, we've frequently used other modules before. After installing a package, you can import its modules into your Python code , such as &quot;import os&quot;,
+&quot;import math&quot;, and &quot;import sys&quot; as seen in previous examples. Besides packages, importable modules can also come from your own code,
+as in the example above, where HumanModule.py and GetBMI8.py files are located in the same directory.</p>
+<h2>Install packages from the network using pip</h2>
+<p>As mentioned earlier, one of the advantages of the Python language is its large community of open-source software packages. You can install the packages
+you need from the internet, and this installation command is <strong>pip</strong>, which is usually already installed on your computer along with the Python interpreter.
+The command line is as follows:</p>
+<ul>
+<li>Install package: <strong>pip</strong> install <em>package_name</em></li>
+<li>Update the package: <strong>pip</strong> install --upgrade <em>package_name</em></li>
+<li>Remove package: <strong>pip</strong> uninstall <em>package_name</em></li>
+<li>To view the packages installed on this computer: <strong>pip</strong> list</li>
+</ul>
+<p>When you're learning to develop various applications or network services using Python, the textbooks usually tell you which packages you need to install.
+You just need to type &quot;<strong>pip</strong> install <em>package_name</em>&quot; in the terminal to start the installation, but where exactly are these packages downloaded from?</p>
+<p>Python operates an official package repository website called <a href="https://pypi.org/">PyPI (The Python Package Index)</a>PyPI (The Python Package Index).
+The website is shown below. This website brings together packages contributed by many developers online, and you can search for packages and
+get download instructions here.</p>
+<p><img src="images/pypi_org.png" alt="The Python Package Index" /></p>
+<p>For example, the <em>pytouch</em> package is essential for developing AI programs. If we enter &quot;pytouch&quot; in the search box , the website will list all relevant
+packages as shown below.</p>
+<p><img src="images/pypi_pytorch.png" alt="The Python Package Index" /></p>
+<p>When we click on the first <em>pytouch</em> project, the screen below tells us that this is owned by Meta Platforms (Facebook's parent company), and the latest
+version is 1.0.2. To install it, type the command &quot;pip install pytorch&quot;. Then you can copy this command to your computer's terminal and execute it.</p>
+<p><img src="images/pip_pytorch.png" alt="The Python Package Index" /></p>
+<p>Installing software packages online is convenient, but it requires <strong>extreme caution</strong>! You might install a poorly designed package that could harm your
+program and computer. Worse still, accidentally installing malicious packages provided by hackers could turn your program into an accomplice in stealing
+data or spreading Trojans! Therefore, it is strongly recommended that you avoid installing unfamiliar packages out of curiosity and instead choose Python
+packages from reputable companies with a large user base.</p>
 
 
             <p style="text-align:center"><a class="next_button" href="furthermore_en.htm">Next: Furthermore...</a></p>

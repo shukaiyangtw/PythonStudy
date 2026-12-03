@@ -62,7 +62,194 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<p><em>This chapter covers topics that beginners often overlook. You may not need them for now, but please keep these concepts in mind so you know that the Python language has these elements.</em></p>
+<h2>Garbage collection mechanism (GC)</h2>
+<p>In this chapter, we'll consider this question: Previously, whether it was a single numerical value or a string, or containers containing multiple data items
+such as lists, dictionaries, and sets, we declared and used them directly in our code. From the moment we declared the variable, that data would occupy
+memory. So, as the program runs longer, won't the available memory decrease until the program crashes? Actually, most modern programming languages
+​​have a <strong>garbage collection (GC)</strong> mechanism . Behind the scenes, the Python interpreter is constantly monitoring memory usage. If a memory block no
+longer has any variables pointing to it - perhaps the variable points to other data, or the variable has been destroyed - this memory block will no longer
+be used in subsequent code. This memory block is considered &quot;garbage&quot; that can be reclaimed, and the Python interpreter will automatically release
+it at an appropriate time.</p>
+<p>Some programming languages ​​require programmers to <strong>allocate</strong> and <strong>free</strong> memory themselves. C is an example of this. The advantage is that
+programmers have absolute control over memory usage. The disadvantage is that if a programmer accidentally allocates memory but forgets to free it,
+an orphan memory is left in main memory that can never be recovered. This is called a <strong>memory leak</strong>. Such programs can indeed run out of memory
+and crash after a while. Another scenario is forgetting that a block of memory has been freed, yet the program still reads or writes to it, or reads or writes
+to parts outside the allocated memory range - for example, reading or writing to the sixth item in an array with only five items. This is called a <strong>memory access violation</strong> ,
+which will also cause the program to crash. This frequent program crashes is a nightmare for many beginner programmers.</p>
+<p>Since memory-related errors can so easily cause program crashes and terminations, many programming languages ​​have simply introduced this GC mechanism,
+which removes the instructions or functions for releasing memory from the programming language and gives the decision of &quot;when to release memory&quot; entirely
+to the interpreter (or some execution-time auxiliary software components). It's more beginner-friendly, but... life is full of &quot;buts&quot;...</p>
+<h2>Command to free memory forcibly: del</h2>
+<p>Even in programs with garbage collection (GC) mechanisms, we sometimes encounter situations where we urgently need a large amount of memory.
+For example, our code might have just finished reading and processing a very large image into memory. According to GC principles, the memory occupied
+by this image will not be released until our program flow leaves the current procedure. But what if we urgently need memory to read the next image?
+Therefore, many GC-enabled programming languages ​​have a backup plan: an instruction to forcibly destroy a variable and release its memory
+(if no other variables share this memory). In Python, this instruction is <strong>del</strong>. After <strong>del</strong>, any variable will revert to its state before being declared,
+meaning it &quot;does not exist.&quot; See the execution example below:</p>
+<p><img src="images/powershell15.png" alt="Windows PowerShell" /></p>
+<p>In this example, we first declared a list named <em>grades</em>, just like we did in previous chapters, and then executed <strong>print</strong>(<em>grades</em>). The Python interpreter
+displayed the contents of the string without any problems. Afterwards, we executed the command &quot;del grades&quot; and then executed &quot;print(grades)&quot; again.
+This time, the Python interpreter reported a &quot;NameError: name grades is not defined&quot;.</p>
+<p>In fact, the <strong>del</strong> command has many uses. Besides destroying the entire variable, it can be used to destroy parts of a list or part of a dictionary,
+achieving the same effect as their <strong>pop</strong>( ) method. For example:</p>
+<pre><code class="language-python">del grades[2:5]   # Delete the items at index 2 to 5
+del grades[&quot;William&quot;]  # Delete the item with key &quot;William&quot;
+</code></pre>
+<p>It should be noted that del destroys &quot;variables&quot;. The GC mechanism will not start immediately after del. If you want the GC mechanism to start immediately
+and release memory immediately in your program, you also need to call <strong>gc.collect</strong>( ).</p>
+<pre><code class="language-python">import gc
+gc.collect( )
+</code></pre>
+<h2>Exception handling</h2>
+<p>In the design philosophy of programming, we have many goals to pursue, one of which is <strong>robustness</strong> . Simply put, robustness is the ability of a program to withstand
+various strange external conditions and still maintain normal operation. For example, in the previous example program of this course, the BMI calculation, the initial
+version <a href="examples/GetBMI.py">GetBMI.py</a>  would crash and stop if an incorrect input was made. In the <a href="examples/GetBMI3.py">GetBMI3.py</a> version, before performing
+the calculation, the program repeatedly confirms that there is an input value and that it is within the normal range before entering the BMI calculation stage.
+Therefore, omissions or incorrect inputs will not cause the program to stop, which increases the robustness of the program.</p>
+<p>Therefore, in each important stage of the program, before performing the calculation, the input data is checked as much as possible using the if syntax. If any
+data is missing, the default value is added or the user is asked to re-enter it. After the calculation, the returned value is checked as much as possible to ensure
+that the calculation step has been completely successful before proceeding to the next stage. In this way, the program can be prevented from stopping due to
+incorrect data to the greatest extent. But... life is full of &quot;buts&quot;...</p>
+<p>Some errors cannot be prevented by if statements; you can only find out if an error will occur after execution. For example, if your program needs to read a file,
+even if you check the filename and file existence in the program, you will only find out about errors such as &quot;insufficient permissions,&quot; &quot;incomplete file,&quot; and &quot;out of memory&quot;
+after you start reading the file. The same applies when writing files; you will only find out about errors such as &quot;disk full&quot; during the writing process. These types of errors
+that are only encountered when a certain piece of code is <strong>tried</strong> during program execution are called <strong>exceptions</strong>. How to <strong>catch</strong> and handle these exceptions
+during program execution is an important syntax in programming languages.</p>
+<p>The syntax for <strong>exception handling</strong> in programming languages ​​consists of two parts: &quot;the code block to catch the exception&quot; and &quot;the type of exception to catch&quot;.
+In Python, the syntax is as follows:</p>
+<pre>
+ try:
+     The code blocks may cause exceptions
+
+except <i>exception type 1</i>:
+     Code for handling exception type 1
+
+except <i>exception type 2</i>:
+     Code for handling exception type 2
+...
+
+except <i>Exception as e</i>:
+     Handle all remaining exceptions (exception types and messages are in <i>e</i>).
+
+else:
+     Code to be executed when no exceptions occur
+
+finally:
+     Code that must be executed regardless of whether an exception occurs
+</pre>
+<p>The following example modifies the BMI calculation from pre-filtered values ​​to a version that catches exceptions during execution : GetBMI4.py](examples/GetBMI4.py).</p>
+<pre><code class="language-python">try:
+    height = float(input(&quot;Input your height (cm): &quot;)) / 100
+    weight = float(input(&quot;Input your weight(kg): &quot;))
+    bmi = weight / (height * height)
+
+except ValueError: 
+    print(&quot;Invalid input, must be a number!&quot;)    # float( ) causes a ValueError
+
+except ZeroDivisionError:    
+    print(&quot;The height can not be zero!&quot;)    # bmi=weight/(height*height) causes a ZeroDivisionError
+
+else:
+    print(f&quot;Your BMI is {bmi:.2f}&quot;)    # no exception, output the calculated bmi
+
+finally:
+    print(&quot;Program finished.&quot;) 
+</code></pre>
+<p>The execution result is as follows: Intentionally entering a height of 0 resulted in a ZeroDivisionError:</p>
+<p><img src="images/powershell16.png" alt="Windows PowerShell" /></p>
+<p>The program will not terminate as long as any exceptions are caught. To determine what exceptions each function might raise,
+you must refer to the function's documentation. Here are some common exception types:</p>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Possible causes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SyntaxError</td>
+<td>Typos, missing colons, missing parentheses, using reserved words as variable names...</td>
+</tr>
+<tr>
+<td>NameError</td>
+<td>Undeclared variables were used; variable names were misspelled or have incorrect capitalization...</td>
+</tr>
+<tr>
+<td>TypeError</td>
+<td>The input( ) method used an inappropriate data type, such as numbers that were not converted using int( ) or float( ) before arithmetic operations were performed...</td>
+</tr>
+<tr>
+<td>ValueError</td>
+<td>The data type is correct, but the value is inappropriate. For example, passing a string that is not a number to int( ) to convert it into an integer...</td>
+</tr>
+<tr>
+<td>IndentationError</td>
+<td>Indentation that should have been indented was not, or the indentation of lines of code within the same block was inconsistent...</td>
+</tr>
+<tr>
+<td>IndexError</td>
+<td>The index value of the input [ ] operator exceeds the length of the list or set itself...</td>
+</tr>
+<tr>
+<td>ZeroDivisionError</td>
+<td>The divisor in a division expression is zero...</td>
+</tr>
+<tr>
+<td>FileNotFoundError</td>
+<td>The specified file or directory could not be found</td>
+</tr>
+<tr>
+<td>FileExistsError</td>
+<td>Create existing files or directories</td>
+</tr>
+<tr>
+<td>PermissionError</td>
+<td>Lacking permission to perform the operation (e.g., write to a protected directory)</td>
+</tr>
+<tr>
+<td>IsADirectoryError</td>
+<td>Treat the directory as an file</td>
+</tr>
+<tr>
+<td>NotADirectoryError</td>
+<td>Treat the files as a directory</td>
+</tr>
+<tr>
+<td>TimeoutError</td>
+<td>System-level operation timed out</td>
+</tr>
+<tr>
+<td>ConnectionError</td>
+<td>Network connection related error</td>
+</tr>
+</tbody>
+</table>
+<p>With so many types of exception errors, how do I know which one to catch? A little trick is to have the program directly report the error name and reason,
+and then gradually improve the program through experimentation. The <a href="examples/GetBMI4.1.py">GetBMI4.1.py</a> version only displays the error type and reason,
+is shown below. The <strong>repr</strong>( ) function will organize the error name and message of exception <em>e</em> into a string, which is very useful for debugging.</p>
+<pre><code class="language-python">try:
+    height = float(input(&quot;Input your height (cm): &quot;)) / 100
+    weight = float(input(&quot;Input your weight(kg): &quot;))
+    bmi = weight / (height * height)
+
+except Exception as e:
+    print(repr(e))
+
+else:
+    print(f&quot;Your BMI is {bmi:.2f}&quot;)
+
+finally:
+    print(&quot;Program finished.&quot;)   
+</code></pre>
+<p>Why not just put the entire program in a <strong>try</strong> block? Or let the Python interpreter be in a &quot;catching exceptions&quot; state from the beginning?
+Because code placed in a try block executes more slowly, programmers usually only put code related to input/output or networking in it.</p>
+<h2>The instruction that performs nothing: pass</h2>
+<p>The effect of this instruction is &quot;absolutely nothing.&quot; So why does Python have this instruction? Because in some situations, the syntax requires code,
+but we really don't want to do anything. For example, a certain piece of code might generate an exception, so we use the <strong>try...except</strong> syntax,
+but decide to ignore all exceptions, do nothing, and not even display anything. In this case, you can put a pass instruction in the <strong>except</strong> block.
+You can try replacing &quot;print(repr(e))&quot; in the example above with a <strong>pass</strong> instruction.</p>
 
 
             <p style="text-align:center"><a class="next_button" href="filerw_en.htm">Next: File Handling</a></p>

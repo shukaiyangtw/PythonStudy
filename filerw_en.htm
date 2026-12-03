@@ -62,7 +62,226 @@
 
         <div class="content_div">
 
-<p><img src="images/comming_soon.png" alt="Under construction" /></p>
+<h2>Open and read text files</h2>
+<p>Currently, our program still relies on user input via keyboard and can only display the results on the screen. To process large amounts of data, it ultimately
+needs to read data from files, process it, and then write it back to a file to save the results or pass them to the next program. Before reading a file, you must
+first open it. The syntax is as follows:</p>
+<pre>
+<i>File variable</i> = open( <i>filename</i>, "<i>mode</i>")
+</pre>
+<p>The mode string contains the following characters to represent the activation mode:</p>
+<ul>
+<li><strong>r</strong>  is enabled for reading purposes; if the file does not exist, it will return a FileNotFoundError exception.</li>
+<li><strong>w</strong> is enabled for write operations. If a file does not exist, a new file will be created; if a file already exists, it will be overwritten.</li>
+<li><strong>a</strong>  is the option for appending purposes. If the file does not exist, a new file will be created. If the file already exists, the written content will be appended to the end of the original file.</li>
+<li><strong>x</strong>  is to create a new file; if the file already exists, it will return a FileExistsError exception.</li>
+</ul>
+<p>Why have both <strong>w</strong> mode and <strong>x</strong> mode if we already have <strong>w</strong> mode? It depends on your purpose. Sometimes we want programs to avoid accidentally
+overwriting old files. In this case, you can consider using <strong>x</strong> mode to create files.</p>
+<p>In addition to the four opening modes mentioned above, the mode string can also specify whether the file content should be treated as text content (e.g., .txt file)
+or a regular binary file (e.g., image file).</p>
+<ul>
+<li><strong>t</strong> is read as a text file, you can use the <strong>readline</strong>( ) method to read it line by line into a string, or use the <strong>readlines</strong>( ) method to read the entire file content into a string at once.</li>
+<li><strong>b</strong> is read as a binary file. Usually, <strong>read</strong>( ) is used to read a specified number of bytes, and then the file format is interpreted by yourself.</li>
+</ul>
+<p>Since opening and reading files may involve operating system-level exceptions, such as <strong>FileNotFoundError</strong> or <strong>PermissionError</strong>, it's a good idea to wrap
+file opening and reading commands in a <strong>try-except</strong> block. After completing the file reading and writing, remember to use the file's <strong>close</strong>( ) method to
+close the file. Let's look at the following example program, <a href="examples/DumpCsv.py">DumpCsv.py</a> :</p>
+<pre><code class="language-python">try:
+    f = open(&quot;HeightsWeights.csv&quot;, &quot;rt&quot;)
+except FileNotFoundError:
+    print(&quot;HeightsWeights.csv does not exist!&quot;)
+    exit()
+
+while True:
+    str = f.readline()
+    if str == &quot;&quot;:
+        break
+    print(str)
+
+f.close()
+</code></pre>
+<p>The contents of the text file HeightsWeights.csv are as follows:</p>
+<pre style="color:black">
+Name,Height,Weight
+Shukai,174,75
+Yitin,158,54
+Cindy,161,42
+</pre>
+<p>In this example, the text file HeightsWeights.csv is opened in &quot;rt&quot; mode, and the FileNotFoundError exception is caught. If this exception occurs, an error message
+is displayed and the program terminates. After successfully opening the file, the program intends to continuously read line by line using the <strong>readline</strong>( ) method
+until <strong>readline</strong>( ) returns an empty string, so it is designed as an infinite loop (while True:). However, when an empty string is read, the loop is exited with break,
+and then the file is closed with <em>f</em>.<strong>close</strong>( ).</p>
+<p>This example program simply reads a line of string using <strong>readline</strong>( ) and then prints it using <strong>print</strong>(<em>str</em>). The result should be exactly the same as the original
+file, but the result is as follows: The program adds an extra blank line after each line is displayed. Why is this?</p>
+<pre style="color:black">
+Name,Height,Weight
+
+Shukai,174,75
+
+Yitin,158,54
+
+Cindy,161,42
+</pre>
+<p>This is because <strong>readline</strong>( ) preserves the newline character &quot;\n&quot; or &quot;\r\n&quot; at the end of the string, while <strong>print</strong>( ) adds another newline character &quot;\n&quot; when
+displaying it, resulting in two &quot;\n&quot; characters being displayed on each line. To solve this problem, we can use the <strong>rstrip</strong>( ) method introduced earlier to remove
+the newline character at the end of the string before displaying it by <strong>print</strong>( ). Therefore, the above example is modified as follows:</p>
+<pre><code class="language-python">while True:
+    str = f.readline()
+    if str == &quot;&quot;:
+        break
+    str = str.rstrip()
+    print(str)
+</code></pre>
+<p>If you want to read the entire file content at once using <strong>readlines</strong>( ), replace the <strong>while</strong> loop as follows:</p>
+<pre><code class="language-python">try:
+    f = open(&quot;HeightsWeights.csv&quot;, &quot;rt&quot;)
+except FileNotFoundError:
+    print(&quot;HeightsWeights.csv does not exist!&quot;)
+    exit()
+
+lst = f.readlines()
+print(lst)
+
+f.close()
+</code></pre>
+<p>The advantage of using <strong>readlines</strong>( ) is that it doesn't append extra \n characters to the end of each line of text it reads. However, to load the entire file content
+at once, it consumes more memory, as shown below:</p>
+<pre style="color:black">['Name,Height,Weight\n', 'Shukai,174,75\n', 'Yitin,158,54\n', 'Cindy,161,42']</pre>
+<h2>Write to text file</h2>
+<p>To open or create a writable text file, first use <strong>open</strong>( ) to open the file in &quot;wt&quot;, &quot;at&quot;, or &quot;xt&quot; mode. Then, similarly, you can use <strong>write</strong>( ) to write a string,
+or <strong>writelines</strong>( ) to write a string list. Note that neither <strong>write</strong>( ) nor <strong>writelines</strong>( ) will append a newline character &quot;\n&quot; to the end of the written string.
+The example below writes the above content to a separate file.</p>
+<pre><code class="language-python">f = open(&quot;Another.csv&quot;, &quot;wt&quot;)
+f.write(&quot;Name,Height,Weight\n&quot;)
+f.write(&quot;Shukai,174,75\n\n&quot;)
+f.write(&quot;Yitin,158,54\n'\n&quot;)
+f.write(&quot;Cindy,161,42&quot;)
+f.close()
+</code></pre>
+<p>Or</p>
+<pre><code class="language-python">lst = ['Name,Height,Weight\n', 'Shukai,174,75\n', 'Yitin,158,54\n', 'Cindy,161,42']
+f = open(&quot;Another.csv&quot;, &quot;wt&quot;)
+f.writelines(lst)
+f.close()
+</code></pre>
+<h2>Check if the file exists</h2>
+<p>In the example above, the program caught the <strong>FileNotFoundError</strong> exception that might occur when <strong>open</strong>( ), thus knowing whether the file exists.
+If I want to know in advance whether a file exists before opening it, for example, I just want to check if certain files exist and copy them from elsewhere
+instead of opening and writing them, I can use the following functions from the <strong>os</strong> package.</p>
+<pre><code class="language-python">import os
+somepath = &quot;path to the file or directory&quot;
+
+if os.path.exists(somepath):
+    # the path exists (it is a file or directory)
+
+if os.path.isfile(somepath):
+    # the path exists (it is a file)
+
+if os.path.isdir(somepath):
+    # the path exists (it is a directory)
+</code></pre>
+<p>The<strong>os</strong> package also includes a function to delete files:</p>
+<pre><code class="language-python">import os
+os.remove(&quot;path to the file&quot;)
+</code></pre>
+<h2>DIY: Reading and writing a simple CSV file</h2>
+<p>The simplest and most common file format among various spreadsheet or database software is the CSV file. Its name simply means <strong>comma-separated values</strong>.
+The <a href="examples/HeightsWeights.csv">HeightsWeights.csv </a> file used in the previous example is a simple example. It is a plain text file that can be read and written
+by Excel software. Each row in it corresponds to a column in Excel, and the comma-separated numbers in each row correspond to a field in each column in Excel.
+The first column is usually the <strong>header row</strong> , which contains the field names (if imported by SQL database software). The second column onwards are the <strong>data rows</strong>.
+If the data itself contains commas, such as strings or monetary numbers separated by commas, the data must be enclosed in double quotes.</p>
+<p>Python has a built-in  <a href="https://docs.python.org/3/library/csv.html">csv</a> module for reading and writing .csv files , but for the purpose of demonstrating the reading
+and writing of text files, we implemented a process of reading and splitting the string line by line. Combining the knowledge from the above and previous chapters,
+we can write a program called <a href="examples/GetBMIfromCSV.py">GetBMIfromCSV.py</a>  to read the height and weight of a family of three from the HeightsWeights.csv
+file, calculate their BMI, and then write the data to the BMIs.csv file. The program is as follows:</p>
+<pre><code class="language-python"># Define a function to calculate the BMI:
+def get_bmi(height, weight):
+    meters = height / 100
+    bmi = weight / (meters * meters)
+    return bmi
+
+# Try to open the CSV file for reading:
+try:
+    f = open(&quot;HeightsWeights.csv&quot;, &quot;rt&quot;)
+except FileNotFoundError:
+    print(&quot;HeightsWeights.csv does not exists.&quot;)
+    exit()
+
+# Prepare three lists to store names, heights, and weights:
+names = [ ]
+heights = [ ]
+weights = [ ]
+
+# The first row is the header row, skipped. (read, but not assigned to any variable):
+f.readline( )
+
+# Read each line until an empty string:
+while True:
+    str = f.readline()
+    if str == &quot;&quot;:
+        break
+
+    # Remove the tailing newline and spaces:
+    str = str.rstrip()
+
+    # Split the data row by commas, e.g. &quot;Shukai,174,75&quot; becomes [ &quot;Shukai&quot;, &quot;174&quot;, &quot;75&quot; ]:
+    lst = str.split(&quot;,&quot;)
+
+    # Store the splitted data items in lists with necessary conversions (string to integer):
+    names.append(lst[0])
+    heights.append( int(lst[1]) )
+    weights.append( int(lst[2]) )
+
+# Finish reading, close the file:
+f.close()
+
+# Prepare a list for BMI values:
+BMIs = [ ]
+
+# For each (heght, wright), calculate the BMI value and store it in the list BMIs:
+for i in range( len(heights) ):
+    BMIs.append( get_bmi(heights[i], weights[i]) )
+
+# Try to open the file for writing:
+try:
+    f = open(&quot;BMIs.csv&quot;, &quot;wt&quot;)
+except Exception as e:
+    print(repr(e))
+    exit()
+
+# Write the header row:
+f.write(&quot;Name,BMI\n&quot;)
+
+# Write names and BMI values line by line:
+for i in range( len(BMIs) ):
+    str = f&quot;{names[i]},{BMIs[i]:.2f}\n&quot;
+    f.write(str)
+
+# Finish writing, close the file:
+f.close()
+</code></pre>
+<p>After preparing the HeightsWeights.csv file and executing &quot;python GetBMIfromCSV.py&quot; in the command line, a BMIs.csv file will be generated
+in the same directory, which you can open with Excel.</p>
+<p>Why don't programs directly read and write the native file formats of spreadsheets or databases? Besides the complexity, it's important to know
+that <strong>file formats are also copyrighted</strong> . You might find open-source software packages that allow you to read and write commercial software file
+formats, but if your program is to be publicly released, you must pay attention to whether the open-source software package itself and the license
+terms of the file format allow you to do so.</p>
+<h2>Read command-line parameters</h2>
+<p>The program can now read and write files, but to change the filename, it still needs to be modified in the program code or rely on user input.
+We are used to specifying the filename directly in the command line. In fact, when a Python interpreter executes a .py file, all command-line
+arguments are already stored as strings in sys.argv, as shown in the <a href="examples/ShowArgv.py">ShowArgv.py</a> example below:</p>
+<pre><code class="language-python">import sys
+print(sys.argv)
+</code></pre>
+<p>The execution result is as follows: When we execute the ShowArgv.py program in the command line with python ShowArgv.py, for python.exe,
+ShowArgv.py is actually its first command-line parameter, and HeightsWeights.csv is its second command line parameter. Therefore, the content
+of the sys.argv string is shown in the figure below.</p>
+<p><img src="images/powershell17.png" alt="Windows PowerShell" /></p>
+<h2>End the program intentionally</h2>
+<p>Normally, the Python interpreter will execute a .py file until its last line of code. However, this is often not what we want. For example, if the program
+takes a file as its input source, but the file is found to be missing during the initial check, then there is no need to execute the subsequent code.
+In this case, the <strong>exit</strong>( ) or <strong>quit</strong>( ) function can be used to terminate the program immediately.</p>
 
 
             <p style="text-align:center"><a class="next_button" href="oop_en.htm">Next: Compound Objects</a></p>
