@@ -4,7 +4,7 @@ try:
     bmi = weight / (height * height)
 
 # except ValueError:
-#     print("Ivalid input, must be a number!")
+#     print("Invalid input, must be a number!")
 
 # except ZeroDivisionError:
 #    print("The height can not be zero!")
