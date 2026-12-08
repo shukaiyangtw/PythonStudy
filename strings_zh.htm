@@ -346,7 +346,7 @@ s = str[ 起始索引 : 終止索引 :  索引遞增量   ]
 否則會被 Python 直譯器當成單純的「依索引取字元」。須注意的是終止索引值是<strong>不包含</strong>該字元，例如 str[0:5] 實際上是取到索引值 0～4 的部分，各種用法請見以下例子：</p>
 <pre><code class="language-python">str = &quot;Hello, world&quot;
 s1 = str[ 7 : ]  # 截取索引 7 到尾端的內容, s1 = &quot;world&quot;
-s2 = str[ : 6]   # 截取字串開頭到 &lt; 6，也就是 索引值 0～5 的部分， s2 = &quot;world&quot;
+s2 = str[ : 6]   # 截取字串開頭到 &lt; 6，也就是 索引值 0～5 的部分， s2 = &quot;Hello,&quot;
 s3 = str[ 2 : 8]  # 截取索引 2 到 &lt; 8，也就是 索引值 2～7 的部分， s3 = &quot;llo, w&quot;
 s4 = str[ : : 2] # 截取整個字串，但是索引遞增量為2，等於只取奇數字元，s4 = &quot;Hlo ol&quot;
 s5 = str[1: 12: 2] # 截取索引1到&lt;12的部分，但是索引遞增量為2，但是只取偶數字元，s5 = &quot;el,wrd&quot;
