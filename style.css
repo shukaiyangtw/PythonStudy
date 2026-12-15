@@ -27,9 +27,12 @@ code
 {
     display: block;
     width: max-content;
+    max-width: 95%;
 
     font-family: Courier;
     font-size: smaller;
+    white-space: pre-wrap;
+
     color: #303030;
     background-color: #f0f8ff;
     border: 1px solid lightgray;
